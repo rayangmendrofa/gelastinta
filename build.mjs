@@ -66,16 +66,16 @@ const STORY_HEAD = '<style>html.st-in::after{content:"";position:fixed;inset:0;z
 const SITE_NAME = 'GelasTinta';
 const AUTHOR = 'Rayang T Mendrofa';
 export const META = {
-  'Main.dc.html': { title: 'GelasTinta · Rayang T Mendrofa', img: '54e236f0eae207dc01d1ee7e8e745b14',
+  'Main.dc.html': { card: 'home', title: 'GelasTinta · Rayang T Mendrofa', img: '54e236f0eae207dc01d1ee7e8e745b14',
     desc: 'The notebook of mechanical engineer Rayang T Mendrofa (BEng Exeter, MSc UCL): robot hands, soft robots, science reviews and the ideas in between.' },
-  'Projects.dc.html': { title: 'Projects · GelasTinta', img: 'e6b092fd16f445a4cdd7dec4374667d7', pos: 'centre',
+  'Projects.dc.html': { card: 'projects', title: 'Projects · GelasTinta', img: 'e6b092fd16f445a4cdd7dec4374667d7', pos: 'centre',
     desc: 'The workshop: a 3D-printed prosthetic hand, bio-inspired soft actuators for underwater robots, an InMoov robot hand, a fruit-fly brain simulation, a hand-sign music instrument and a TARS robot built as hobbies.' },
-  'Talks.dc.html': { title: 'Talks · GelasTinta', pos: 'centre',
+  'Talks.dc.html': { card: 'talks', title: 'Talks · GelasTinta', pos: 'centre',
     img: ['ec28ec78594bd9ac3bed820bb5857e7f', '6c50dd80c38fa40df5aac2eea7534976', '4f9fc858b3f233d90a5db49a21bd6b1f', '8640ecc3e79609c3709944fae4972088'],
     desc: 'Part review, part reflection: research papers, films and everyday curiosities, explained by a mechanical engineer.' },
-  'Products.dc.html': { title: 'Products and Services. Work with Rayang T Mendrofa · GelasTinta', img: '518ae264b395a2a2e1f6f611dd5a1731',
+  'Products.dc.html': { card: 'products', title: 'Products and Services. Work with Rayang T Mendrofa · GelasTinta', img: '518ae264b395a2a2e1f6f611dd5a1731',
     desc: 'Research made readable: visual abstracts, paper explainers and interactive explainers, plus things from the workshop and the PT RTM battery recycling work at rtechm.com.' },
-  'Author.dc.html': { title: 'About Rayang T Mendrofa · GelasTinta', img: '5936b0b34cc6169434d1443ff7894ce2', pos: 'centre',
+  'Author.dc.html': { card: 'author', title: 'About Rayang T Mendrofa · GelasTinta', img: '5936b0b34cc6169434d1443ff7894ce2', pos: 'centre',
     desc: 'Rayang Termedate Mendrofa is a mechanical engineer (BEng Exeter, MSc UCL) who turns ideas into prototypes, and science into stories.' },
   'Thesis-BEng.dc.html': { title: 'Constructing and Analysing a Modified Prosthetic Hand · GelasTinta', img: 'd694dc45d8f43526db8f49c7eb77877a', pos: 'centre',
     desc: 'BEng dissertation, University of Exeter: a low-cost 3D-printed robotic hand whose fingers close when you flex your forearm muscles.' },
@@ -255,6 +255,12 @@ fs.writeFileSync(path.join(OUT, 'assets', 'dc-lite.js'), runtime);
 fs.writeFileSync(path.join(OUT, 'favicon.svg'), FAVICON);
 // src/static/ is copied as is (for example the 3D teardown pages in src/static/teardowns/)
 if (fs.existsSync(path.join(SRC, 'static'))) fs.cpSync(path.join(SRC, 'static'), OUT, {recursive: true});
+// link preview cards with the GelasTinta character (tools/og_cards.mjs): index pages (META card) and the
+// study pack pages, which netlify/functions/packs.mts points at /og/card-packs-<key>.jpg
+if (fs.existsSync(path.join(SRC, 'og-cards'))) {
+  fs.mkdirSync(path.join(OUT, 'og'), { recursive: true });
+  for (const f of fs.readdirSync(path.join(SRC, 'og-cards'))) if (f.endsWith('.jpg')) fs.copyFileSync(path.join(SRC, 'og-cards', f), path.join(OUT, 'og', 'card-' + f));
+}
 {
   // static pages get the badge style too: the teardowns, the talk figures and the GH-1 game page. The game stays
   // byte for byte the owner's copy in src/static, the style is only added to the published file.
@@ -312,7 +318,10 @@ for (const file of pages) {
     let ogImage = '';
     const ids = [].concat(meta.img || []);
     const missing = ids.filter((id) => !assetSrc[id]);
-    if (ids.length && !missing.length) {
+    if (meta.card && fs.existsSync(path.join(SRC, 'og-cards', meta.card + '.jpg'))) {
+      // a ready made character card (tools/og_cards.mjs), copied with the others below
+      ogImage = `/og/card-${meta.card}.jpg`; // its own name, so link previews cached for the old picture refresh
+    } else if (ids.length && !missing.length) {
       ogImage = `/og/${slugOf(route)}.jpg`;
       fs.mkdirSync(path.join(OUT, 'og'), { recursive: true });
       await previewCard(ids, meta, path.join(OUT, ogImage.slice(1)));
