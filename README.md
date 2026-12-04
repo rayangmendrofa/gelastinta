@@ -88,6 +88,10 @@ The GelasTinta study packs live at `/packs/<pack>/` (for example `/packs/mechani
 - Rebuild the samples and encrypted files after a pack changes: `PACKS_KEY=... node scripts/build-packs.mjs <folder with the built packs>`
 - Settings on Netlify: `PACKS_KEY`, `KOFI_VERIFICATION_TOKEN`, optional `RESEND_API_KEY` for sign in emails (see `lib/packs-core.mjs`)
 - Owner tools (grant a pack by hand, refunds, buyer and order lists): `/api/packs/admin` (see `netlify/functions/packs-api.mts`)
+- The site layer in `src/static/packs-ui/` is added to every pack as it is served, so it reaches the sample and the full packs without a rebuild: a strip back to gelastinta.com, a phone friendly header, a course index on the library, each lesson as a book you turn page by page (the slides stay under Slides), and the sample bar styles. Bump `LAYER_V` in `packs.mts` after changing it.
+
+### Link previews
+Index pages (home, Projects, Talks, Products, About) and the study packs share a card with the GelasTinta character, made from the owner's pixel scenes by `node tools/og_cards.mjs --fonts <fonts.css>` into `src/og-cards/` (needs Playwright). Talk and project articles keep their own hero picture (`img` in `META` in `build.mjs`).
 
 ## Credits
 

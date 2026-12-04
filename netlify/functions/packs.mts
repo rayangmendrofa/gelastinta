@@ -38,10 +38,33 @@ ${email ? `<p>Signed in as <b>${esc(email)}</b>.</p>${owned.length ? `<p>Your pa
 <p class="muted">Not bought a pack yet? <a href="/products/#packs">See the study packs</a>.</p>`}`)
 }
 
-// Maths in Cambria Math (Windows and Office); other devices fall back to Cambria, then STIX Two Text.
-// Added when the pack is served, so the packs need no rebuild; the pack source (style.css --f-math) matches.
-const MATH_HEAD = `<link href="https://fonts.googleapis.com/css?family=STIX+Two+Text:400,400i&amp;display=swap" rel="stylesheet"><style data-gt-math>.eq,.m,var{font-family:'Cambria Math',Cambria,'STIX Two Text','Times New Roman',serif}</style>`
-const withMath = (h: string) => (h.includes('data-gt-math') ? h : h.replace('</head>', MATH_HEAD + '</head>'))
+// Added when a pack is served, so the packs need no rebuild (the full packs need no reseal):
+//   maths in Cambria Math (Windows and Office); other devices fall back to Cambria, then STIX Two Text
+//   (the pack source, style.css --f-math, matches);
+//   the site layer in src/static/packs-ui: a strip back to gelastinta.com, a phone friendly header,
+//   a course index on the library, the lesson as a book you turn page by page, and the sample bar styles;
+//   link preview tags with the pack's character card from src/og-cards.
+// The pack pages have no <head> of their own, and their script holds the text '</head>' and '</body>'
+// for the pages it builds, so everything goes straight after the <title>.
+const LAYER_V = '2026-12-04'
+const MATH_HEAD = `<link href="https://fonts.googleapis.com/css?family=STIX+Two+Text:400,400i&amp;display=swap" rel="stylesheet"><style data-gt-math>:root .eq,:root .m,:root var{font-family:'Cambria Math',Cambria,'STIX Two Text','Times New Roman',serif}</style>`
+const SITE = 'https://gelastinta.com'
+const shareTags = (key: string) => {
+  const p = PACKS[key as keyof typeof PACKS]
+  const title = p.library ? 'GelasTinta Library · every study pack in one place' : `${p.name} · GelasTinta study pack`
+  const desc = p.library
+    ? 'Ten engineering courses in one cabinet: lessons you turn like a book, live labs, practice problems with worked steps and quizzes. The first sheet of every course is free.'
+    : `GelasTinta ${p.name}: lessons you turn like a book, live labs, practice problems with worked steps and quizzes. The first sheet is free.`
+  const img = `${SITE}/og/card-packs-${key}.jpg`
+  return `<meta property="og:type" content="website"><meta property="og:site_name" content="GelasTinta"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}/packs/${key}/"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">`
+}
+const layer = (key: string) => `${MATH_HEAD}${shareTags(key)}<link rel="stylesheet" href="/packs-ui/shell.css?v=${LAYER_V}"><script src="/packs-ui/shell.js?v=${LAYER_V}" defer></script>`
+const withLayer = (h: string, key: string) => {
+  if (h.includes('data-gt-layer')) return h
+  const add = `<meta name="gt-layer" data-gt-layer>${layer(key)}`
+  const t = h.indexOf('</title>')
+  return t >= 0 ? h.slice(0, t + 8) + add + h.slice(t + 8) : add + h
+}
 
 export default async (req: Request) => {
   const url = new URL(req.url)
@@ -79,12 +102,12 @@ export default async (req: Request) => {
   const rec = email ? await getBuyer(email) : null
   if (owns(rec, a)) {
     const html = hasKey() ? fullHtml(a) : null
-    if (html) return send(req, withMath(html).replace("licensee: '__LICENSEE__'", `licensee: '${jsText(rec.name || rec.email) || 'Buyer'}'`))
+    if (html) return send(req, withLayer(html, a).replace("licensee: '__LICENSEE__'", `licensee: '${jsText(rec.name || rec.email) || 'Buyer'}'`))
     console.error('PACKS_KEY missing or wrong: serving the sample to a buyer')
   }
   const next = encodeURIComponent(`/packs/${a}/`)
   const sample = zlib.gunzipSync(sampleGz(a)).toString('utf8').split('__GT_NEXT__').join(next)
-  return send(req, withMath(sample))
+  return send(req, withLayer(sample, a))
 }
 
 export const config: Config = {

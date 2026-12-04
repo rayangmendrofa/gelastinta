@@ -203,7 +203,9 @@ function build(keyName, html) {
   const text = cfg.library
     ? `<b>Free sample of the whole library.</b> The first sheet of every course is open; the other ${locked} sheets unlock with the library.`
     : `<b>Free sample.</b> Sheet ${cfg.prefix}1.01 is open; the other ${locked} sheets unlock with the full pack.`;
-  const head = out.indexOf('</head>'); // the real one comes first; scripts may contain the text later
+  // The pack page has no <head>; its script holds '</head>' for the pages it builds. Styles go after the <title>.
+  const head = out.indexOf('</title>') + 8;
+  if (head < 8) throw new Error(`${keyName}: no <title> to put the sample styles after`);
   out = out.slice(0, head) + BAR_CSS + GATE_CSS + out.slice(head);
   // the sample bar and gate go after the pack script: the script itself contains '</body>' (the 3D teardown
   // page builder), and inserting there splits the script and breaks the whole page
