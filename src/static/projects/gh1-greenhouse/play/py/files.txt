@@ -9,4 +9,5 @@ farmsim/crops.py
 farmsim/webdemo.py
 farmsim/progress.py
 farmsim/ranch.py
+farmsim/mushroom.py
 plc/greenhouse.st
