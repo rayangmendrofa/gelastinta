@@ -1,4 +1,6 @@
 farmsim/__init__.py
+farmsim/i18n.py
+farmsim/i18n_schema.py
 farmsim/stvm.py
 farmsim/tags.py
 farmsim/weather.py
