@@ -829,11 +829,11 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">Industry project, 2026</p>
 <h1 class="t-thesis" data-st-w="">GH-1 Tropical Greenhouse</h1>
 <p class="gh-sub">PLC control system</p>
-<div class="chips"><span class="chip fill">2026</span><span class="chip">PLC</span><span class="chip">IEC 61131-3 Structured Text</span><span class="chip">OpenPLC · Modbus TCP</span><span class="chip">Browser game</span></div>
-<p class="lead" style="max-width:30em">A PLC program for a 1,000 m² tropical greenhouse (drip irrigation, fertigation, climate control), tested end to end against a virtual plant, and playable in your browser.</p>
+<div class="chips"><span class="chip fill">2026</span><span class="chip">PLC</span><span class="chip">IEC 61131-3 Structured Text</span><span class="chip">OpenPLC · Modbus TCP</span></div>
+<p class="lead" style="max-width:30em">A PLC program for a 1,000 m² tropical greenhouse (drip irrigation, fertigation, climate control), tested end to end against a virtual plant.</p>
 <div class="chips" style="gap:12px">
-<a class="btn gh-big" href="/projects/gh1-greenhouse/play/" data-gh1-play>Play the farm ▸</a>
-<a class="btn ghost" href="https://github.com/rayangmendrofa/horticulture-farm-gh1">View on GitHub ↗</a>
+<a class="btn gh-big" href="https://github.com/rayangmendrofa/horticulture-farm-gh1">View on GitHub ↗</a>
+<a class="btn ghost" href="https://github.com/rayangmendrofa/horticulture-farm-plc/blob/main/docs/REPORT.md">Read the technical report ↗</a>
 </div>
 </div>
 <figure class="stack g8" style="margin:0">
@@ -866,7 +866,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 <div class="gh-why">
 <p>After my master’s degree I got a bit obsessed with farming. Part of it came from games: so far I have put 211.7 hours into Stardew Valley and 148.5 hours into Farming Simulator 25.</p>
-<p>All that time made me wonder what I could actually do for real farms with what I studied in engineering. GH-1 is my first try at an answer. It is a real PLC program for a greenhouse, tested against a virtual plant, and it ended up becoming a farming game of its own.</p>
+<p>All that time made me wonder what I could actually do for real farms with what I studied in engineering. GH-1 is my first try at an answer. It is a real PLC program for a greenhouse, tested against a virtual plant, and it ended up becoming <a href="Hobby-GH1Farm.dc.html">a farming game of its own</a>.</p>
 </div>
 </div>
 </section>
@@ -970,25 +970,16 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 </section>
 
-<section data-st-ch="Play it in your browser" class="sec white rule-b" id="play">
+<section data-st-ch="The farm game" class="sec white rule-b" id="game">
 <div class="wrap stack g32">
-<div class="sec-head pxs-head" style="margin-bottom:0">
+<div class="sec-head row" style="margin-bottom:0">
 <div class="stack g12">
-<p class="kicker">06 · Play</p>
-<h2 class="t-h2 st-h" data-st-w="">Play it in your browser</h2>
+<p class="kicker">06 · Beyond the plant</p>
+<h2 class="t-h2 st-h" data-st-w="">The farm game</h2>
 </div>
-<div class="pxs" role="img" aria-label="Pixel scene: the GelasTinta farmer tugs at a carrot, struggles, and pulls up a giant one" style="--n:16;--t:2240ms"><img src="/_blob/41df8df44ba175dc0e9bb340962dae0d" alt="" draggable="false"></div>
 </div>
-<p class="plc-lead">The same greenhouse.st runs in your browser, scan by scan, against a model of the greenhouse. You grow crops, expand to three greenhouses that each run their own copy of the program with no change to the code, and buy upgrades that switch on PLC functions that were parked until the hardware was there. Things break, some where you can see them and some only in the numbers, and you diagnose and repair them. Since the 26 November update the whole farm is a top down map of nine plots joined by roads, which you buy one by one to grow in any direction. There are animals to keep, 13 crops and a 28 day year in Indonesia’s four seasons, with the weather drawn from each season’s odds.</p>
-<div><a class="btn gh-big" href="/projects/gh1-greenhouse/play/" data-gh1-play>Play in your browser ▸</a></div>
-<div class="td-box gh-box" data-gh1-embed>
-<img class="td-poster" src="/_blob/d5558b745d8cf63b68a14fb074608595" alt="The GH-1 farm game: a pixel art greenhouse with four beds, the water tank, nutrient tanks and the PLC cabinet beside it, a plot for sale next door, the seed bar and the farmer saying hello" loading="lazy">
-<button class="td-play" type="button" data-gh1-load><span class="td-pill">Browser game</span><b>Load the farm here</b><span class="td-sub">The first visit downloads about 10 MB, so it only loads when you click.</span></button>
-</div>
-<div class="gh-under">
-<a class="gh-link" href="/projects/gh1-greenhouse/play/" data-gh1-play target="_blank" rel="noopener">Open full screen ↗</a>
-<p class="meta muted">Works on phones too, and it installs as an app. Your progress is saved in your browser and nothing is sent anywhere. The game ends with its own “What is real and what is game” section.</p>
-</div>
+<p class="plc-lead">The same greenhouse.st also runs unchanged in a browser game, scan by scan, one copy for each greenhouse. The game has since grown into a project of its own, so it now has its own page.</p>
+<div class="gh-under"><a class="btn" href="Hobby-GH1Farm.dc.html">GH-1 Farm, the game →</a></div>
 </div>
 </section>
 
@@ -1005,7 +996,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li>The E-stop handling is a monitoring layer only. Real equipment needs a hardwired, certified safety circuit.</li>
 <li>Modbus TCP has no authentication, so keep it on an isolated network.</li>
 </ul>
-<p class="meta muted" style="font-size:13px;color:#9DA3B3">The code is MIT licensed (<a href="https://github.com/rayangmendrofa/horticulture-farm-plc/blob/main/LICENSE" style="color:inherit">LICENSE</a>). The farmer character in the game is from my own GelasTinta character pack.</p>
+<p class="meta muted" style="font-size:13px;color:#9DA3B3">The code is MIT licensed (<a href="https://github.com/rayangmendrofa/horticulture-farm-plc/blob/main/LICENSE" style="color:inherit">LICENSE</a>).</p>
 </div>
 </section>
 

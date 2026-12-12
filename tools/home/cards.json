@@ -92,8 +92,8 @@
   "style": "object-fit:cover;object-position:0% 0%",
   "kicker": "Industry project · 2026 · New",
   "title": "GH-1 Tropical Greenhouse",
-  "p": "A PLC program for a 1,000 m² tropical greenhouse, tested end to end against a virtual plant, and playable in your browser.",
-  "meta": "130 tests · play it in your browser"
+  "p": "A PLC program for a 1,000 m² tropical greenhouse, tested end to end against a virtual plant.",
+  "meta": "130 tests · FAT part B 7 / 7"
  },
  {
   "shelf": "latest",
