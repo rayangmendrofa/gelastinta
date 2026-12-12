@@ -5,6 +5,7 @@ farmsim/weather.py
 farmsim/plant.py
 farmsim/bench.py
 farmsim/faults.py
+farmsim/diagnose.py
 farmsim/crops.py
 farmsim/webdemo.py
 farmsim/progress.py
