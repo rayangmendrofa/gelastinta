@@ -224,6 +224,14 @@ html.st-on .pb-shelf .pb::after{width:48px}
 html.st-on :is(.shelf .book,.pb-shelf .pb).open.flip{animation:st-pull .7s cubic-bezier(.2,.85,.25,1)}
 @keyframes st-pull{0%{transform:translateY(-46px) rotate(-4deg) scale(1.02);box-shadow:0 30px 40px -12px rgba(16,19,28,.5)}55%{transform:translateY(4px)}100%{transform:none}}
 html.st-on :is(.shelf,.pb-shelf){box-shadow:0 10px 0 -4px rgba(201,206,216,.9),0 28px 30px -18px rgba(16,19,28,.55)}
+/* st-flat: on phones the books lie flat as strips, so the spine sheen runs across the strip (light from above)
+   and stops at its 56 px spine, never down the open cover; no lean, lift or shelf board */
+@media (max-width:760px){
+html.st-on .shelf .book::after,html.st-on .pb-shelf .pb::after{left:0;right:0;top:0;bottom:auto;width:auto;height:56px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 34%,rgba(0,0,0,0) 66%,rgba(0,0,0,.16))}
+html.st-on .pb-shelf .pb::after{width:auto}
+html.st-on :is(.shelf .book,.pb-shelf .pb):not(.open),html.st-on :is(.shelf .book,.pb-shelf .pb):not(.open):hover{transform:none;--hov:0px;box-shadow:none}
+html.st-on :is(.shelf,.pb-shelf){box-shadow:none}
+}
 .st-more{margin:0}
 .st-more > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:2px;font-family:'Ubuntu Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px;opacity:.85}
 .st-more > summary::-webkit-details-marker{display:none}
