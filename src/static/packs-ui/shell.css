@@ -1,5 +1,5 @@
 /* GelasTinta study packs: the site layer added when a pack is served (netlify/functions/packs.mts).
-   A strip back to gelastinta.com, a compact header on phones, a course index on the library home,
+   A strip back to gelastinta.com, a compact header on phones,
    the lesson as a book you turn page by page, and the free sample bar and gate styles. */
 
 /* ---------- site strip ---------- */
@@ -33,25 +33,6 @@
   :root .top nav::-webkit-scrollbar{display:none}
   :root .top nav a,:root .top .btn-theme{font-size:14px;padding:7px 10px;white-space:nowrap;flex:none}
   :root .tabs{top:calc(env(safe-area-inset-top,0px) + 50px)!important}
-}
-
-/* ---------- course index on the library home ---------- */
-.gts-courses{max-width:1240px;margin:0 auto;padding:6px 32px 30px}
-.gts-courses h2{margin:0 0 12px}
-.gts-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.gts-grid a{display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--c,var(--blue));border-radius:10px;padding:12px 14px;transition:transform .15s,border-color .15s}
-.gts-grid a:hover{transform:translateY(-2px);border-color:var(--ink)}
-.gts-grid b{font-family:var(--f-display);font-weight:700;font-size:15.5px;line-height:1.2}
-.gts-grid span{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);letter-spacing:.04em}
-@media (max-width:1100px){.gts-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.gts-courses{padding:6px 20px 28px}}
-.gts-row{display:none}
-@media (max-width:640px){
-  .gts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gts-courses{padding:4px 16px 24px}.gts-grid a{padding:10px 12px}.gts-grid b{font-size:14.5px}
-  .gts-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:0 16px 4px;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
-  .gts-row::-webkit-scrollbar{display:none}
-  .gts-row a{flex:none;display:flex;align-items:baseline;gap:6px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:7px 12px 7px 10px;font-family:var(--f-display);font-weight:600;font-size:14px;white-space:nowrap}
-  .gts-row a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--blue));align-self:center}
-  .gts-row a span{font-family:var(--f-mono);font-weight:400;font-size:11px;color:var(--muted)}
 }
 
 /* ---------- lesson view switch ---------- */

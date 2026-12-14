@@ -42,11 +42,12 @@ ${email ? `<p>Signed in as <b>${esc(email)}</b>.</p>${owned.length ? `<p>Your pa
 //   maths in Cambria Math (Windows and Office); other devices fall back to Cambria, then STIX Two Text
 //   (the pack source, style.css --f-math, matches);
 //   the site layer in src/static/packs-ui: a strip back to gelastinta.com, a phone friendly header,
-//   a course index on the library, the lesson as a book you turn page by page, and the sample bar styles;
+//   the lesson as a book you turn page by page, the sample bar styles, and the progress game
+//   (game.js: levels, a daily goal, a streak, badges and a course deck on the library);
 //   link preview tags with the pack's character card from src/og-cards.
 // The pack pages have no <head> of their own, and their script holds the text '</head>' and '</body>'
 // for the pages it builds, so everything goes straight after the <title>.
-const LAYER_V = '2026-12-04'
+const LAYER_V = '2026-12-14'
 const MATH_HEAD = `<link href="https://fonts.googleapis.com/css?family=STIX+Two+Text:400,400i&amp;display=swap" rel="stylesheet"><style data-gt-math>:root .eq,:root .m,:root var{font-family:'Cambria Math',Cambria,'STIX Two Text','Times New Roman',serif}</style>`
 const SITE = 'https://gelastinta.com'
 const shareTags = (key: string) => {
@@ -58,7 +59,7 @@ const shareTags = (key: string) => {
   const img = `${SITE}/og/card-packs-${key}.jpg`
   return `<meta property="og:type" content="website"><meta property="og:site_name" content="GelasTinta"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}/packs/${key}/"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">`
 }
-const layer = (key: string) => `${MATH_HEAD}${shareTags(key)}<link rel="stylesheet" href="/packs-ui/shell.css?v=${LAYER_V}"><script src="/packs-ui/shell.js?v=${LAYER_V}" defer></script>`
+const layer = (key: string) => `${MATH_HEAD}${shareTags(key)}<link rel="stylesheet" href="/packs-ui/shell.css?v=${LAYER_V}"><link rel="stylesheet" href="/packs-ui/game.css?v=${LAYER_V}"><script src="/packs-ui/shell.js?v=${LAYER_V}" defer></script><script src="/packs-ui/game.js?v=${LAYER_V}" defer></script>`
 const withLayer = (h: string, key: string) => {
   if (h.includes('data-gt-layer')) return h
   const add = `<meta name="gt-layer" data-gt-layer>${layer(key)}`

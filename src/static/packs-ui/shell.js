@@ -1,7 +1,7 @@
 // GelasTinta study packs: the site layer added when a pack is served (netlify/functions/packs.mts).
 // It runs after the pack has drawn its first page and follows every redraw:
 //   a strip back to gelastinta.com, the current nav tab kept in view on phones,
-//   a course index on the library home, and each sheet's lesson as a book you turn page by page
+//   and each sheet's lesson as a book you turn page by page
 //   (swipe, arrow keys, the page edges or the buttons). The slides are still there under "Slides".
 (function () {
   'use strict';
@@ -28,22 +28,6 @@
     '<div class="gts-r"><a href="/products/#packs">All packs</a>' + (onLib ? '' : '<a href="/packs/library/">Library</a>') +
     '<a href="/packs/signin/?next=' + encodeURIComponent(here) + '">' + (buyer ? 'Your packs' : 'Sign in') + '</a></div></div>';
   app.parentNode.insertBefore(bar, app);
-
-  /* ---------- course index on the library home ---------- */
-  var TINT = { maths: 'var(--ink)', mechanics: 'var(--blue)', fea: 'var(--blue)', vib: 'var(--blue)', thermo: 'var(--orange)', materials: 'var(--teal)', advmat: 'var(--teal)', electronics: 'var(--violet)', control: 'var(--violet)', robotics: 'var(--violet)' };
-  function courseIndex() {
-    var hero = app.querySelector('.cab-hero'); if (!hero || app.querySelector('.gts-courses')) return;
-    var L = GT.library || []; if (L.length < 2) return;
-    var links = L.map(function (e) {
-      var k = e.pack.key; return '<a href="#p-' + esc(k) + '" style="--c:' + (TINT[k] || 'var(--blue)') + '"><b>' + esc(e.pack.name) + '</b><span>' + e.topics.length + ' sheets</span></a>';
-    }).join('');
-    var s = d.createElement('section'); s.className = 'gts-courses'; s.setAttribute('aria-label', 'Every course');
-    s.innerHTML = '<h2 class="eyebrow">Jump to a course</h2><div class="gts-grid">' + links + '</div>';
-    hero.insertAdjacentElement('afterend', s);
-    // on a phone the cabinet fills the screen, so the same links also sit right under the search
-    var search = hero.querySelector('.lib-search');
-    if (search) { var r = d.createElement('nav'); r.className = 'gts-row'; r.setAttribute('aria-label', 'Courses'); r.innerHTML = links; search.insertAdjacentElement('afterend', r); }
-  }
 
   /* ---------- keep the current tab in view on a phone ---------- */
   function navInView() {
@@ -267,7 +251,6 @@
 
   /* ---------- follow every redraw ---------- */
   function enhance() {
-    courseIndex();
     navInView();
     var pane = app.querySelector('#pane');
     var m = /^#([a-z][1-3]-\d\d)$/.exec(location.hash || '');
