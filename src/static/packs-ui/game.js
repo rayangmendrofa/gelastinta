@@ -187,9 +187,15 @@
     var t = d.createElement('div'); t.className = 'gx-toast ' + kind;
     t.innerHTML = '<span class="gx-medal">' + svgIcon(icon) + '</span><span><small>' + esc(kind === 'level' ? 'Level up' : 'Badge earned') + '</small><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>' +
       (reduced() ? '' : '<i class="gx-burst" aria-hidden="true">' + new Array(12).join('<s></s>') + '</i>');
-    tray.appendChild(t);
-    requestAnimationFrame(function () { t.classList.add('in'); });
-    setTimeout(function () { t.classList.remove('in'); setTimeout(function () { t.remove(); }, 400); }, 4800);
+    queue.push(t); if (!busy) next();
+  }
+  // one toast at a time, so a burst of rewards never covers the page (most of all on a phone)
+  var queue = [], busy = false;
+  function next() {
+    var t = queue.shift(); if (!t) { busy = false; return; }
+    busy = true; tray.appendChild(t);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('in'); }); });
+    setTimeout(function () { t.classList.remove('in'); setTimeout(function () { t.remove(); next(); }, 380); }, queue.length ? 3200 : 4600);
   }
 
   /* ---------- level chip in the strip ---------- */

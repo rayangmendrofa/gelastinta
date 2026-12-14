@@ -53,7 +53,7 @@ a.gx-stat:hover{border-color:var(--ink)}
 .gx-seg{display:inline-flex;flex-wrap:wrap;gap:2px;border:1px solid var(--rule);border-radius:11px;padding:3px;background:var(--surface)}
 .gx-seg button{border:0;background:transparent;border-radius:8px;padding:7px 12px;font-family:var(--f-display);font-weight:600;font-size:14px;color:var(--muted);cursor:pointer}
 .gx-seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
-@media (max-width:640px){.gx-sec{padding:26px 16px 4px}.gx-seg{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.gx-seg button{padding:8px 4px;font-size:13px}}
+@media (max-width:640px){.gx-sec{padding:26px 16px 4px}.gx-seg{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.gx-seg button{min-height:40px;padding:8px 4px;font-size:13.5px}}
 
 /* ---------- course cards ---------- */
 .gx-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
@@ -93,8 +93,11 @@ a.gx-stat:hover{border-color:var(--ink)}
   .gx-name{font-size:16.5px}
   .gx-track{font-size:9.5px}
   .gx-stars{display:none}
-  .gx-next{flex:none;width:96px;border-top:0;border-left:1px solid var(--rule-soft,var(--rule));padding:10px;align-content:center;text-align:left}
-  .gx-next b{white-space:normal;font-size:12.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+  .gx-card{flex-direction:column}
+  .gx-card::before{inset:0 auto 0 0;width:4px;height:auto}
+  .gx-next{display:flex;align-items:baseline;gap:10px;min-height:44px;align-content:center;padding:11px 14px 11px 18px}
+  .gx-next span{flex:none;font-size:10px}
+  .gx-next b{min-width:0;font-size:14px}
   .gx-card[data-state="done"] .gx-cover::after{top:8px;right:8px}
 }
 
@@ -138,6 +141,7 @@ a.gx-stat:hover{border-color:var(--ink)}
 /* ---------- toasts ---------- */
 .gx-tray{position:fixed;right:16px;bottom:16px;z-index:10001;display:grid;gap:10px;justify-items:end;pointer-events:none}
 body:has(.gt-sample) .gx-tray{bottom:100px}
+@media (min-width:641px) and (max-width:1024px){body:has(.gt-sample) .gx-tray{bottom:130px}}
 .gx-toast{position:relative;display:flex;align-items:center;gap:12px;min-width:260px;max-width:340px;background:#10131C;color:#EDEFF2;border-radius:16px;padding:12px 16px 12px 12px;box-shadow:0 14px 40px rgba(0,0,0,.35);transform:translateY(16px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.2,1.2),opacity .3s;font-family:var(--f-display,system-ui)}
 .gx-toast.in{transform:none;opacity:1}
 .gx-toast .gx-medal{flex:none;background:radial-gradient(circle at 35% 30%,#FFE79A,#F6C945 55%,#D99A1F);color:#5A3A00}
@@ -152,5 +156,5 @@ body:has(.gt-sample) .gx-tray{bottom:100px}
 .gx-burst s:nth-child(3n){background:#6F84F5}.gx-burst s:nth-child(3n+1){background:#F3A46B}
 .gx-burst s:nth-child(1){--x:-46px;--y:-30px}.gx-burst s:nth-child(2){--x:-30px;--y:-48px}.gx-burst s:nth-child(3){--x:0;--y:-54px}.gx-burst s:nth-child(4){--x:30px;--y:-46px}.gx-burst s:nth-child(5){--x:48px;--y:-26px}.gx-burst s:nth-child(6){--x:-52px;--y:0}.gx-burst s:nth-child(7){--x:52px;--y:4px}.gx-burst s:nth-child(8){--x:-38px;--y:30px}.gx-burst s:nth-child(9){--x:36px;--y:34px}.gx-burst s:nth-child(10){--x:-12px;--y:46px}.gx-burst s:nth-child(11){--x:14px;--y:-36px}
 @keyframes gx-pop{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg)}}
-@media (max-width:640px){.gx-tray{left:12px;right:12px;justify-items:stretch}body:has(.gt-sample) .gx-tray{bottom:156px}.gx-toast{max-width:none}}
+@media (max-width:640px){.gx-tray{left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom,0px));justify-items:stretch}body:has(.gt-sample) .gx-tray{bottom:108px}.gx-toast{min-width:0;max-width:none;padding:10px 14px 10px 10px;gap:10px;border-radius:14px}.gx-toast .gx-medal{width:38px;height:38px}.gx-toast .gx-medal svg{width:20px;height:20px}.gx-toast b{font-size:15px}.gx-toast span span{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}}
 @media (prefers-reduced-motion:reduce){.gx-toast,.gx-bar i,.gx-ring .fg,.gx-card{transition:none}}
