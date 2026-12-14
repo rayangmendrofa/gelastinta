@@ -260,4 +260,50 @@
   var queued = false;
   new MutationObserver(function () { if (queued) return; queued = true; Promise.resolve().then(function () { queued = false; enhance(); }); }).observe(app, { childList: true });
   enhance();
+
+  /* ---------- enlarge a figure on a phone ----------
+     Lesson figures and lab graphs are drawn for a wide screen, so on a phone their labels get small.
+     Each one gets a small enlarge button that opens a copy full screen: drag or pinch to look around,
+     or turn the phone sideways to see it whole. The lab itself stays live underneath. */
+  var phone = window.matchMedia ? window.matchMedia('(max-width:640px)') : { matches: false };
+  var ZOOM_ICON = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function zoomButtons() {
+    if (!phone.matches) return;
+    Array.prototype.forEach.call(app.querySelectorAll('.pg-fig, .lab-stage'), function (host) {
+      if (!host.querySelector('svg') || host.closest('.gtb-measure, .gtb-leaf') || host.querySelector(':scope > .gx-zoom')) return;
+      var b = d.createElement('button'); b.type = 'button'; b.className = 'gx-zoom'; b.setAttribute('aria-label', 'Enlarge the figure');
+      b.innerHTML = ZOOM_ICON; host.appendChild(b);
+    });
+  }
+  function openZoom(host) {
+    var svg = host.querySelector('svg:not(.gx-zoom svg)'); if (!svg) return;
+    var copy = svg.cloneNode(true);
+    Array.prototype.forEach.call(copy.querySelectorAll('[style]'), function (el) { el.style.strokeDasharray = ''; el.style.strokeDashoffset = ''; el.style.transition = ''; });
+    var vb = svg.viewBox && svg.viewBox.baseVal, vw = vb && vb.width ? vb.width : svg.getBoundingClientRect().width * 2;
+    var cap = host.parentNode && host.parentNode.querySelector('.pg-cap');
+    var v = d.createElement('div'); v.className = 'gx-zv' + (host.classList.contains('lab-stage') ? ' lab' : '');
+    v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Enlarged figure');
+    v.innerHTML = '<div class="gx-zv-bar"><span><i class="gx-zv-p">Drag or pinch to look around \u00b7 turn your phone sideways to see it whole</i><i class="gx-zv-l">Pinch to zoom in</i></span><button type="button" class="gx-zv-x" aria-label="Close">\u00d7</button></div><div class="gx-zv-in"></div>' +
+      (cap ? '<p class="gx-zv-cap"></p>' : '');
+    var inner = v.querySelector('.gx-zv-in'); inner.appendChild(copy);
+    copy.style.width = Math.max(320, Math.min(Math.round(vw), 900)) + 'px'; copy.style.height = 'auto';
+    if (cap) v.querySelector('.gx-zv-cap').textContent = cap.textContent;
+    var back = d.activeElement;
+    function close() { v.remove(); d.documentElement.classList.remove('gx-zv-open'); d.removeEventListener('keydown', key); if (back && back.focus) back.focus(); }
+    function key(ev) { if (ev.key === 'Escape') close(); }
+    v.querySelector('.gx-zv-x').addEventListener('click', close);
+    d.addEventListener('keydown', key);
+    d.body.appendChild(v); d.documentElement.classList.add('gx-zv-open');
+    v.querySelector('.gx-zv-x').focus();
+    // start centred on the figure
+    requestAnimationFrame(function () { inner.scrollLeft = (inner.scrollWidth - inner.clientWidth) / 2; });
+  }
+  d.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.gx-zoom'); if (!b) return;
+    ev.preventDefault(); ev.stopPropagation(); openZoom(b.parentNode);
+  }, true);
+  var zq = false;
+  new MutationObserver(function () { if (zq) return; zq = true; requestAnimationFrame(function () { zq = false; zoomButtons(); }); }).observe(app, { childList: true, subtree: true });
+  if (phone.addEventListener) phone.addEventListener('change', zoomButtons);
+  zoomButtons();
 })();

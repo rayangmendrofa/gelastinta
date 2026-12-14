@@ -170,3 +170,33 @@ body:has(.gt-sample){padding-bottom:96px}
 .gt-gate-free{font-size:14px;color:#40456A}
 .gt-gate-x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:24px;line-height:1;color:#5A6275;cursor:pointer;padding:6px}
 a.sheet-card.gt-lock{position:relative}a.sheet-card.gt-lock::after{content:"";position:absolute;top:10px;right:10px;width:16px;height:16px;opacity:.7;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Fixes for the pack's own styles (14 Dec 2026).
+   1. Anything hidden with the hidden attribute stays hidden. The pack's .steps{display:grid} beat it, so
+      Practice always showed the worked steps whatever the button said.
+   2. Labs stack on narrow screens. The pack has a stacking rule at 900 px, but a later two column rule with a
+      300 px minimum for the controls overrode it, which squeezed the graph to a sliver on phones. */
+:root [hidden]{display:none}
+@media (max-width:900px){
+  :root .lab{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Figures on phones: more room for the drawing, and an enlarge button (shell.js) that opens it full screen */
+.gx-zoom{display:none}
+@media (max-width:640px){
+  :root .pg-fig{padding:4px}
+  :root .pg.pg-fig-page{padding-left:12px;padding-right:12px}
+  :root .lab-stage{padding:6px;border-radius:14px}
+  :root .pg-fig,:root .lab-stage{position:relative}
+  .gx-zoom{display:grid;place-items:center;position:absolute;top:6px;right:6px;z-index:3;width:40px;height:40px;border-radius:12px;border:1px solid rgba(16,19,28,.18);background:rgba(255,255,255,.92);color:#10131C;box-shadow:0 2px 8px rgba(16,19,28,.12);cursor:pointer;padding:0}
+  .gx-zoom:active{transform:scale(.94)}
+}
+html.gx-zv-open,html.gx-zv-open body{overflow:hidden}
+.gx-zv{position:fixed;inset:0;z-index:10050;display:flex;flex-direction:column;background:var(--surface,#fff);color:var(--ink,#10131C);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.gx-zv-bar{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--rule,rgba(16,19,28,.12));font:12.5px/1.35 var(--f-mono,ui-monospace,monospace);color:var(--muted,#5A6275)}
+.gx-zv-bar span{flex:1}.gx-zv-bar i{font-style:normal}.gx-zv-l{display:none}
+.gx-zv-x{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--ink,#10131C);color:var(--surface,#fff);font-size:24px;line-height:1;cursor:pointer}
+.gx-zv-in{flex:1 1 auto;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:safe center;padding:16px;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch;background-image:linear-gradient(var(--grid,rgba(0,0,0,.04)) 1px,transparent 1px),linear-gradient(90deg,var(--grid,rgba(0,0,0,.04)) 1px,transparent 1px);background-size:20px 20px}
+.gx-zv-in svg{flex:none;display:block;max-width:none;max-height:none}
+.gx-zv-cap{margin:0;padding:10px 16px 14px;border-top:1px solid var(--rule,rgba(16,19,28,.12));font:italic 15px/1.4 var(--f-body,Georgia,serif)}
+@media (orientation:landscape){.gx-zv-p{display:none}.gx-zv-l{display:inline}.gx-zv-in svg{width:100%!important;height:auto!important;max-height:calc(100dvh - 92px)!important}.gx-zv-cap{display:none}}

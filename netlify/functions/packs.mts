@@ -47,7 +47,7 @@ ${email ? `<p>Signed in as <b>${esc(email)}</b>.</p>${owned.length ? `<p>Your pa
 //   link preview tags with the pack's character card from src/og-cards.
 // The pack pages have no <head> of their own, and their script holds the text '</head>' and '</body>'
 // for the pages it builds, so everything goes straight after the <title>.
-const LAYER_V = '2026-12-14b'
+const LAYER_V = '2026-12-14d'
 const MATH_HEAD = `<link href="https://fonts.googleapis.com/css?family=STIX+Two+Text:400,400i&amp;display=swap" rel="stylesheet"><style data-gt-math>:root .eq,:root .m,:root var{font-family:'Cambria Math',Cambria,'STIX Two Text','Times New Roman',serif}</style>`
 const SITE = 'https://gelastinta.com'
 const shareTags = (key: string) => {
