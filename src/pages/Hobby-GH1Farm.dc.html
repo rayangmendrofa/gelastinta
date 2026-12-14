@@ -968,12 +968,17 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 <div class="gh-why">
 <p>The greenhouses break the way real ones do. A pump trips, a pipe bursts, drippers clog, a sensor drifts or a stock tank runs dry. Some faults show on the map and some only in the numbers on the PLC cabinet’s panels. The game can hide 20 different faults.</p>
+<p>Finding the fault is a job of its own. The diagnose window opens the greenhouse as a live schematic of 28 parts. Tap a part and check it the way a technician would. Look, listen and feel, take a multimeter or a bucket to it, read the PLC inputs and outputs, or give it a test run. Every reading goes into a notebook, and when the clues add up you name the part and how it failed. Kak Yuni gives hints if you ask, and the fewer checks you need, the better the score.</p>
 <p>Once you have found the fault, you fix it in a short repair game that suits the job, or you pay the technician to come out. A clean, quick repair earns extra experience, and the PLC cabinet has a practice mode for every repair game.</p>
 </div>
+<figure class="stack g8" style="margin:0">
+<div class="gm-shot gf-px gf-dark"><img src="/_blob/078b98f701378712e7781088a253ed5e" alt="The diagnose window for greenhouse GH-1: a live schematic of the tank, pump, strainer, sensors, four beds and PLC cabinet, with Bed 3's drippers selected, check buttons for Look, Bucket test, Trend, PLC I/O and Test run, and two clues written in the notebook" loading="lazy"></div>
+<figcaption>FIG. 08 · THE DIAGNOSE WINDOW. GH-1 AS A LIVE SCHEMATIC, BED 3’S DRIPPERS CHECKED AND THE CLUES IN THE NOTEBOOK.</figcaption>
+</figure>
 <ul class="gf-tags" aria-label="The seven repair games"><li>Patch a leak</li><li>Unclog the drippers</li><li>Reset an overload</li><li>Splice a cable</li><li>Calibrate a sensor</li><li>Mix the stock</li><li>Free a stuck part</li></ul>
 <figure class="stack g8" style="margin:0">
 <div class="gm-shot gf-px gf-dark"><img src="/_blob/61d8989a725b50fcd0413b71fee22a78" alt="Three repair games: probing the three phases of a motor overload on a control panel, turning a trim knob until the PLC needle matches the reference meter on an EC sensor, and joining coloured cores to splice a sensor cable" loading="lazy"></div>
-<figcaption>FIG. 08 · THREE OF THE SEVEN REPAIR GAMES. RESET AN OVERLOAD, CALIBRATE A SENSOR, SPLICE A CABLE.</figcaption>
+<figcaption>FIG. 09 · THREE OF THE SEVEN REPAIR GAMES. RESET AN OVERLOAD, CALIBRATE A SENSOR, SPLICE A CABLE.</figcaption>
 </figure>
 </div>
 </section>
@@ -993,7 +998,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <ul class="gf-tags" aria-label="The 17 helping games"><li>Plant rice</li><li>Take honey</li><li>Steady a ladder</li><li>Retell a story</li><li>Fly a kite</li><li>Catch catfish</li><li>Milk a cow</li><li>Start a tractor</li><li>Sort stock</li><li>Mind a stall</li><li>Drive the bus</li><li>Ride the post round</li><li>Sing in the choir</li><li>Mend nets</li><li>Logic gates in class</li><li>Weigh babies</li><li>Pour kopi</li></ul>
 <figure class="stack g8" style="margin:0">
 <div class="gm-shot gf-px gf-dark"><img src="/_blob/be1104b84aa6e56b5de39457fb0521ce" alt="Three helping games: planting rice in a row beside Bu Sari in the paddy, answering an AND gate question on the blackboard with Bu Guru Ernita, and driving the orange Hulayo Utara bus to a stop with Pak Halawa" loading="lazy"></div>
-<figcaption>FIG. 09 · PLANT RICE WITH BU SARI, LOGIC GATES WITH BU GURU ERNITA, THE BUS ROUTE WITH PAK HALAWA.</figcaption>
+<figcaption>FIG. 10 · PLANT RICE WITH BU SARI, LOGIC GATES WITH BU GURU ERNITA, THE BUS ROUTE WITH PAK HALAWA.</figcaption>
 </figure>
 </div>
 </section>
@@ -1015,9 +1020,9 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 <div class="gh-four">
 <div class="gh-card"><p class="kicker">Control</p><h3 class="t-h3">The PLC, unchanged</h3><p>greenhouse.st runs in an IEC 61131-3 interpreter, one 50 ms scan at a time, one copy for each greenhouse. It is the same file that passes the automated tests.</p></div>
-<div class="gh-card"><p class="kicker">Model</p><h3 class="t-h3">Python in the browser</h3><p>The weather, air, crops, pumps and water chemistry are a physics model, with the farm, the story and the village rules on top. About 14,700 lines of Python, run by Pyodide.</p></div>
-<div class="gh-card"><p class="kicker">Screen</p><h3 class="t-h3">Pixel art in code</h3><p>About 13,000 lines of JavaScript draw the farm, the village, the rooms, the cutscenes and the mini games. Most of the art is drawn in code, and the sound effects are made in the browser as they play.</p></div>
-<div class="gh-card"><p class="kicker">Anywhere</p><h3 class="t-h3">Plays like an app</h3><p>It installs to a phone or laptop, plays offline after the first visit, and keeps your save in your browser. Nothing is sent anywhere.</p></div>
+<div class="gh-card"><p class="kicker">Model</p><h3 class="t-h3">Python in the browser</h3><p>The weather, air, crops, pumps and water chemistry are a physics model, with the farm, the story and the village rules on top. About 15,200 lines of Python, run by Pyodide.</p></div>
+<div class="gh-card"><p class="kicker">Screen</p><h3 class="t-h3">Pixel art in code</h3><p>About 14,000 lines of JavaScript draw the farm, the village, the rooms, the cutscenes and the mini games. Most of the art is drawn in code, and the sound effects are made in the browser as they play. Four music tracks follow the day, the night and the story.</p></div>
+<div class="gh-card"><p class="kicker">Anywhere</p><h3 class="t-h3">Plays like an app</h3><p>One layout fits phones held upright or sideways, tablets, foldables and desktops. It plays in English, Bahasa Indonesia, Bahasa Melayu and Filipino, installs like an app, plays offline after the first visit and keeps your save in your browser. Nothing is sent anywhere.</p></div>
 </div>
 <p class="plc-lead">The cheat box in the menu takes the names of dishes. Harinake gives you coins and fakhe nifalogu gives you experience.</p>
 </div>
@@ -1032,7 +1037,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 <div class="pxs" role="img" aria-label="Pixel scene: the GelasTinta farmer tugs at a carrot, struggles, and pulls up a giant one" style="--n:16;--t:2240ms"><img src="/_blob/41df8df44ba175dc0e9bb340962dae0d" alt="" draggable="false"></div>
 </div>
-<p class="plc-lead">Start on Grandpa’s farm with three packets of kangkung and one greenhouse. The farmer shows you around on the first morning, and your place in the notebook is kept in the Story book in the menu.</p>
+<p class="plc-lead">Start on Grandpa’s farm with three packets of kangkung and one greenhouse. The farmer shows you around on the first morning, and your place in the notebook is kept in the Story book in the menu. A quest tracker under the top bar shows what each story step, order and favour still needs.</p>
 <div><a class="btn gh-big" href="/projects/gh1-greenhouse/play/" data-gh1-play>Play in your browser ▸</a></div>
 <div class="td-box gh-box" data-gh1-embed>
 <img class="td-poster" src="/_blob/1d93cbf852a7c4145c9d6eb297d06f41" alt="The first morning on the farm: the little house and market stall, a neighbour waiting by the path, the seed beds, the water tank and PLC cabinet beside greenhouse GH-1, and the farmer saying welcome" loading="lazy" style="image-rendering:pixelated">
@@ -1040,8 +1045,12 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 <div class="gh-under">
 <a class="gh-link" href="/projects/gh1-greenhouse/play/" data-gh1-play target="_blank" rel="noopener">Open full screen ↗</a>
-<p class="meta muted">Works on phones too, held sideways, and it installs as an app. Your progress is saved in your browser and nothing is sent anywhere.</p>
+<p class="meta muted">Works on phones held upright or sideways, on tablets and foldables, and it installs as an app. Your progress is saved in your browser and nothing is sent anywhere.</p>
 </div>
+<figure class="stack g8" style="margin:0">
+<div class="gm-shot gf-px gf-dark"><img src="/_blob/3c679903639261f880c90bbe1de854d0" alt="The game on a phone held upright: the farm with sheep, chickens and pigs, the road to Molaö, a joystick, the Use button, the seed bar and the menu along the bottom. Beside it, the diagnose window in its tall layout, the schematic on top and the checks for pump P-201 below" loading="lazy"></div>
+<figcaption>FIG. 11 · ON A PHONE HELD UPRIGHT. THE FARM, AND THE DIAGNOSE WINDOW IN ITS TALL LAYOUT.</figcaption>
+</figure>
 </div>
 </section>
 
@@ -1059,7 +1068,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li>The shade net, cooling, fogging and light sum watering are functions the PLC always has. Until you buy the hardware, their set points sit where they never act.</li>
 <li>Crops, animals, land, coins, levels, the story and the village are game, on a faster clock.</li>
 </ul>
-<p class="meta muted" style="font-size:13px;color:#9DA3B3">The engineering, tests and documents are on the <a href="Industry-GH1.dc.html" style="color:inherit">GH-1 Tropical Greenhouse</a> page. The code is MIT licensed (<a href="https://github.com/rayangmendrofa/horticulture-farm-plc/blob/main/LICENSE" style="color:inherit">LICENSE</a>). The farmer comes from my own GelasTinta character pack, and the animal sprites and the soil texture are my own.</p>
+<p class="meta muted" style="font-size:13px;color:#9DA3B3">The engineering, tests and documents are on the <a href="Industry-GH1.dc.html" style="color:inherit">GH-1 Tropical Greenhouse</a> page. The game’s code and its guides are on GitHub in <a href="https://github.com/rayangmendrofa/gh1-farm-game" style="color:inherit">gh1-farm-game</a>, MIT licensed. The farmer comes from my own GelasTinta character pack, and the animal sprites and the soil texture are my own. The four music tracks were made with ElevenLabs Music on Higgsfield.</p>
 </div>
 </section>
 
