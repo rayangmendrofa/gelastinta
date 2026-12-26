@@ -16,8 +16,8 @@ PAGE = sys.argv[1] if len(sys.argv) > 1 else 'src/pages/Talks.dc.html'
 PER = 10
 C, S = math.cos(math.radians(30)), 0.5
 INK = '#10131C'
-BW, GAP, BD = 32, 2.4, 82          # book width (X), gap, depth (Y)
-D, T, PT, H = 100, 12, 12, 200     # case inner depth, panel thickness, plank thickness, clear height of a shelf
+BW, GAP, BD = 46, 3, 84            # book width (X), gap, depth (Y)
+D, T, PT, H = 100, 14, 14, 272     # case inner depth, panel thickness, plank thickness, clear height of a shelf
 PLINTH = 22
 OX, OY = 0, 0                      # filled in later
 
@@ -97,21 +97,27 @@ def book_svg(i, b, x, z):
     c, t, b1, b2 = b['c'], b['t'], b['b1'], b['b2']
     g = [f'<g class="ib" data-ib="{i}" data-pick="{i}" role="button" tabindex="0" aria-label="{esc(b["label"])}">']
     g.append(f'<polygon points="{pts((x, y + BD, z), (x + BW, y + BD, z), (x + BW, y, z), (x, y, z))}" class="ib-sh"/>')
-    # right face (the back cover), top (pages between the boards), then the spine
-    g.append(poly([(x + BW, y, z), (x + BW, y + BD, z), (x + BW, y + BD, z + h), (x + BW, y, z + h)], shade(c, .78), 'class="e"'))
+    g.append(poly([(x + BW, y, z), (x + BW, y + BD, z), (x + BW, y + BD, z + h), (x + BW, y, z + h)], shade(c, .8), 'class="e"'))
     g.append(poly([(x, y, z + h), (x + BW, y, z + h), (x + BW, y + BD, z + h), (x, y + BD, z + h)], '#FBF3E2', 'class="e"'))
     g.append(poly([(x, y, z + h), (x + BW, y, z + h), (x + BW, y + 4, z + h), (x, y + 4, z + h)], c, 'class="e"'))
-    g.append(poly([(x + 2.5, y + 8, z + h), (x + BW - 2.5, y + 8, z + h), (x + BW - 2.5, y + BD - 4, z + h), (x + 2.5, y + BD - 4, z + h)], 'none', 'class="pg"'))
     g.append(poly([(x, y, z), (x + BW, y, z), (x + BW, y, z + h), (x, y, z + h)], c, 'class="e sp"'))
-    for zz in (z + h - 12, z + 9):
-        g.append(poly([(x, y, zz), (x + BW, y, zz), (x + BW, y, zz + 4), (x, y, zz + 4)], b1, ''))
-        g.append(poly([(x, y, zz + (-6 if zz > z + h / 2 else 7)), (x + BW, y, zz + (-6 if zz > z + h / 2 else 7)), (x + BW, y, zz + (-4 if zz > z + h / 2 else 9)), (x, y, zz + (-4 if zz > z + h / 2 else 9))], b2, ''))
-    g.append(face_text(x + BW / 2, y, z + h - 26, esc(b['n']), 10, t, 'middle', 700, "'Ubuntu Mono',ui-monospace,monospace"))
-    avail = h - 62
-    title = b['short']
-    maxc = int(avail / (11.5 * 0.53))
-    if len(title) > maxc: title = title[:maxc - 1].rstrip() + '…'
-    g.append(face_text(x + BW / 2 + 4, y, z + h - 34, esc(title), 11.5, t, 'start', 800, vertical=True))
+    # one band at the foot, the number on a small label at the head
+    g.append(poly([(x, y, z + 12), (x + BW, y, z + 12), (x + BW, y, z + 18), (x, y, z + 18)], b1, ''))
+    g.append(poly([(x, y, z + 21), (x + BW, y, z + 21), (x + BW, y, z + 23), (x, y, z + 23)], b2, ''))
+    g.append(poly([(x + 8, y, z + h - 10), (x + BW - 8, y, z + h - 10), (x + BW - 8, y, z + h - 30), (x + 8, y, z + h - 30)], '#FBF9F4', 'class="e thin"'))
+    g.append(face_text(x + BW / 2, y, z + h - 24, esc(b['n']), 12.5, INK, 'middle', 700, "'Ubuntu Mono',ui-monospace,monospace"))
+    words, avail, size = b['short'], h - 66, 16
+    per = int(avail / (size * 0.54))
+    lines = [words]
+    if len(words) > per:
+        # two lines, split at the space nearest the middle
+        sp = [k for k, ch in enumerate(words) if ch == ' ']
+        cut = min(sp, key=lambda k: abs(k - len(words) / 2)) if sp else len(words) // 2
+        lines = [words[:cut].strip(), words[cut:].strip()]
+        size = 14.5
+    for k, ln in enumerate(lines):
+        off = (k - (len(lines) - 1) / 2) * (size * 1.08)
+        g.append(face_text(x + BW / 2 - off - size * 0.36, y, z + h - 40, esc(ln), size, t, 'start', 800, vertical=True))
     g.append('</g>')
     return ''.join(g)
 
@@ -132,8 +138,8 @@ def parse_books(s):
         short = html.unescape(re.search(r'class="sp-t">([^<]*)<', bl).group(1))
         label = html.unescape(re.search(r'aria-label="([^"]*)"', bl).group(1))
         hp = float(var.get('h', '94%').rstrip('%')) / 100
-        hh = round(150 + (hp - 0.88) * 300 + (k * 7 % 11))
-        books.append(dict(block=bl, c=var.get('c', '#FFFFFF'), t=var.get('t', INK), b1=var.get('b1', INK), b2=var.get('b2', '#888888'), n=n, short=short, label=label, h=max(146, min(186, hh))))
+        hh = 234 + (k * 5 % 4) * 5
+        books.append(dict(block=bl, c=var.get('c', '#FFFFFF'), t=var.get('t', INK), b1=var.get('b1', INK), b2=var.get('b2', '#888888'), n=n, short=short, label=label, h=hh))
     return m, books
 
 
@@ -152,6 +158,7 @@ def scene(books):
         parts.append(f'<line x1="{P(xx, D, PLINTH)[0]:.1f}" y1="{P(xx, D, PLINTH)[1]:.1f}" x2="{P(xx, D, ztop - 2)[0]:.1f}" y2="{P(xx, D, ztop - 2)[1]:.1f}" class="bk"/>')
     parts.append(wood_side(0, 0, D, 0, ztop, '#C08A50', 3, 5))
     parts.append(box(0, 0, 0, L, D, PLINTH, '#D9AA6C', '#B9844A', '#A87640'))
+    parts.append(poly([(-T, 0, 0), (0, 0, 0), (0, 0, ztop - PT), (-T, 0, ztop - PT)], '#C99456', 'class="e"'))
     # shelves, bottom shelf first (the oldest books), each under a plank
     for r in range(nrow - 1, -1, -1):
         level = nrow - 1 - r
@@ -175,29 +182,21 @@ def scene(books):
     parts.append(wood_front(-T, 0, ztop - PT, L + 2 * T, PT, seed=9))
     parts.append(poly([(L, 0, 0), (L + T, 0, 0), (L + T, 0, ztop - PT), (L, 0, ztop - PT)], '#C99456', 'class="e"'))
     parts.append(wood_side(L + T, 0, D + 6, 0, ztop - PT, '#D9A766', 4, 1))
-    parts.append(poly([(-T, 0, 0), (0, 0, 0), (0, 0, ztop - PT), (-T, 0, ztop - PT)], '#C99456', 'class="e"'))
     parts.append(top_deco(L, ztop))
     parts.append(floor_deco(L))
     return ''.join(parts), L, ztop
 
 
 def row_deco(x, z, L):
-    """the gap at the end of the oldest shelf: a jar of pens and a little framed doodle"""
+    """the gap at the end of the oldest shelf: a jar of pens and a small lying book"""
     s = ''
-    w = L - x - 4
-    # framed card leaning on the back
-    fx, fy = x + 2, D - 22
-    s += poly([(fx, fy, z), (fx + w * 0.62, fy, z), (fx + w * 0.62, fy + 10, z + 92), (fx, fy + 10, z + 92)], '#FBF3E2', 'class="e"')
-    s += poly([(fx + 4, fy + 0.5, z + 5), (fx + w * 0.62 - 4, fy + 0.5, z + 5), (fx + w * 0.62 - 4, fy + 9.5, z + 87), (fx + 4, fy + 9.5, z + 87)], 'none', 'class="e thin"')
-    a, b2 = P(fx + 8, fy + 3, z + 30), P(fx + w * 0.62 - 8, fy + 8, z + 70)
-    s += f'<path d="M{a[0]:.1f},{a[1]:.1f} q6,-10 12,0 t12,0" class="doodle"/>'
-    # jar of pens
-    jx, jy = x + w * 0.62 + 10, 34
+    jx, jy = x + 30, 40
+    s += box(x + 6, 14, z, min(L - x - 14, 80), 52, 12, '#FBF3E2', '#5A82B3', '#46699A')
     for k, (dx, dy, col) in enumerate([(-3, 0, '#2B44C8'), (2, 3, '#E2463A'), (4, -2, '#F2C14E'), (-1, 4, '#3F7F3A')]):
-        p0, p1 = P(jx + dx * .4, jy + dy * .4, z + 30), P(jx + dx * 1.6, jy + dy * 1.6, z + 76 + k * 3)
-        s += f'<line x1="{p0[0]:.1f}" y1="{p0[1]:.1f}" x2="{p1[0]:.1f}" y2="{p1[1]:.1f}" stroke="{col}" stroke-width="3.2" stroke-linecap="round"/>'
-        s += f'<circle cx="{p1[0]:.1f}" cy="{p1[1]:.1f}" r="2.2" fill="{INK}"/>'
-    s += cyl(jx, jy, z, 11, 34, '#5A82B3', '#7FA0C8')
+        p0, p1 = P(jx + dx * .4, jy + dy * .4, z + 44), P(jx + dx * 1.6, jy + dy * 1.6, z + 92 + k * 3)
+        s += f'<line x1="{p0[0]:.1f}" y1="{p0[1]:.1f}" x2="{p1[0]:.1f}" y2="{p1[1]:.1f}" stroke="{col}" stroke-width="3.4" stroke-linecap="round"/>'
+        s += f'<circle cx="{p1[0]:.1f}" cy="{p1[1]:.1f}" r="2.3" fill="{INK}"/>'
+    s += cyl(jx, jy, z + 12, 12, 36, '#F2C14E', '#F6D57C')
     return s
 
 
@@ -208,8 +207,8 @@ def top_deco(L, z):
     for px in (sx0 + 6, sx1 - 10):
         s += box(px, sy, z, 4, 4, 118, '#E8E2D2', '#CFC7B4', '#B8B09C')
     s += box(sx0, sy - 3, z + 52, sx1 - sx0, 6, 60, '#F6D57C', '#F2C14E', '#D9A93A')
-    s += face_text((sx0 + sx1) / 2, sy - 3, z + 92, 'GELASTINTA · TALKS', 17, INK, 'middle', 800, "'Anton','Titillium Web',system-ui,sans-serif", extra='letter-spacing="2"')
-    s += face_text((sx0 + sx1) / 2, sy - 3, z + 72, 'Ideas as in Ink', 10, '#5B4A16', 'middle', 400, "'Ubuntu Mono',ui-monospace,monospace", extra='letter-spacing="1.5"')
+    s += face_text((sx0 + sx1) / 2, sy - 3, z + 90, 'GELASTINTA · TALKS', min(24, (sx1 - sx0) / 11), INK, 'middle', 800, "'Anton','Titillium Web',system-ui,sans-serif", extra='letter-spacing="2"')
+    s += face_text((sx0 + sx1) / 2, sy - 3, z + 68, 'Ideas as in Ink', 12, '#5B4A16', 'middle', 400, "'Ubuntu Mono',ui-monospace,monospace", extra='letter-spacing="1.5"')
     for px in (sx0 + 12, sx1 - 12):
         c = P(px, sy - 3, z + 82)
         s += f'<circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="3" fill="none" class="e"/>'
@@ -277,12 +276,13 @@ def floor_deco(L):
 CSS = r'''/* iso:start · isometric bookcase (tools/isoshelf.py) */
 .iso-v{display:block}
 .iso-wrap{display:flex;flex-direction:column;gap:14px}
-.iso-stage{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.iso-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:28px;align-items:start}
 .iso-art{position:relative}
 .iso-svg{display:block;width:100%;height:auto;overflow:visible}
 .iso-svg .e{stroke:#10131C;stroke-width:2;stroke-linejoin:round}
 .iso-svg .thin{stroke-width:1.2}
-.iso-svg .gr{fill:none;stroke:#A9733A;stroke-width:1.3;stroke-linecap:round;opacity:.75}
+.iso-svg .gr{fill:none;stroke:#A9733A;stroke-width:1.2;stroke-linecap:round;opacity:.5}
+.iso-svg text{paint-order:stroke;stroke:none}
 .iso-svg .bk{stroke:#8F5F33;stroke-width:1.4;opacity:.6}
 .iso-svg .pg{fill:none;stroke:#D9CDB2;stroke-width:1}
 .iso-svg .flr{fill:rgba(16,19,28,.16)}
@@ -309,11 +309,14 @@ CSS = r'''/* iso:start · isometric bookcase (tools/isoshelf.py) */
 @keyframes iso-pop{0%{transform:translate(-40px,40px) scale(.35) rotate(-8deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
 .iso-pop .cv-n{position:absolute;top:-14px;left:-10px;z-index:2;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;background:#10131C;color:#FBF9F6;padding:4px 9px;transform:rotate(-4deg)}
 .iso-note{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;opacity:.75;margin:12px 0 0}
+.iso-swipe{display:none}
 html[data-theme="dark"] .iso-art,html[data-theme="dark"] .iso-pop{filter:invert(1) hue-rotate(180deg)}
 html[data-theme="dark"] .iso-pop img{filter:none}
 @media (max-width:900px){
 .iso-stage{grid-template-columns:minmax(0,1fr)}
-.iso-art{max-width:560px;margin:0 auto;width:100%}
+.iso-art{width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.iso-art .iso-svg{width:auto;min-width:720px;max-width:none}
+.iso-swipe{display:block}
 .iso-pop{position:relative;top:auto}
 .iso-pop .cover{grid-template-rows:200px auto}
 }
@@ -356,8 +359,8 @@ def build(s):
     first, last = books[0]['n'], books[-1]['n']
     out = (f'<div class="shelf-stack iso-v"><div class="iso-wrap" data-shelf>' + bar(len(books)) +
            '<div class="iso-stage">'
-           f'<div class="iso-art"><svg class="iso-svg" viewBox="0 0 {W:.0f} {Hh:.0f}" role="group" aria-label="A bookcase of talks {first} to {last}. Pick a book to see it.">{art}</svg>'
-           '<p class="iso-note">Newest on the top shelf · every book is one talk</p></div>'
+           f'<div class="iso-left"><div class="iso-art"><svg class="iso-svg" viewBox="0 0 {W:.0f} {Hh:.0f}" role="group" aria-label="A bookcase of talks {first} to {last}. Pick a book to see it.">{art}</svg>'
+           '</div><p class="iso-note">Newest on the top shelf · every book is one talk<span class="iso-swipe">Swipe along the shelf to see every book →</span></p></div>'
            '<div class="iso-pop" aria-live="polite">' + ''.join(cards) + '</div>'
            '</div></div></div><!-- /shelf-stack -->')
     s = s[:m.start()] + out + s[m.end():]
@@ -365,7 +368,17 @@ def build(s):
     s = re.sub(r'/\* iso:start .*?/\* iso:end \*/\n', '', s, flags=re.S)
     s = s.replace('/* shelf:end */\n', '/* shelf:end */\n' + CSS, 1)
     # JS: keep the drawn books in step with the open card, and let Enter or Space pick a book
-    if '// iso:open' not in s:
+    # take out an earlier copy of the snippets, then put the current ones in
+    if '// iso:open' in s:
+        a = s.index("    // iso:open"); b = s.index("\n", s.index("fo.focus", a)) + 1
+        s = s[:a] + s[b:]
+        s = re.sub(r"    const fo = document.activeElement;\n(?=    const pos)", "", s)
+        s = s.replace("    const fo = document.activeElement;\n", "")
+    if '// iso:key' in s:
+        a = s.index("    // iso:key"); b = s.index("return; }\n", a) + len("return; }\n")
+        s = s[:a] + s[b:]
+    s = re.sub(r"    const sp = \(t\.querySelector\(.*?\n", "    const sp = b && b.querySelector('.spine'); if (sp) sp.focus();\n", s)
+    if True:
         s = s.replace("    const pos = w.querySelector('[data-shelf-pos]'); if (pos) pos.textContent = String(i + 1);",
                       "    const pos = w.querySelector('[data-shelf-pos]'); if (pos) pos.textContent = String(i + 1);\n"
                       "    // iso:open · the drawn book slides off its shelf, drawn last so it sits in front of its neighbours\n"
@@ -373,6 +386,7 @@ def build(s):
                       "    Array.from(w.querySelectorAll('[data-ib]')).forEach((g) => g.classList.toggle('on', +g.getAttribute('data-ib') === i));\n"
                       "    Array.from(w.querySelectorAll('.row')).forEach((r) => { const dg = r.querySelector('.deco'); Array.from(r.querySelectorAll('[data-ib]')).sort((a, b) => a.getAttribute('data-ib') - b.getAttribute('data-ib')).forEach((g) => r.insertBefore(g, dg)); });\n"
                       "    const gi = w.querySelector('[data-ib=\"' + i + '\"]'); if (gi) gi.parentNode.appendChild(gi);\n"
+                      "    const art = gi && gi.closest('.iso-art'); if (art && art.scrollWidth > art.clientWidth + 4) { const r = gi.getBoundingClientRect(), ar = art.getBoundingClientRect(); try { art.scrollTo({ left: art.scrollLeft + r.left - ar.left - ar.width / 2 + r.width / 2, behavior: 'smooth' }); } catch (err) { art.scrollLeft += r.left - ar.left - ar.width / 2; } }\n"
                       "    if (fo && fo !== document.activeElement && fo.closest && fo.closest('[data-ib]')) { try { fo.focus({ preventScroll: true }); } catch (err) { fo.focus(); } }", 1)
         s = s.replace("  shKey(e) {\n    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;",
                       "  shKey(e) {\n    // iso:key · Enter or Space on a drawn book picks it\n"
