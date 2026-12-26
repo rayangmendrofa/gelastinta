@@ -182,6 +182,9 @@ html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter
 JS = '''  // pf:start · playful layer: guess cards and asides (tools/playful.py)
   pfInit() {
     if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;

@@ -1126,6 +1126,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
 <p style="font-style:italic;font-size:22px">From dimming Sun to “fist my bump”, in four steps...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>A sun eating microbe threatens Earth. A science teacher wakes up alone on a ship light years away and meets Rocky, an alien engineer with the same problem.</li>
@@ -1133,6 +1134,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Rocky speaks in chords. Grace decodes them with a Fourier transform and a spreadsheet, the same first step most speech software takes.</li>
 <li><b style="color:#DD4027">4</b>The film builds Rocky as a real puppet, and the story swaps alien horror for friendship, setting Stratt’s ruthless desperation beside Rocky’s kind one.</li>
 </ol>
+
 
 
 
@@ -1276,6 +1278,9 @@ class Component extends DCLogic {
   // pf:start · playful layer: guess cards and asides (tools/playful.py)
   pfInit() {
     if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;

@@ -1014,15 +1014,6 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">05</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
 <!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/d16cd8dad5a0c6bca343866f8d440e50)"><div class="pf-in"><div class="pf-top"><span class="pf-name">A Battery You Could Eat</span><span class="pf-hp"><b>13</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 19"><span class="pf-badge">TALK 19</span></div><!-- /pf:c1 -->
-
-
-
-
-
-
-
-
-
 <p style="font-style:italic;font-size:22px">Vitamin on one side, capers on the other, gold in between...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Swallowable devices need power, and ordinary batteries are toxic and dangerous to swallow, so a team in Milan built a battery entirely from foods and approved food additives.</li>
@@ -1030,20 +1021,11 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>A 1 square centimetre cell runs at 0.65 volts, delivers 48 microamps for about 12 minutes, recharges for dozens of cycles, and two in series light an LED.</li>
 <li><b style="color:#007190">4</b>It is a first, but the energy is tiny, the housing is bulky, the capacity fades and nobody has swallowed one yet. Thin, printed versions come next.</li>
 </ol>
-
-
-
-
-
 <!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 25 Dec 2026</span><span aria-label="Rarity">★★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 <div class="col" style="margin-top:48px">
 <p class="kicker">Sources</p>
 <ol class="rh-src small"><li>I. K. Ilic, V. Galli, L. Lamanna, P. Cataldi, L. Pasquale, V. F. Annese, A. Athanassiou and M. Caironi, An Edible Rechargeable Battery, Advanced Materials 35, 2211400 (2023). Open access, CC BY 4.0. <a href="https://doi.org/10.1002/adma.202211400">doi.org/10.1002/adma.202211400</a></li></ol>
-
-
-
-
 </div>
 </div>
 </section>
@@ -1143,6 +1125,9 @@ class Component extends DCLogic {
   // pf:start · playful layer: guess cards and asides (tools/playful.py)
   pfInit() {
     if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;

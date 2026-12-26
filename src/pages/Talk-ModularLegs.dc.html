@@ -973,6 +973,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
 <p style="font-style:italic;font-size:22px">Build your own robot animal, in four steps...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Make one leg that is a whole robot, with one motor and its own battery and brain. It can already jump, roll and turn.</li>
@@ -980,6 +981,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Let machine learning pick good bodies and teach them to walk in simulation, and they work outdoors with no fine tuning.</li>
 <li><b style="color:#9B6838">4</b>Cut pieces off and a single controller keeps the rest moving, without being told what broke.</li>
 </ol>
+
 
 
 
@@ -1126,6 +1128,9 @@ class Component extends DCLogic {
   // pf:start · playful layer: guess cards and asides (tools/playful.py)
   pfInit() {
     if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;

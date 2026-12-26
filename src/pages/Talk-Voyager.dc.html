@@ -1055,6 +1055,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
 <p style="font-style:italic;font-size:22px">One day out, two days for an answer...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>On 18 November 2026 at 10:16:07 UTC, 17:16 in Jakarta, Voyager 1 became the first human made object one light day from Earth, about 25.9 billion km away.</li>
@@ -1062,6 +1063,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>It still works, on a plutonium power supply that loses about 4 watts a year, with two of its ten instruments on and a team that fixes it over a two day round trip.</li>
 <li><b style="color:#8A5214">4</b>On the way it found volcanoes on Io, took the Pale Blue Dot and entered interstellar space, and it still carries a golden record with a gamelan piece from Yogyakarta and a greeting in Indonesian.</li>
 </ol>
+
 
 
 
@@ -1175,6 +1177,9 @@ class Component extends DCLogic {
   // pf:start · playful layer: guess cards and asides (tools/playful.py)
   pfInit() {
     if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;

@@ -817,7 +817,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 <section data-st-ch="Intro" id="main" class="sec cp-hero rule-b" style="padding-top:48px">
-<img class="cp-hero-bg" src="/_blob/89de67601bb4bef70e637890505e1ab4" alt="" aria-hidden="true" style="object-position:50% 50%;filter:saturate(1.05)">
+<video class="cp-hero-bg" src="/_blob/a66c16876b4808b70ddb39ce40a63e9d" poster="/_blob/27639bf5bb522bb7a32ffa20494b01fe" autoplay muted loop playsinline aria-hidden="true" style="object-position:50% 50%"></video>
 <div class="cp-hero-shade" aria-hidden="true" style="background:linear-gradient(90deg,rgba(5,18,48,.97) 0%,rgba(5,18,48,.88) 46%,rgba(5,18,48,.25) 100%)"></div>
 <div class="wrap" style="position:relative;z-index:2">
 <div class="col stack g16">
@@ -834,7 +834,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <a class="meta" href="https://doi.org/10.1038/s41586-024-08514-6" style="min-height:44px;display:inline-flex;align-items:center;align-self:flex-start">doi.org/10.1038/s41586-024-08514-6 ↗</a>
 </div>
 </aside>
-<p class="meta" style="font-size:11px;margin-top:8px;opacity:.85">Behind the title, a plaza full of dots, each group sliding round its own little loop. I drew it from the model further down, not from a photo.</p>
+<p class="meta" style="font-size:11px;margin-top:8px;opacity:.85">Behind the title, a drawn crowd that keeps shuffling round one person. GIF picked by me.</p>
 </div>
 </div>
 </section>
@@ -1080,16 +1080,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">06</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
-<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/89de67601bb4bef70e637890505e1ab4)"><div class="pf-in"><div class="pf-top"><span class="pf-name">Eighteen Seconds a Lap</span><span class="pf-hp"><b>19</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 17"><span class="pf-badge">TALK 17</span></div><!-- /pf:c1 -->
-
-
-
-
-
-
-
-
-
+<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/27639bf5bb522bb7a32ffa20494b01fe)"><div class="pf-in"><div class="pf-top"><span class="pf-name">Eighteen Seconds a Lap</span><span class="pf-hp"><b>19</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 17"><span class="pf-badge">TALK 17</span></div><!-- /pf:c1 -->
 <p style="font-style:italic;font-size:22px">Pack people tight enough and the crowd becomes a clock...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Filming four San Fermín festivals from the balconies, a Lyon and Pamplona team measured the density and motion of a crowd of about 5,000 people in a 50 by 20 metre square.</li>
@@ -1097,20 +1088,11 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>A model built only from Newton’s law and symmetry explains it. Friction with the ground acts like an odd spring that sends the crowd round, and a narrower crowd sways faster.</li>
 <li><b style="color:#CC1236">4</b>The same orbits appear in footage of the 2010 Love Parade disaster, so watching for the rhythm could warn of danger, though it has only been shown in these two crowds so far.</li>
 </ol>
-
-
-
-
-
 <!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 11 Dec 2026</span><span aria-label="Rarity">★★★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 <div class="col" style="margin-top:48px">
 <p class="kicker">Sources</p>
 <ol class="rh-src small"><li>F. Gu, B. Guiselin, N. Bain, I. Zuriguel and D. Bartolo, Emergence of collective oscillations in massive human crowds, Nature 638, 112 to 119 (2025), with its Methods and Supplementary Videos. Open access, CC BY NC ND 4.0. <a href="https://doi.org/10.1038/s41586-024-08514-6">doi.org/10.1038/s41586-024-08514-6</a></li><li>D. Helbing and P. Mukerji, Crowd disasters as systemic failures, analysis of the Love Parade disaster, EPJ Data Science 1, 7 (2012), reference 4 of the paper, for the Duisburg background. <a href="https://doi.org/10.1140/epjds7">doi.org/10.1140/epjds7</a></li></ol>
-
-
-
-
 </div>
 </div>
 </section>
@@ -1210,6 +1192,9 @@ class Component extends DCLogic {
   // pf:start · playful layer: guess cards and asides (tools/playful.py)
   pfInit() {
     if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;

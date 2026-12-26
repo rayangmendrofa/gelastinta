@@ -1015,6 +1015,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
 <p style="font-style:italic;font-size:22px">How to turn a hair clip into a fish...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Pin the feet of a kinked ribbon together and it buckles into a clip with two stable shapes and an energy hill between them.</li>
@@ -1023,6 +1024,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>4</b>As a fish’s body, snapping doubled speed over a conventional twin, and a one servo version swam 2.03 body lengths per second in a lake.</li>
 <li><b style="color:#2B44C8">5</b>Fast per body length, less dominant in cm/s or efficiency. And plastic clips may wear out within hours.</li>
 </ol>
+
 
 
 
@@ -1165,6 +1167,9 @@ class Component extends DCLogic {
   // pf:start · playful layer: guess cards and asides (tools/playful.py)
   pfInit() {
     if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;

@@ -816,7 +816,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 <section data-st-ch="Intro" id="main" class="sec cp-hero rule-b" style="padding-top:48px">
-<img class="cp-hero-bg" src="/_blob/c89cdf03357ea1fab59af63d66276033" alt="" aria-hidden="true" style="object-position:50% 50%;image-rendering:pixelated">
+<img class="cp-hero-bg" src="/_blob/964793070a1905947422f544f09f53ba" alt="" aria-hidden="true" style="object-position:50% 50%;image-rendering:pixelated">
 <div class="cp-hero-shade" aria-hidden="true" style="background:linear-gradient(90deg,rgba(18,53,78,.97) 0%,rgba(18,53,78,.88) 46%,rgba(18,53,78,.2) 100%)"></div>
 <div class="wrap" style="position:relative;z-index:2">
 <div class="col stack g16">
@@ -833,7 +833,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <a class="meta" href="https://doi.org/10.1145/3102071.3110566" style="min-height:44px;display:inline-flex;align-items:center;align-self:flex-start">doi.org/10.1145/3102071.3110566 ↗</a>
 </div>
 </aside>
-<p class="meta" style="font-size:11px;margin-top:8px;opacity:.85">Behind the title, a little world my own WaveFunctionCollapse grew from an 8 by 8 sample. The paper’s figures are copyright ACM, so every picture on this page is mine.</p>
+<p class="meta" style="font-size:11px;margin-top:8px;opacity:.85">Behind the title, a village of roofs, roads, forests and lakes that my own WaveFunctionCollapse grew from one 32 by 32 sample. The blur on the right is the part still undecided. The paper’s figures are copyright ACM, so every picture on this page is mine.</p>
 </div>
 </div>
 </section>
@@ -1022,16 +1022,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">05</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
-<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/c89cdf03357ea1fab59af63d66276033)"><div class="pf-in"><div class="pf-top"><span class="pf-name">Sudoku on Steroids</span><span class="pf-hp"><b>13</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 18"><span class="pf-badge">TALK 18</span></div><!-- /pf:c1 -->
-
-
-
-
-
-
-
-
-
+<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/964793070a1905947422f544f09f53ba)"><div class="pf-in"><div class="pf-top"><span class="pf-name">Sudoku on Steroids</span><span class="pf-hp"><b>13</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 18"><span class="pf-badge">TALK 18</span></div><!-- /pf:c1 -->
 <p style="font-style:italic;font-size:22px">Cross things off first, guess later...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>WaveFunctionCollapse grows a big picture from a small sample by making sure every small window of the output appears exactly in the sample, and it spread through indie games within days of its 2016 release.</li>
@@ -1039,20 +1030,11 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Rebuilt in a logic solver, about 400 choices fill 2,304 cells with zero dead ends, even with the heuristic switched off. Constraint propagation does the heavy lifting.</li>
 <li><b style="color:#F37420">4</b>Restarting from scratch is fine for pictures, but rules that span the whole output, like every room being reachable, will need a solver that can backtrack.</li>
 </ol>
-
-
-
-
-
 <!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 18 Dec 2026</span><span aria-label="Rarity">★★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 <div class="col" style="margin-top:48px">
 <p class="kicker">Sources</p>
 <ol class="rh-src small"><li>I. Karth and A. M. Smith, WaveFunctionCollapse is Constraint Solving in the Wild, Proceedings of FDG’17, Hyannis, Massachusetts, August 2017. © 2017 ACM. <a href="https://doi.org/10.1145/3102071.3110566">doi.org/10.1145/3102071.3110566</a> · <a href="https://escholarship.org/uc/item/1f29235t">open copy at eScholarship</a></li><li>M. Gumin, WaveFunctionCollapse, GitHub repository, 2016, reference 11 of the paper. <a href="https://github.com/mxgmn/WaveFunctionCollapse">github.com/mxgmn/WaveFunctionCollapse</a></li></ol>
-
-
-
-
 </div>
 </div>
 </section>
@@ -1152,6 +1134,9 @@ class Component extends DCLogic {
   // pf:start · playful layer: guess cards and asides (tools/playful.py)
   pfInit() {
     if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;

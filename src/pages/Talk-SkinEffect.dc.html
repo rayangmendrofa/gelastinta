@@ -1005,6 +1005,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
 <p style="font-style:italic;font-size:22px">Leaky steps, noisy coins, one way light...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Single photons took an eight step quantum walk where every step throws away part of the vertical light, which makes the surviving light drift to one side. That drift is the skin effect.</li>
@@ -1012,6 +1013,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Amplitude damping placed before the loss reset every photon and, at full strength, killed the drift at any loss.</li>
 <li><b style="color:#40456A">4</b>The same damping placed after the loss kept the drift alive and at strong loss sped it up, so where the noise enters matters as much as how much there is.</li>
 </ol>
+
 
 
 
@@ -1129,6 +1131,9 @@ class Component extends DCLogic {
   // pf:start · playful layer: guess cards and asides (tools/playful.py)
   pfInit() {
     if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;

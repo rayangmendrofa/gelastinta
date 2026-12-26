@@ -1007,6 +1007,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
 <p style="font-style:italic;font-size:22px">Dream engineering, in four steps...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>People got stuck on puzzles, each with its own soundtrack, then slept in a lab.</li>
@@ -1014,6 +1015,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>The puzzles whose sounds were played showed up in dreams far more often.</li>
 <li><b style="color:#BE4A5F">4</b>Puzzles that made it into a dream were solved more often the next morning (42% vs 17%). Lucid effort didn’t help, and the evidence is still early.</li>
 </ol>
+
 
 
 
@@ -1163,6 +1165,9 @@ class Component extends DCLogic {
   // pf:start · playful layer: guess cards and asides (tools/playful.py)
   pfInit() {
     if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;

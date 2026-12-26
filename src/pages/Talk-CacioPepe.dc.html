@@ -974,6 +974,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
 <p style="font-style:italic;font-size:22px">Think of the pasta sauce as a dance floor...</p>
 <div class="chips" style="margin:20px 0">
 <span class="chip fill">Water</span>
@@ -985,6 +986,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Heat makes the proteins cling to each other, and near equal parts cheese and water they clump into one stringy lump</li>
 <li><b style="color:#907018">4</b>The fix is starch at about 2 to 3 % of the cheese weight, or citrate at 2 % or more, with a bit less water than cheese</li>
 </ol>
+
 
 
 
@@ -1126,6 +1128,9 @@ class Component extends DCLogic {
   // pf:start · playful layer: guess cards and asides (tools/playful.py)
   pfInit() {
     if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
