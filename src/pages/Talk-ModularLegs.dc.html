@@ -297,6 +297,20 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .duo figcaption{position:absolute;left:10px;top:10px;background:rgba(22,30,34,.85);color:#F7FBFC;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;padding:4px 8px}
 .catch{border:1px solid #434D51;background:#252E32;padding:22px;display:flex;flex-direction:column;gap:8px}
 @media (max-width:640px){.duo{grid-template-columns:minmax(0,1fr)}.duo figure + figure{border-left:0;border-top:1px solid #161E22}.readout.r3{grid-template-columns:minmax(0,1fr)}.readout.r3 div{border-right:0;border-bottom:1px solid #161E22}.readout.r3 div:last-child{border-bottom:0}.gbar.wide{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.gbar.wide .vl{font-size:17px}.gbar.wide .nm{grid-column:1 / -1}}
+/* yt:start */
+.yt-box{position:relative;aspect-ratio:16/9;border:1px solid #10131C;background:#10131C;overflow:hidden}
+.yt-box::before{content:"";position:absolute;inset:-12px;background:#10131C url(/_blob/58adc5b5cb21c58891e4c3bd7a9f59b8) center/cover;opacity:.5;filter:blur(3px) saturate(.85)}
+.yt-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;border:0;background:radial-gradient(circle at 50% 45%,rgba(16,19,28,.35),rgba(16,19,28,.82) 72%);color:#FBF9F4;cursor:pointer;font:inherit;text-align:center;transition:background .25s}
+.yt-play:hover{background:radial-gradient(circle at 50% 45%,rgba(16,19,28,.15),rgba(16,19,28,.7) 72%)}
+.yt-play b{font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:30px;line-height:1.1;max-width:22ch;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.yt-play b::before{content:"\25B6";display:block;font-size:44px;margin-bottom:10px;color:#F3A257;transition:transform .25s}
+.yt-play:hover b::before{transform:scale(1.12)}
+.yt-pill{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:#F3A257;color:#10131C;padding:4px 10px;border-radius:999px}
+.yt-sub{max-width:540px;font-size:16px;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.yt-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#10131C}
+@media (max-width:640px){.yt-sub{display:none}.yt-play b{font-size:22px}.yt-play b::before{font-size:34px}}
+html[data-theme="dark"] .yt-box{filter:invert(1) hue-rotate(180deg)}html[data-theme="dark"] .yt-box iframe{filter:none}
+/* yt:end */
 /* wada:start */:root{--wada-ink:#007190;--wada-fill:#F3A257}
 .cp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:3;background:linear-gradient(90deg,#F3A257 0.0% 33.33%,#34454C 33.33% 66.67%,#007190 66.67% 100.0%)}
 .gt-progress{background:linear-gradient(90deg,#F3A257 0.0% 33.33%,#34454C 33.33% 66.67%,#007190 66.67% 100.0%)}
@@ -701,6 +715,14 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="stat"><b>≈ 10¹¹</b><p>Possible bodies you can bolt together from five modules.</p></div>
 <div class="stat"><b>0 tuning</b><p>Controllers trained in simulation worked outdoors first try.</p></div>
 </div>
+<!-- yt:start -->
+<div class="col-wide" style="margin-top:48px">
+<div class="stack g8" style="margin-bottom:14px"><p class="kicker">Watch · my video</p><h3 class="t-h3">Prefer to watch? Here is the short version</h3></div>
+<div class="yt-box" data-yt="Hj6uW7azSA0" data-yt-t="Robot Legs That Are Each a Whole Robot">
+<button class="yt-play" type="button" data-yt-play aria-label="Play the video Robot Legs That Are Each a Whole Robot"><span class="yt-pill">Video · YouTube</span><b>Robot Legs That Are Each a Whole Robot</b><span class="yt-sub">From the GelasTinta channel. The player only loads from YouTube when you press play.</span></button>
+</div>
+</div>
+<!-- yt:end -->
 </div>
 </section>
 
@@ -999,8 +1021,36 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9200}}'>
 class Component extends DCLogic {
   // ── GelasTinta motion layer (anime.js v4) ─────────────────────────────
-  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.cmMount(); }
+  // yt:start · the video: the YouTube player is made only when someone presses play
+  ytInit() {
+    if (this.ytOff) return;
+    const local = /(^|\.)gelastinta\.com$|netlify\.app$|^localhost$|^127\./.test(location.hostname);
+    const on = (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-yt-play]') : null;
+      if (!b) return;
+      const box = b.closest('[data-yt]');
+      if (!box || box.querySelector('iframe')) return;
+      e.preventDefault();
+      const id = box.getAttribute('data-yt');
+      // away from the website (the design canvas, a saved copy) the video opens on YouTube
+      if (!local) { window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener'); return; }
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      f.title = 'Video, ' + (box.getAttribute('data-yt-t') || 'GelasTinta');
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+      f.setAttribute('allowfullscreen', '');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      box.appendChild(f);
+      b.remove();
+      try { f.focus({preventScroll: true}); } catch (err) { void err; }
+    };
+    document.addEventListener('click', on, true);
+    this.ytOff = () => { document.removeEventListener('click', on, true); this.ytOff = null; };
+  }
+  // yt:end
+  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.cmMount(); this.ytInit(); }
   componentWillUnmount() {
+    if (this.ytOff) this.ytOff();
     if (this.thOff) this.thOff();
     this.gtFigStop();
     clearTimeout(this.gtWait);
