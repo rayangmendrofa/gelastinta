@@ -1015,7 +1015,7 @@ class Component extends DCLogic {
     this.ytOff = () => { document.removeEventListener('click', on, true); this.ytOff = null; };
   }
   // yt:end
-  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.cmMount(); this.ytInit(); }
+  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.ytInit(); this.cmMount(); }
   componentWillUnmount() {
     if (this.ytOff) this.ytOff();
     if (this.thOff) this.thOff();
