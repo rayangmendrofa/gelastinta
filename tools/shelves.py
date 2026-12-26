@@ -64,6 +64,10 @@ WEIGHT = r"""/* weight:start · books with thickness and weight (tools/shelves.p
 """
 
 
+sys.path.insert(0, __import__('os').path.dirname(__file__))
+from shelfart import WOOD, SIGN, DECO_LAST, DECO_FULL  # noqa: E402
+
+
 def bar(n):
     return ('<div class="shelf-bar"><button type="button" class="sh-btn" data-shelf-step="-1" aria-label="Previous book">←</button>'
             f'<span class="sh-count" aria-live="polite"><b data-shelf-pos>1</b> / {n}</span>'
@@ -103,11 +107,10 @@ def reflow(s):
         label = 'Newest first' if r == 0 else 'Older talks'
         out.append(f'<p class="shelf-row-k">{label} · Talks {first} to {last}</p>')
         out.append('<div class="shelf-wrap" data-shelf>' + bar(len(row)) +
-                   f'<div class="shelf tall" role="group" aria-label="Talks {first} to {last}">')
+                   f'<div class="shelf tall" role="group" aria-label="Talks {first} to {last}" data-plate="Talks {first} to {last}">')
         for i, b in enumerate(row):
             out.append(renum(b, i, g)); g += 1
-        if r == len(rows) - 1 and len(row) < PER:
-            out.append(DECO)
+        out.append(DECO_LAST if r == len(rows) - 1 and len(row) < PER else DECO_FULL[r % 2])
         out.append('<span class="bookend" aria-hidden="true"></span></div></div>')
     out.append('</div><!-- /shelf-stack -->')
     s = s[:m.start()] + ''.join(out) + s[m.end():]
