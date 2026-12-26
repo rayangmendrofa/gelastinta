@@ -302,6 +302,61 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .gbar.wide .vl{white-space:nowrap}
 .catch{border:1px solid #4D5160;background:#1F2333;padding:22px;display:flex;flex-direction:column;gap:10px}
 @media (max-width:640px){.readout.r3{grid-template-columns:minmax(0,1fr)}.readout.r3 div{border-right:0;border-bottom:1px solid #111314}.readout.r3 div:last-child{border-bottom:0}.gbar.wide{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.gbar.wide .vl{font-size:17px}.gbar.wide .nm{grid-column:1 / -1}}
+/* pf:start · playful layer (tools/playful.py) */
+.pf-guess{border:2px solid #10131C;background:#FBF9F6;padding:18px 20px;margin:28px 0;box-shadow:6px 6px 0 var(--wada-fill,#2B44C8)}
+.pf-q{margin:0 0 14px;font-size:19px;line-height:1.45;font-weight:600}
+.pf-tag{display:inline-block;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#10131C;color:#FBF9F6;padding:3px 8px;margin:0 10px 6px 0;vertical-align:2px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:10px}
+.pf-opts button{font:inherit;font-size:16px;padding:9px 16px;border:2px solid #10131C;background:#FFFFFF;color:#10131C;cursor:pointer;border-radius:999px;transition:transform .15s,background .2s}
+.pf-opts button:hover{transform:translateY(-2px)}
+.pf-guess.done .pf-opts button{cursor:default;transform:none;opacity:.55}
+.pf-guess.done .pf-opts button.right{opacity:1;background:var(--wada-fill,#2B44C8);color:var(--pf-on,#10131C)}
+.pf-guess.done .pf-opts button.wrong{opacity:1;text-decoration:line-through}
+.pf-reveal{display:none;margin:14px 0 0;font-size:17px;line-height:1.55}
+.pf-guess.done .pf-reveal{display:block;animation:pfIn .35s ease-out}
+@keyframes pfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
+.pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
+.pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
+.pf-meme:nth-of-type(even){transform:rotate(.6deg)}
+.pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
+.pf-meme p{margin:0;font-size:17px;line-height:1.6}
+.pf-meme .meta{display:block;font-size:11px;opacity:.8;margin-top:6px}
+.pf-card{position:relative;max-width:560px;margin:26px auto 8px;padding:14px;border-radius:20px;background:linear-gradient(150deg,var(--wada-fill,#2B44C8),var(--wada-ink,#10131C));box-shadow:0 18px 40px rgba(16,19,28,.28);transform:rotate(-1.4deg);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.pf-card:hover{transform:rotate(0) translateY(-4px)}
+.pf-card::before,.pf-card::after{content:"";position:absolute;width:120px;height:28px;background:rgba(244,236,214,.88);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:2}
+.pf-card::before{top:-13px;left:-18px;transform:rotate(-28deg)}
+.pf-card::after{bottom:-12px;right:-20px;transform:rotate(-24deg)}
+.pf-in{background:#FBF9F6;border:2px solid #10131C;border-radius:12px;padding:14px 18px 16px;color:#10131C}
+.pf-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pf-name{font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.15}
+.pf-hp{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;white-space:nowrap}
+.pf-hp b{font-size:20px;color:var(--wada-ink,#10131C)}
+.pf-art{position:relative;aspect-ratio:16/9;margin:10px 0 12px;border:2px solid #10131C;background:#10131C var(--pf-img) center/cover;overflow:hidden}
+.pf-art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,rgba(255,220,250,.25) 52%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
+.pf-card:hover .pf-art::after{transform:translateX(120%)}
+.pf-badge{position:absolute;left:8px;top:8px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;background:#FBF9F6;color:#10131C;border:2px solid #10131C;padding:2px 8px;z-index:1}
+.pf-in > p[style*="italic"]{font-size:17px !important;margin:0 0 8px;padding:6px 10px;border-left:4px solid var(--wada-fill,#2B44C8);background:rgba(16,19,28,.04)}
+.pf-in .steps{margin-top:10px !important}
+.pf-in .steps li{font-size:15px;line-height:1.5}
+.pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
+.pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter:none}
+@media (max-width:640px){
+.pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-q{font-size:17px}
+.pf-card{transform:rotate(-.8deg);padding:10px}
+.pf-card::before,.pf-card::after{width:80px;height:22px}
+.pf-name{font-size:19px}
+.pf-aside::after{display:none}
+}
+.pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pf-toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+.pf-guess{--pf-on:#FFFFFF}
+/* pf:end */
 /* wada:start */:root{--wada-ink:#051230;--wada-fill:#CC1236}
 .cp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:3;background:linear-gradient(90deg,#EEB480 0.0% 33.3%,#CC1236 33.3% 66.7%,#051230 66.7% 100.0%)}
 .gt-progress{background:linear-gradient(90deg,#EEB480 0.0% 33.3%,#CC1236 33.3% 66.7%,#051230 66.7% 100.0%)}
@@ -787,7 +842,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <section class="sec">
 <div class="wrap article">
 <div class="col">
-<p class="dropcap">Every year on 6 July, just before noon, about five thousand people dressed in white, with red handkerchiefs, squeeze into a small square in Pamplona, in the north of Spain. It is the Chupinazo, the opening of the San Fermín festival. They sing, they drink, they wait for a rocket. And for the last half hour before it goes off, the whole crowd starts to sway. Not randomly. Whole patches of hundreds of people slide round in slow loops, the same way, together, with nobody telling them to.</p>
+<p class="dropcap">Every year on 6 July, just before noon, about five thousand people dressed in white, with <span class="pf-aside" tabindex="0" data-aside="The pañuelo rojo, tied on the moment the rocket goes up.">red handkerchiefs</span>, squeeze into a small square in Pamplona, in the north of Spain. It is the Chupinazo, the opening of the San Fermín festival. They sing, they drink, they wait for a rocket. And for the last half hour before it goes off, the whole crowd starts to sway. Not randomly. Whole patches of hundreds of people slide round in slow loops, the same way, together, with nobody telling them to.</p>
 <p>A team of physicists from Lyon and Pamplona spent four festivals filming this from the balconies. Their paper is about a question that sounds simple and turns out to be deep. When a crowd gets this packed, do you need to understand each person to predict what it does? Or does it start behaving like a material with its own laws, the way coffee swirls in a cup without anyone thinking about the molecules? Their answer is the second one, and the law they found is strange enough that physicists have a special word for it. It is odd.</p>
 </div>
 <div class="col-wide cols-4" style="margin-top:48px">
@@ -837,7 +892,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col" style="margin-top:28px">
 <p class="kicker">Step 2</p>
 <h4 class="rh-step">Count heads</h4>
-<p>A neural network called P2PNet finds people in dense crowd photos. It came pretrained on 300 crowd images, and the team retrained it on just four of their own frames that they had marked by hand. Its counts agreed with hand counts to within 5%. Giant balloons and flags kept blocking the view, so a second network, trained on 15 marked pictures, cut those out of every frame. Dividing the heads in each 1.5 metre square by its area gives the density, people per square metre, everywhere in the square.</p>
+<p>A neural network called P2PNet finds people in dense crowd photos. It came pretrained on 300 crowd images, and the team retrained it on <span class="pf-aside" tabindex="0" data-aside="Four pictures. Most of us need more tries than that to learn a new phone.">just four of their own frames</span> that they had marked by hand. Its counts agreed with hand counts to within 5%. Giant balloons and flags kept blocking the view, so a second network, trained on 15 marked pictures, cut those out of every frame. Dividing the heads in each 1.5 metre square by its area gives the density, people per square metre, everywhere in the square.</p>
 </div>
 <div class="col" style="margin-top:28px">
 <p class="kicker">Step 3</p>
@@ -881,7 +936,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 
 <div class="col" style="margin-top:36px">
-<p>Two other results here surprised me. The fast spots, where a patch of crowd is moving quickly, never grow bigger than a few metres, whatever the density. And the local speed has nothing to do with the local density. Traffic engineers live by a rule called the fundamental diagram, which says that the more packed a crowd or a road is, the slower it flows. In this crowd that rule simply does not apply. What does grow is agreement about direction. Past ρ*, patches more than ten metres apart start pointing the same way. Hundreds of people move in the same direction with no one leading.</p>
+<p>Two other results here surprised me. The fast spots, where a patch of crowd is moving quickly, never grow bigger than a few metres, whatever the density. And the local speed has nothing to do with the local density. Traffic engineers live by a rule called the fundamental diagram, which says that the more packed a crowd or a road is, the slower it flows. In this crowd that rule simply does not apply. What does grow is agreement about direction. Past ρ*, patches more than ten metres apart start pointing the same way. Hundreds of people move in the same direction with no one leading.</p><!-- pf:m --><figure class="pf-meme"><img src="/_blob/38f05b0c9c90b71c9f067002dd129765" alt="Four grinning cartoon villains standing shoulder to shoulder" loading="lazy"><p>Hundreds of strangers past ρ*, all pointing the same way with nobody leading.<span class="meta">Meme picked by me. Still from the 1967 Spider-Man cartoon, © Marvel.</span></p></figure><!-- /pf:m -->
 
 <h3 class="t-h3" style="margin:40px 0 12px">A clock nobody set</h3>
 <p>Then the team did what you do with any wobbly signal. They took the velocity of every patch over several minutes and asked which rhythms it contains, a Fourier transform, which turns a signal in time into a list of frequencies. In a random jiggle every frequency shows up a bit. In the packed crowd one frequency sticks out, 0.35 radians per second, give or take 0.05. That is one full cycle every 18 seconds.</p>
@@ -889,7 +944,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p>The cleverest step is what comes next. They split the velocity into its direction and its size and looked at each separately. The direction oscillates every 18 seconds. The speed does not. It just fluctuates at random. If people were pushed back and forth, the speed would rise and fall twice each cycle. Steady speed with a turning direction means only one thing. Each patch is going round in a loop. When they tracked individual heads, the paths were indeed little orbits, with no back and forth at all.</p>
 
 <h3 class="t-h3" style="margin:40px 0 12px">Left or right, nobody decides</h3>
-<p>A loop has a handedness. It goes clockwise or anticlockwise. People are not symmetric, most are right handed, and earlier studies found left and right habits in groups of walkers. So you might expect the crowd to prefer one direction. It does not. The team gave every patch a sign, +1 for one way and −1 for the other, and watched the signs over time. They come in patches that drift and change, and over several minutes the two directions turn up exactly as often as each other.</p>
+<!-- pf:g --><div class="pf-guess" data-pf-guess data-a="2" role="group" aria-label="Guess first"><p class="pf-q"><span class="pf-tag">Guess first</span>Most people are right handed. So which way does the crowd go round?</p><div class="pf-opts"><button type="button" data-pf-opt="0">Clockwise</button><button type="button" data-pf-opt="1">Anticlockwise</button><button type="button" data-pf-opt="2">Both, equally often</button></div><p class="pf-reveal" aria-live="polite"><b>…</b>Both, equally often over a few minutes. Each patch picks a way, like a pencil falling off its tip.</p></div><!-- /pf:g --><p>A loop has a handedness. It goes clockwise or anticlockwise. People are not symmetric, most are right handed, and earlier studies found left and right habits in groups of walkers. So you might expect the crowd to prefer one direction. It does not. The team gave every patch a sign, +1 for one way and −1 for the other, and watched the signs over time. They come in patches that drift and change, and over several minutes the two directions turn up exactly as often as each other.</p>
 <p>Physicists call this spontaneous symmetry breaking. The laws are perfectly fair between left and right, but the crowd still has to pick one, the way a pencil balanced on its tip has to fall somewhere. The same handed patches can stretch across the whole measured part of the square.</p>
 </div>
 
@@ -1025,6 +1080,16 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">06</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
+<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/89de67601bb4bef70e637890505e1ab4)"><div class="pf-in"><div class="pf-top"><span class="pf-name">Eighteen Seconds a Lap</span><span class="pf-hp"><b>19</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 17"><span class="pf-badge">TALK 17</span></div><!-- /pf:c1 -->
+
+
+
+
+
+
+
+
+
 <p style="font-style:italic;font-size:22px">Pack people tight enough and the crowd becomes a clock...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Filming four San Fermín festivals from the balconies, a Lyon and Pamplona team measured the density and motion of a crowd of about 5,000 people in a 50 by 20 metre square.</li>
@@ -1032,10 +1097,20 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>A model built only from Newton’s law and symmetry explains it. Friction with the ground acts like an odd spring that sends the crowd round, and a narrower crowd sways faster.</li>
 <li><b style="color:#CC1236">4</b>The same orbits appear in footage of the 2010 Love Parade disaster, so watching for the rhythm could warn of danger, though it has only been shown in these two crowds so far.</li>
 </ol>
+
+
+
+
+
+<!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 11 Dec 2026</span><span aria-label="Rarity">★★★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 <div class="col" style="margin-top:48px">
 <p class="kicker">Sources</p>
 <ol class="rh-src small"><li>F. Gu, B. Guiselin, N. Bain, I. Zuriguel and D. Bartolo, Emergence of collective oscillations in massive human crowds, Nature 638, 112 to 119 (2025), with its Methods and Supplementary Videos. Open access, CC BY NC ND 4.0. <a href="https://doi.org/10.1038/s41586-024-08514-6">doi.org/10.1038/s41586-024-08514-6</a></li><li>D. Helbing and P. Mukerji, Crowd disasters as systemic failures, analysis of the Love Parade disaster, EPJ Data Science 1, 7 (2012), reference 4 of the paper, for the Duisburg background. <a href="https://doi.org/10.1140/epjds7">doi.org/10.1140/epjds7</a></li></ol>
+
+
+
+
 </div>
 </div>
 </section>
@@ -1132,8 +1207,50 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10400}}'>
 class Component extends DCLogic {
   // ── GelasTinta motion layer (anime.js v4) ─────────────────────────────
-  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.cmMount(); }
+  // pf:start · playful layer: guess cards and asides (tools/playful.py)
+  pfInit() {
+    if (this.pfOff) return;
+    const on = (e) => {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      const b = t.closest('[data-pf-opt]');
+      if (b) {
+        const card = b.closest('[data-pf-guess]');
+        if (!card || card.classList.contains('done')) return;
+        const a = card.getAttribute('data-a');
+        card.querySelectorAll('[data-pf-opt]').forEach((x) => {
+          if (x.getAttribute('data-pf-opt') === a) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+          x.setAttribute('aria-disabled', 'true');
+        });
+        const r = card.querySelector('.pf-reveal');
+        if (r) r.firstChild.textContent = b.getAttribute('data-pf-opt') === a ? 'Spot on. ' : 'Not quite. ';
+        card.classList.add('done');
+        return;
+      }
+      const s = t.closest('.pf-aside');
+      document.querySelectorAll('.pf-aside.on').forEach((x) => { if (x !== s) x.classList.remove('on'); });
+      if (s) s.classList.toggle('on');
+      // phones: show the aside as a toast on the page itself, clear of the scroll cards
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        let tt = document.querySelector('.pf-toast');
+        if (!tt) { tt = document.createElement('div'); tt.className = 'pf-toast'; tt.setAttribute('role', 'status'); document.body.appendChild(tt); }
+        clearTimeout(this.pfT);
+        if (s && s.classList.contains('on')) {
+          tt.textContent = s.getAttribute('data-aside');
+          tt.style.setProperty('--wada-fill', getComputedStyle(s).getPropertyValue('--wada-fill'));
+          tt.classList.add('on');
+          this.pfT = setTimeout(() => { tt.classList.remove('on'); s.classList.remove('on'); }, 5000);
+        } else tt.classList.remove('on');
+      }
+    };
+    document.addEventListener('click', on, true);
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+  }
+  // pf:end
+  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.pfInit(); this.cmMount(); }
   componentWillUnmount() {
+    if (this.pfOff) this.pfOff();
     if (this.tdOff) this.tdOff();
     if (this.thOff) this.thOff();
     this.gtFigStop();

@@ -262,6 +262,61 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 @media (max-width:640px){.yt-sub{display:none}.yt-play b{font-size:22px}.yt-play b::before{font-size:34px}}
 html[data-theme="dark"] .yt-box{filter:invert(1) hue-rotate(180deg)}html[data-theme="dark"] .yt-box iframe{filter:none}
 /* yt:end */
+/* pf:start · playful layer (tools/playful.py) */
+.pf-guess{border:2px solid #10131C;background:#FBF9F6;padding:18px 20px;margin:28px 0;box-shadow:6px 6px 0 var(--wada-fill,#2B44C8)}
+.pf-q{margin:0 0 14px;font-size:19px;line-height:1.45;font-weight:600}
+.pf-tag{display:inline-block;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#10131C;color:#FBF9F6;padding:3px 8px;margin:0 10px 6px 0;vertical-align:2px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:10px}
+.pf-opts button{font:inherit;font-size:16px;padding:9px 16px;border:2px solid #10131C;background:#FFFFFF;color:#10131C;cursor:pointer;border-radius:999px;transition:transform .15s,background .2s}
+.pf-opts button:hover{transform:translateY(-2px)}
+.pf-guess.done .pf-opts button{cursor:default;transform:none;opacity:.55}
+.pf-guess.done .pf-opts button.right{opacity:1;background:var(--wada-fill,#2B44C8);color:var(--pf-on,#10131C)}
+.pf-guess.done .pf-opts button.wrong{opacity:1;text-decoration:line-through}
+.pf-reveal{display:none;margin:14px 0 0;font-size:17px;line-height:1.55}
+.pf-guess.done .pf-reveal{display:block;animation:pfIn .35s ease-out}
+@keyframes pfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
+.pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
+.pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
+.pf-meme:nth-of-type(even){transform:rotate(.6deg)}
+.pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
+.pf-meme p{margin:0;font-size:17px;line-height:1.6}
+.pf-meme .meta{display:block;font-size:11px;opacity:.8;margin-top:6px}
+.pf-card{position:relative;max-width:560px;margin:26px auto 8px;padding:14px;border-radius:20px;background:linear-gradient(150deg,var(--wada-fill,#2B44C8),var(--wada-ink,#10131C));box-shadow:0 18px 40px rgba(16,19,28,.28);transform:rotate(-1.4deg);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.pf-card:hover{transform:rotate(0) translateY(-4px)}
+.pf-card::before,.pf-card::after{content:"";position:absolute;width:120px;height:28px;background:rgba(244,236,214,.88);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:2}
+.pf-card::before{top:-13px;left:-18px;transform:rotate(-28deg)}
+.pf-card::after{bottom:-12px;right:-20px;transform:rotate(-24deg)}
+.pf-in{background:#FBF9F6;border:2px solid #10131C;border-radius:12px;padding:14px 18px 16px;color:#10131C}
+.pf-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pf-name{font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.15}
+.pf-hp{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;white-space:nowrap}
+.pf-hp b{font-size:20px;color:var(--wada-ink,#10131C)}
+.pf-art{position:relative;aspect-ratio:16/9;margin:10px 0 12px;border:2px solid #10131C;background:#10131C var(--pf-img) center/cover;overflow:hidden}
+.pf-art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,rgba(255,220,250,.25) 52%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
+.pf-card:hover .pf-art::after{transform:translateX(120%)}
+.pf-badge{position:absolute;left:8px;top:8px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;background:#FBF9F6;color:#10131C;border:2px solid #10131C;padding:2px 8px;z-index:1}
+.pf-in > p[style*="italic"]{font-size:17px !important;margin:0 0 8px;padding:6px 10px;border-left:4px solid var(--wada-fill,#2B44C8);background:rgba(16,19,28,.04)}
+.pf-in .steps{margin-top:10px !important}
+.pf-in .steps li{font-size:15px;line-height:1.5}
+.pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
+.pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter:none}
+@media (max-width:640px){
+.pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-q{font-size:17px}
+.pf-card{transform:rotate(-.8deg);padding:10px}
+.pf-card::before,.pf-card::after{width:80px;height:22px}
+.pf-name{font-size:19px}
+.pf-aside::after{display:none}
+}
+.pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pf-toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+.pf-guess{--pf-on:#10131C}
+/* pf:end */
 /* wada:start */:root{--wada-ink:#2B44C8;--wada-fill:#E2B540}
 .cp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:3;background:linear-gradient(90deg,#E2B540 0.0% 33.33%,#2B44C8 33.33% 66.67%,#EBD3A2 66.67% 100.0%)}
 .gt-progress{background:linear-gradient(90deg,#E2B540 0.0% 33.33%,#2B44C8 33.33% 66.67%,#EBD3A2 66.67% 100.0%)}
@@ -707,7 +762,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <h3 class="t-h3">Starch keeps the sauce together, and citrate does it like a switch</h3>
 <p class="small muted" style="max-width:62ch">Each square is the sauce at one temperature. Dark means it has split into one giant lump.</p>
 </div>
-<div class="viz-body"><div class="wgrid"><div class="grp">With starch</div><div class="lab">No starch<small>plain water</small></div><div class="cell" title="No starch, 50 °C: holds"></div><div class="cell" title="No starch, 55 °C: holds"></div><div class="cell m" title="No starch, 60 °C: splits"></div><div class="cell m" title="No starch, 65 °C: splits"></div><div class="cell m" title="No starch, 70 °C: splits"></div><div class="cell m" title="No starch, 75 °C: splits"></div><div class="cell m" title="No starch, 80 °C: splits"></div><div class="cell m" title="No starch, 85 °C: splits"></div><div class="cell m" title="No starch, 90 °C: splits"></div><div class="cell m" title="No starch, 95 °C: splits"></div><div class="lab">A pinch of starch<small>0.5 %</small></div><div class="cell" title="A pinch of starch, 50 °C: holds"></div><div class="cell" title="A pinch of starch, 55 °C: holds"></div><div class="cell" title="A pinch of starch, 60 °C: holds"></div><div class="cell m" title="A pinch of starch, 65 °C: splits"></div><div class="cell m" title="A pinch of starch, 70 °C: splits"></div><div class="cell m" title="A pinch of starch, 75 °C: splits"></div><div class="cell m" title="A pinch of starch, 80 °C: splits"></div><div class="cell m" title="A pinch of starch, 85 °C: splits"></div><div class="cell m" title="A pinch of starch, 90 °C: splits"></div><div class="cell m" title="A pinch of starch, 95 °C: splits"></div><div class="lab">Enough starch<small>1 % or more</small></div><div class="cell" title="Enough starch, 50 °C: holds"></div><div class="cell" title="Enough starch, 55 °C: holds"></div><div class="cell" title="Enough starch, 60 °C: holds"></div><div class="cell" title="Enough starch, 65 °C: holds"></div><div class="cell" title="Enough starch, 70 °C: holds"></div><div class="cell" title="Enough starch, 75 °C: holds"></div><div class="cell" title="Enough starch, 80 °C: holds"></div><div class="cell" title="Enough starch, 85 °C: holds"></div><div class="cell" title="Enough starch, 90 °C: holds"></div><div class="cell" title="Enough starch, 95 °C: holds"></div><div class="grp">With trisodium citrate instead</div><div class="lab">A little citrate<small>1 %</small></div><div class="cell" title="A little citrate, 50 °C: holds"></div><div class="cell" title="A little citrate, 55 °C: holds"></div><div class="cell" title="A little citrate, 60 °C: holds"></div><div class="cell" title="A little citrate, 65 °C: holds"></div><div class="cell m" title="A little citrate, 70 °C: splits"></div><div class="cell m" title="A little citrate, 75 °C: splits"></div><div class="cell m" title="A little citrate, 80 °C: splits"></div><div class="cell m" title="A little citrate, 85 °C: splits"></div><div class="cell m" title="A little citrate, 90 °C: splits"></div><div class="cell m" title="A little citrate, 95 °C: splits"></div><div class="lab">Enough citrate<small>2 % or more</small></div><div class="cell" title="Enough citrate, 50 °C: holds"></div><div class="cell" title="Enough citrate, 55 °C: holds"></div><div class="cell" title="Enough citrate, 60 °C: holds"></div><div class="cell" title="Enough citrate, 65 °C: holds"></div><div class="cell" title="Enough citrate, 70 °C: holds"></div><div class="cell" title="Enough citrate, 75 °C: holds"></div><div class="cell" title="Enough citrate, 80 °C: holds"></div><div class="cell" title="Enough citrate, 85 °C: holds"></div><div class="cell" title="Enough citrate, 90 °C: holds"></div><div class="cell" title="Enough citrate, 95 °C: holds"></div><div class="sp"></div><div class="tc">50</div><div class="tc">55</div><div class="tc">60</div><div class="tc">65</div><div class="tc">70</div><div class="tc">75</div><div class="tc">80</div><div class="tc">85</div><div class="tc">90</div><div class="tc">95</div></div>
+<div class="viz-body"><div class="wgrid"><div class="grp">With starch</div><div class="lab">No starch<small>plain water</small></div><div class="cell" title="No starch, 50 °C: holds"></div><div class="cell" title="No starch, 55 °C: holds"></div><div class="cell m" title="No starch, 60 °C: splits"></div><div class="cell m" title="No starch, 65 °C: splits"></div><div class="cell m" title="No starch, 70 °C: splits"></div><div class="cell m" title="No starch, 75 °C: splits"></div><div class="cell m" title="No starch, 80 °C: splits"></div><div class="cell m" title="No starch, 85 °C: splits"></div><div class="cell m" title="No starch, 90 °C: splits"></div><div class="cell m" title="No starch, 95 °C: splits"></div><div class="lab">A pinch of starch<small>0.5 %</small></div><div class="cell" title="A pinch of starch, 50 °C: holds"></div><div class="cell" title="A pinch of starch, 55 °C: holds"></div><div class="cell" title="A pinch of starch, 60 °C: holds"></div><div class="cell m" title="A pinch of starch, 65 °C: splits"></div><div class="cell m" title="A pinch of starch, 70 °C: splits"></div><div class="cell m" title="A pinch of starch, 75 °C: splits"></div><div class="cell m" title="A pinch of starch, 80 °C: splits"></div><div class="cell m" title="A pinch of starch, 85 °C: splits"></div><div class="cell m" title="A pinch of starch, 90 °C: splits"></div><div class="cell m" title="A pinch of starch, 95 °C: splits"></div><div class="lab">Enough starch<small>1 % or more</small></div><div class="cell" title="Enough starch, 50 °C: holds"></div><div class="cell" title="Enough starch, 55 °C: holds"></div><div class="cell" title="Enough starch, 60 °C: holds"></div><div class="cell" title="Enough starch, 65 °C: holds"></div><div class="cell" title="Enough starch, 70 °C: holds"></div><div class="cell" title="Enough starch, 75 °C: holds"></div><div class="cell" title="Enough starch, 80 °C: holds"></div><div class="cell" title="Enough starch, 85 °C: holds"></div><div class="cell" title="Enough starch, 90 °C: holds"></div><div class="cell" title="Enough starch, 95 °C: holds"></div><div class="grp">With <span class="pf-aside" tabindex="0" data-aside="Also known as E 331, and the reason processed cheese melts so politely.">trisodium citrate</span> instead</div><div class="lab">A little citrate<small>1 %</small></div><div class="cell" title="A little citrate, 50 °C: holds"></div><div class="cell" title="A little citrate, 55 °C: holds"></div><div class="cell" title="A little citrate, 60 °C: holds"></div><div class="cell" title="A little citrate, 65 °C: holds"></div><div class="cell m" title="A little citrate, 70 °C: splits"></div><div class="cell m" title="A little citrate, 75 °C: splits"></div><div class="cell m" title="A little citrate, 80 °C: splits"></div><div class="cell m" title="A little citrate, 85 °C: splits"></div><div class="cell m" title="A little citrate, 90 °C: splits"></div><div class="cell m" title="A little citrate, 95 °C: splits"></div><div class="lab">Enough citrate<small>2 % or more</small></div><div class="cell" title="Enough citrate, 50 °C: holds"></div><div class="cell" title="Enough citrate, 55 °C: holds"></div><div class="cell" title="Enough citrate, 60 °C: holds"></div><div class="cell" title="Enough citrate, 65 °C: holds"></div><div class="cell" title="Enough citrate, 70 °C: holds"></div><div class="cell" title="Enough citrate, 75 °C: holds"></div><div class="cell" title="Enough citrate, 80 °C: holds"></div><div class="cell" title="Enough citrate, 85 °C: holds"></div><div class="cell" title="Enough citrate, 90 °C: holds"></div><div class="cell" title="Enough citrate, 95 °C: holds"></div><div class="sp"></div><div class="tc">50</div><div class="tc">55</div><div class="tc">60</div><div class="tc">65</div><div class="tc">70</div><div class="tc">75</div><div class="tc">80</div><div class="tc">85</div><div class="tc">90</div><div class="tc">95</div></div>
 <p class="meta muted" style="text-align:right;margin-top:6px;font-size:11px">Temperature [°C]</p></div>
 <div class="viz-foot">
 <span class="lg"><i style="background:#F8F0DE;border-color:#BBA77D"></i>Sauce holds</span>
@@ -899,7 +954,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">It matters? How?</h2>
 <p>While the idea of exploring a particular dish might seem kind of excessive, from it comes a serious exploration of phase separation, emulsions, and protein aggregation. These concepts apply to food and also to materials science, biochemistry, and even engineering. Understanding how mixtures behave under heat and concentration changes helps in all of these fields. Plus, it’s a reminder that cooking is chemistry in action.</p>
 <p class="kicker" style="margin-top:36px">The catches</p>
-<p>The lab heated each sample slowly, about 40 minutes from 50 to 95 °C, so the clumps had time to settle. A real pan is much faster than that. The theory is simple on purpose, a mix of cheese protein and everything else, and the authors call its match to the data qualitative. How starch actually keeps the proteins apart is still open. The paper leaves it for future work.</p>
+<!-- pf:g --><div class="pf-guess" data-pf-guess data-a="1" role="group" aria-label="Guess first"><p class="pf-q"><span class="pf-tag">Guess first</span>How long did the lab take to heat each sample from 50 to 95 °C?</p><div class="pf-opts"><button type="button" data-pf-opt="0">4 minutes</button><button type="button" data-pf-opt="1">40 minutes</button><button type="button" data-pf-opt="2">4 hours</button></div><p class="pf-reveal" aria-live="polite"><b>…</b>About 40 minutes, so the clumps had time to settle. Your pan does it in about one.</p></div><!-- /pf:g --><p>The lab heated each sample slowly, <span class="pf-aside" tabindex="0" data-aside="No nonna in history has heated a sauce for 40 minutes on purpose.">about 40 minutes from 50 to 95 °C</span>, so the clumps had time to settle. A real pan is much faster than that. The theory is simple on purpose, a mix of cheese protein and everything else, and the authors call its match to the data qualitative. How starch actually keeps the proteins apart is still open. The paper leaves it for future work.</p>
 </div>
 </div>
 </section>
@@ -909,6 +964,16 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">05</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
+<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/4f9fc858b3f233d90a5db49a21bd6b1f)"><div class="pf-in"><div class="pf-top"><span class="pf-name">The Art of Combining Cooking and Science</span><span class="pf-hp"><b>6</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 01"><span class="pf-badge">TALK 01</span></div><!-- /pf:c1 -->
+
+
+
+
+
+
+
+
+
 <p style="font-style:italic;font-size:22px">Think of the pasta sauce as a dance floor...</p>
 <div class="chips" style="margin:20px 0">
 <span class="chip fill">Water</span>
@@ -920,6 +985,16 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Heat makes the proteins cling to each other, and near equal parts cheese and water they clump into one stringy lump</li>
 <li><b style="color:#907018">4</b>The fix is starch at about 2 to 3 % of the cheese weight, or citrate at 2 % or more, with a bit less water than cheese</li>
 </ol>
+
+
+
+
+
+
+
+
+
+<!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 23 Dec 2025</span><span aria-label="Rarity">★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 </div>
 </section>
@@ -1048,8 +1123,50 @@ class Component extends DCLogic {
     this.ytOff = () => { document.removeEventListener('click', on, true); this.ytOff = null; };
   }
   // yt:end
-  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.ytInit(); this.cmMount(); }
+  // pf:start · playful layer: guess cards and asides (tools/playful.py)
+  pfInit() {
+    if (this.pfOff) return;
+    const on = (e) => {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      const b = t.closest('[data-pf-opt]');
+      if (b) {
+        const card = b.closest('[data-pf-guess]');
+        if (!card || card.classList.contains('done')) return;
+        const a = card.getAttribute('data-a');
+        card.querySelectorAll('[data-pf-opt]').forEach((x) => {
+          if (x.getAttribute('data-pf-opt') === a) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+          x.setAttribute('aria-disabled', 'true');
+        });
+        const r = card.querySelector('.pf-reveal');
+        if (r) r.firstChild.textContent = b.getAttribute('data-pf-opt') === a ? 'Spot on. ' : 'Not quite. ';
+        card.classList.add('done');
+        return;
+      }
+      const s = t.closest('.pf-aside');
+      document.querySelectorAll('.pf-aside.on').forEach((x) => { if (x !== s) x.classList.remove('on'); });
+      if (s) s.classList.toggle('on');
+      // phones: show the aside as a toast on the page itself, clear of the scroll cards
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        let tt = document.querySelector('.pf-toast');
+        if (!tt) { tt = document.createElement('div'); tt.className = 'pf-toast'; tt.setAttribute('role', 'status'); document.body.appendChild(tt); }
+        clearTimeout(this.pfT);
+        if (s && s.classList.contains('on')) {
+          tt.textContent = s.getAttribute('data-aside');
+          tt.style.setProperty('--wada-fill', getComputedStyle(s).getPropertyValue('--wada-fill'));
+          tt.classList.add('on');
+          this.pfT = setTimeout(() => { tt.classList.remove('on'); s.classList.remove('on'); }, 5000);
+        } else tt.classList.remove('on');
+      }
+    };
+    document.addEventListener('click', on, true);
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+  }
+  // pf:end
+  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.ytInit(); this.pfInit(); this.cmMount(); }
   componentWillUnmount() {
+    if (this.pfOff) this.pfOff();
     if (this.ytOff) this.ytOff();
     if (this.thOff) this.thOff();
     clearTimeout(this.gtWait);

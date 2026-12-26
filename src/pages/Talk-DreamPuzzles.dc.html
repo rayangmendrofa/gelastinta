@@ -317,6 +317,61 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 @media (max-width:640px){.yt-sub{display:none}.yt-play b{font-size:22px}.yt-play b::before{font-size:34px}}
 html[data-theme="dark"] .yt-box{filter:invert(1) hue-rotate(180deg)}html[data-theme="dark"] .yt-box iframe{filter:none}
 /* yt:end */
+/* pf:start · playful layer (tools/playful.py) */
+.pf-guess{border:2px solid #10131C;background:#FBF9F6;padding:18px 20px;margin:28px 0;box-shadow:6px 6px 0 var(--wada-fill,#2B44C8)}
+.pf-q{margin:0 0 14px;font-size:19px;line-height:1.45;font-weight:600}
+.pf-tag{display:inline-block;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#10131C;color:#FBF9F6;padding:3px 8px;margin:0 10px 6px 0;vertical-align:2px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:10px}
+.pf-opts button{font:inherit;font-size:16px;padding:9px 16px;border:2px solid #10131C;background:#FFFFFF;color:#10131C;cursor:pointer;border-radius:999px;transition:transform .15s,background .2s}
+.pf-opts button:hover{transform:translateY(-2px)}
+.pf-guess.done .pf-opts button{cursor:default;transform:none;opacity:.55}
+.pf-guess.done .pf-opts button.right{opacity:1;background:var(--wada-fill,#2B44C8);color:var(--pf-on,#10131C)}
+.pf-guess.done .pf-opts button.wrong{opacity:1;text-decoration:line-through}
+.pf-reveal{display:none;margin:14px 0 0;font-size:17px;line-height:1.55}
+.pf-guess.done .pf-reveal{display:block;animation:pfIn .35s ease-out}
+@keyframes pfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
+.pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
+.pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
+.pf-meme:nth-of-type(even){transform:rotate(.6deg)}
+.pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
+.pf-meme p{margin:0;font-size:17px;line-height:1.6}
+.pf-meme .meta{display:block;font-size:11px;opacity:.8;margin-top:6px}
+.pf-card{position:relative;max-width:560px;margin:26px auto 8px;padding:14px;border-radius:20px;background:linear-gradient(150deg,var(--wada-fill,#2B44C8),var(--wada-ink,#10131C));box-shadow:0 18px 40px rgba(16,19,28,.28);transform:rotate(-1.4deg);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.pf-card:hover{transform:rotate(0) translateY(-4px)}
+.pf-card::before,.pf-card::after{content:"";position:absolute;width:120px;height:28px;background:rgba(244,236,214,.88);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:2}
+.pf-card::before{top:-13px;left:-18px;transform:rotate(-28deg)}
+.pf-card::after{bottom:-12px;right:-20px;transform:rotate(-24deg)}
+.pf-in{background:#FBF9F6;border:2px solid #10131C;border-radius:12px;padding:14px 18px 16px;color:#10131C}
+.pf-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pf-name{font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.15}
+.pf-hp{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;white-space:nowrap}
+.pf-hp b{font-size:20px;color:var(--wada-ink,#10131C)}
+.pf-art{position:relative;aspect-ratio:16/9;margin:10px 0 12px;border:2px solid #10131C;background:#10131C var(--pf-img) center/cover;overflow:hidden}
+.pf-art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,rgba(255,220,250,.25) 52%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
+.pf-card:hover .pf-art::after{transform:translateX(120%)}
+.pf-badge{position:absolute;left:8px;top:8px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;background:#FBF9F6;color:#10131C;border:2px solid #10131C;padding:2px 8px;z-index:1}
+.pf-in > p[style*="italic"]{font-size:17px !important;margin:0 0 8px;padding:6px 10px;border-left:4px solid var(--wada-fill,#2B44C8);background:rgba(16,19,28,.04)}
+.pf-in .steps{margin-top:10px !important}
+.pf-in .steps li{font-size:15px;line-height:1.5}
+.pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
+.pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter:none}
+@media (max-width:640px){
+.pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-q{font-size:17px}
+.pf-card{transform:rotate(-.8deg);padding:10px}
+.pf-card::before,.pf-card::after{width:80px;height:22px}
+.pf-name{font-size:19px}
+.pf-aside::after{display:none}
+}
+.pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pf-toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+.pf-guess{--pf-on:#10131C}
+/* pf:end */
 /* wada:start */:root{--wada-ink:#59256A;--wada-fill:#F37F94}
 .cp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:3;background:linear-gradient(90deg,#F37F94 0.0% 33.33%,#9A72AA 33.33% 66.67%,#59256A 66.67% 100.0%)}
 .gt-progress{background:linear-gradient(90deg,#F37F94 0.0% 33.33%,#9A72AA 33.33% 66.67%,#59256A 66.67% 100.0%)}
@@ -737,7 +792,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 <div class="col meme-sm" style="margin-top:40px">
 <img src="/_blob/ff686c784217f02e8a58dbd3671f1710" alt="Leonardo DiCaprio in a suit, squinting suspiciously" loading="lazy">
-<div class="stack g8"><p class="kicker">Bedtime viewing</p><p>While the sensors went on, most participants watched <i>Inception</i>. The paper counts 16 <i>Inception</i> viewings and 5 of <i>Waking Life</i>. No pressure, then.</p></div>
+<div class="stack g8"><p class="kicker">Bedtime viewing</p><p>While the sensors went on, most participants watched <i>Inception</i>. The paper counts 16 <i>Inception</i> viewings and 5 of <i><span class="pf-aside" tabindex="0" data-aside="The other dream film. Fewer spinning tops, more talking.">Waking Life</span></i>. No pressure, then.</p></div>
 </div>
 <!-- yt:start -->
 <div class="col-wide" style="margin-top:48px">
@@ -757,7 +812,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">What’s in the paper?</h2>
 <div class="pxs" role="img" aria-label="Pixel scene: the GelasTinta character in pajamas reads in bed under the lamp and nods off" style="--n:18;--t:3240ms;margin:0 0 22px"><img src="/_blob/30d5316949e2cbff88a07c508edff0a1" alt="" draggable="false"></div>
 <p>There is decent lab evidence that <i>sleep</i> helps with creative problems: in several studies, people are more likely to crack a puzzle after a night’s sleep than after the same time awake. The evidence that <i>dreaming</i> is what helps is much weaker. Correlations can’t tell you whether the dream caused the insight. And experiments that simply ask people to think about a problem before bed can’t separate the dream from the thinking.</p>
-<p>The tool the team used is called targeted memory reactivation, or TMR. A sound that was linked to something during the day is replayed quietly during sleep, nudging the brain to revisit that memory. The twist is who they tested. Most of the 20 participants have lucid dreams at least once a month (they know they are dreaming while it happens), so they could be asked to work on a puzzle inside the dream, and even tell the experimenters, in real time, that they were doing it.</p>
+<p>The tool the team used is called <span class="pf-aside" tabindex="0" data-aside="A radio left on quietly all night, playing only the songs you need.">targeted memory reactivation</span>, or TMR. A sound that was linked to something during the day is replayed quietly during sleep, nudging the brain to revisit that memory. The twist is who they tested. Most of the 20 participants have lucid dreams at least once a month (they know they are dreaming while it happens), so they could be asked to work on a puzzle inside the dream, and even tell the experimenters, in real time, that they were doing it.</p>
 </div>
 <div class="col-wide viz" style="margin-top:48px" role="group" aria-label="Chart A: step through one night of the experiment">
 <div class="viz-head">
@@ -850,7 +905,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">03</p>
 <h2 class="t-h2 st-h st-long" style="margin:12px 0 18px">Did the sounds get into the dreams?</h2>
-<p>Yes, more often than you might expect. Participants reported about two dreams a night, 71 in total, and 15 of the 20 had at least one dream about an unsolved puzzle. On average, a quarter of each person’s unsolved puzzles turned up in a dream. Sometimes directly, sometimes as something puzzle shaped: one person was catching fish in a river with a net and felt like they were “working on something… like a puzzle”. They solved it the next morning.</p>
+<!-- pf:g --><div class="pf-guess" data-pf-guess data-a="2" role="group" aria-label="Guess first"><p class="pf-q"><span class="pf-tag">Guess first</span>Of the 20 sleepers, how many dreamt about at least one unsolved puzzle?</p><div class="pf-opts"><button type="button" data-pf-opt="0">3</button><button type="button" data-pf-opt="1">8</button><button type="button" data-pf-opt="2">15</button></div><p class="pf-reveal" aria-live="polite"><b>…</b>Fifteen of the twenty. Homework follows you everywhere.</p></div><!-- /pf:g --><p>Yes, more often than you might expect. Participants reported about two dreams a night, 71 in total, and 15 of the 20 had at least one dream about an unsolved puzzle. On average, a quarter of each person’s unsolved puzzles turned up in a dream. Sometimes directly, sometimes as something puzzle shaped: one person was catching fish in a river with a net and felt like they were “working on something… like a puzzle”. They solved it the next morning.</p>
 <p>The puzzles whose sounds were played turned up far more often than the ones left alone. Being lucid helped too: about a quarter of the puzzles cued during lucid dreams made it into the dream, against fewer than one in ten during ordinary dreams.</p>
 </div>
 <div class="col-wide viz" style="margin-top:48px" role="figure" aria-label="Chart C: share of puzzles that appeared in dreams, cued versus uncued, and lucid versus non-lucid">
@@ -942,6 +997,16 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">06</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
+<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/515bbb256ab40f87ea976b100e2ef7a2)"><div class="pf-in"><div class="pf-top"><span class="pf-name">Inception, but for Homework</span><span class="pf-hp"><b>8</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 05"><span class="pf-badge">TALK 05</span></div><!-- /pf:c1 -->
+
+
+
+
+
+
+
+
+
 <p style="font-style:italic;font-size:22px">Dream engineering, in four steps...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>People got stuck on puzzles, each with its own soundtrack, then slept in a lab.</li>
@@ -949,6 +1014,16 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>The puzzles whose sounds were played showed up in dreams far more often.</li>
 <li><b style="color:#BE4A5F">4</b>Puzzles that made it into a dream were solved more often the next morning (42% vs 17%). Lucid effort didn’t help, and the evidence is still early.</li>
 </ol>
+
+
+
+
+
+
+
+
+
+<!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 23 Apr 2026</span><span aria-label="Rarity">★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 </div>
 </section>
@@ -1085,8 +1160,50 @@ class Component extends DCLogic {
     this.ytOff = () => { document.removeEventListener('click', on, true); this.ytOff = null; };
   }
   // yt:end
-  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.ytInit(); this.cmMount(); }
+  // pf:start · playful layer: guess cards and asides (tools/playful.py)
+  pfInit() {
+    if (this.pfOff) return;
+    const on = (e) => {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      const b = t.closest('[data-pf-opt]');
+      if (b) {
+        const card = b.closest('[data-pf-guess]');
+        if (!card || card.classList.contains('done')) return;
+        const a = card.getAttribute('data-a');
+        card.querySelectorAll('[data-pf-opt]').forEach((x) => {
+          if (x.getAttribute('data-pf-opt') === a) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+          x.setAttribute('aria-disabled', 'true');
+        });
+        const r = card.querySelector('.pf-reveal');
+        if (r) r.firstChild.textContent = b.getAttribute('data-pf-opt') === a ? 'Spot on. ' : 'Not quite. ';
+        card.classList.add('done');
+        return;
+      }
+      const s = t.closest('.pf-aside');
+      document.querySelectorAll('.pf-aside.on').forEach((x) => { if (x !== s) x.classList.remove('on'); });
+      if (s) s.classList.toggle('on');
+      // phones: show the aside as a toast on the page itself, clear of the scroll cards
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        let tt = document.querySelector('.pf-toast');
+        if (!tt) { tt = document.createElement('div'); tt.className = 'pf-toast'; tt.setAttribute('role', 'status'); document.body.appendChild(tt); }
+        clearTimeout(this.pfT);
+        if (s && s.classList.contains('on')) {
+          tt.textContent = s.getAttribute('data-aside');
+          tt.style.setProperty('--wada-fill', getComputedStyle(s).getPropertyValue('--wada-fill'));
+          tt.classList.add('on');
+          this.pfT = setTimeout(() => { tt.classList.remove('on'); s.classList.remove('on'); }, 5000);
+        } else tt.classList.remove('on');
+      }
+    };
+    document.addEventListener('click', on, true);
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+  }
+  // pf:end
+  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.ytInit(); this.pfInit(); this.cmMount(); }
   componentWillUnmount() {
+    if (this.pfOff) this.pfOff();
     if (this.ytOff) this.ytOff();
     if (this.thOff) this.thOff();
     this.gtFigStop();

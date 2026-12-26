@@ -338,6 +338,61 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .tn-m{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.03em;opacity:.75}
 .tn.none{background:transparent;justify-content:center;color:#345360}
 @media (max-width:640px){.talk-nav{grid-template-columns:minmax(0,1fr)}.tn + .tn{border-left:0;border-top:1px solid #0B232D}.tn.next{text-align:left;align-items:flex-start}}
+/* pf:start · playful layer (tools/playful.py) */
+.pf-guess{border:2px solid #10131C;background:#FBF9F6;padding:18px 20px;margin:28px 0;box-shadow:6px 6px 0 var(--wada-fill,#2B44C8)}
+.pf-q{margin:0 0 14px;font-size:19px;line-height:1.45;font-weight:600}
+.pf-tag{display:inline-block;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#10131C;color:#FBF9F6;padding:3px 8px;margin:0 10px 6px 0;vertical-align:2px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:10px}
+.pf-opts button{font:inherit;font-size:16px;padding:9px 16px;border:2px solid #10131C;background:#FFFFFF;color:#10131C;cursor:pointer;border-radius:999px;transition:transform .15s,background .2s}
+.pf-opts button:hover{transform:translateY(-2px)}
+.pf-guess.done .pf-opts button{cursor:default;transform:none;opacity:.55}
+.pf-guess.done .pf-opts button.right{opacity:1;background:var(--wada-fill,#2B44C8);color:var(--pf-on,#10131C)}
+.pf-guess.done .pf-opts button.wrong{opacity:1;text-decoration:line-through}
+.pf-reveal{display:none;margin:14px 0 0;font-size:17px;line-height:1.55}
+.pf-guess.done .pf-reveal{display:block;animation:pfIn .35s ease-out}
+@keyframes pfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
+.pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
+.pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
+.pf-meme:nth-of-type(even){transform:rotate(.6deg)}
+.pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
+.pf-meme p{margin:0;font-size:17px;line-height:1.6}
+.pf-meme .meta{display:block;font-size:11px;opacity:.8;margin-top:6px}
+.pf-card{position:relative;max-width:560px;margin:26px auto 8px;padding:14px;border-radius:20px;background:linear-gradient(150deg,var(--wada-fill,#2B44C8),var(--wada-ink,#10131C));box-shadow:0 18px 40px rgba(16,19,28,.28);transform:rotate(-1.4deg);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.pf-card:hover{transform:rotate(0) translateY(-4px)}
+.pf-card::before,.pf-card::after{content:"";position:absolute;width:120px;height:28px;background:rgba(244,236,214,.88);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:2}
+.pf-card::before{top:-13px;left:-18px;transform:rotate(-28deg)}
+.pf-card::after{bottom:-12px;right:-20px;transform:rotate(-24deg)}
+.pf-in{background:#FBF9F6;border:2px solid #10131C;border-radius:12px;padding:14px 18px 16px;color:#10131C}
+.pf-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pf-name{font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.15}
+.pf-hp{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;white-space:nowrap}
+.pf-hp b{font-size:20px;color:var(--wada-ink,#10131C)}
+.pf-art{position:relative;aspect-ratio:16/9;margin:10px 0 12px;border:2px solid #10131C;background:#10131C var(--pf-img) center/cover;overflow:hidden}
+.pf-art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,rgba(255,220,250,.25) 52%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
+.pf-card:hover .pf-art::after{transform:translateX(120%)}
+.pf-badge{position:absolute;left:8px;top:8px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;background:#FBF9F6;color:#10131C;border:2px solid #10131C;padding:2px 8px;z-index:1}
+.pf-in > p[style*="italic"]{font-size:17px !important;margin:0 0 8px;padding:6px 10px;border-left:4px solid var(--wada-fill,#2B44C8);background:rgba(16,19,28,.04)}
+.pf-in .steps{margin-top:10px !important}
+.pf-in .steps li{font-size:15px;line-height:1.5}
+.pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
+.pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter:none}
+@media (max-width:640px){
+.pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-q{font-size:17px}
+.pf-card{transform:rotate(-.8deg);padding:10px}
+.pf-card::before,.pf-card::after{width:80px;height:22px}
+.pf-name{font-size:19px}
+.pf-aside::after{display:none}
+}
+.pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pf-toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+.pf-guess{--pf-on:#FFFFFF}
+/* pf:end */
 /* wada:start */:root{--wada-ink:#064F6E;--wada-fill:#064F6E}
 .cp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:3;background:linear-gradient(90deg,#A7D4E4 0.0% 33.33%,#C2AE93 33.33% 66.67%,#064F6E 66.67% 100.0%)}
 .gt-progress{background:linear-gradient(90deg,#A7D4E4 0.0% 33.33%,#C2AE93 33.33% 66.67%,#064F6E 66.67% 100.0%)}
@@ -809,7 +864,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">02</p>
 <h2 class="t-h2 st-h st-long" style="margin:12px 0 18px">What does “blowup” actually mean?</h2>
-<p>Here is the whole idea in one line of school maths. Take a quantity y that starts at 1 and grows at a rate equal to its own square: dy/dt = y². The answer is y = 1/(1 − t). At t = 0.5 it is 2. At t = 0.9 it is 10. At t = 0.99 it is 100. At t = 1 it is infinite. It hits infinity at a definite moment. That is a blowup.</p>
+<!-- pf:g --><div class="pf-guess" data-pf-guess data-a="0" role="group" aria-label="Guess first"><p class="pf-q"><span class="pf-tag">Guess first</span>Start y at 1 and let it grow at a rate equal to its own square. When does it reach infinity?</p><div class="pf-opts"><button type="button" data-pf-opt="0">At t = 1</button><button type="button" data-pf-opt="1">At t = 100</button><button type="button" data-pf-opt="2">Never</button></div><p class="pf-reveal" aria-live="polite"><b>…</b>At t = 1, because y = 1/(1 − t). Squared growth does not just get big, it runs out of time.</p></div><!-- /pf:g --><p>Here is the whole idea in one line of school maths. Take a quantity y that starts at 1 and grows at a rate equal to its own square: dy/dt = y². The answer is y = 1/(1 − t). At t = 0.5 it is 2. At t = 0.9 it is 10. At t = 0.99 it is 100. At t = 1 it is infinite. It hits infinity at a definite moment. That is a blowup.</p>
 <p>Compare that with something that grows at a rate equal to itself, dy/dt = y. That is ordinary exponential growth. Fast, but finite forever. The difference is the square. And the red transport term in Navier–Stokes is exactly that kind of square: velocity times velocity.</p>
 </div>
 <div class="col-wide viz" style="margin-top:40px" role="group" aria-label="Chart B: a squared growth rate reaches infinity at a fixed time">
@@ -868,7 +923,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <figure class="wfig"><img src="/_blob/8640ecc3e79609c3709944fae4972088" alt="Illustration of the blowup vortex: streamlines spiralling inward around a central axis, while the core is stretched upward and downward along the axis" loading="lazy"><figcaption>INWARD SPIRAL + AXIAL STRETCHING. ILLUSTRATION: OPENAI (2026)</figcaption></figure>
 <div class="stack g16">
 <p>The paper builds a flow that starts completely still. A smooth push is applied, and the fluid organises itself into a slender vortex: fluid spirals in towards the centre and squirts out along the axis, like water around a plughole stretched into a needle.</p>
-<p>Think of a figure skater pulling in their arms. They spin faster. The fluid does the same thing. As the spiral pulls inwards, the core spins faster, and as it is stretched along its axis, it gets thinner, which makes it spin faster still. At a precise moment, called t = 1 in the paper, the fastest speeds near the centre become infinite.</p>
+<p><span class="pf-aside" tabindex="0" data-aside="The one piece of physics everyone learns from the Winter Olympics.">Think of a figure skater</span> pulling in their arms. They spin faster. The fluid does the same thing. As the spiral pulls inwards, the core spins faster, and as it is stretched along its axis, it gets thinner, which makes it spin faster still. At a precise moment, called t = 1 in the paper, the fastest speeds near the centre become infinite.</p>
 </div>
 </div>
 <div class="col" style="margin-top:36px">
@@ -906,7 +961,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">04</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">How was it found?</h2>
-<p>According to OpenAI, the proof was produced by an unnamed internal AI system running as a swarm of cooperating agents, roughly 10,000 of them at once, with access to a cached copy of the internet, code execution and a way to message each other. Different groups were pointed at different versions of the problem, some trying to prove the equations always stay smooth and some trying to break them. The breaking side won, reaching the result on 5 September, about 88 hours after launch.</p>
+<p>According to OpenAI, the proof was produced by an unnamed internal AI system running as a swarm of cooperating agents, <span class="pf-aside" tabindex="0" data-aside="Ten thousand agents. Imagine the group chat.">roughly 10,000 of them at once</span>, with access to a cached copy of the internet, code execution and a way to message each other. Different groups were pointed at different versions of the problem, some trying to prove the equations always stay smooth and some trying to break them. The breaking side won, reaching the result on 5 September, about 88 hours after launch.</p>
 <p>The proof was then translated into Lean, a programming language for mathematics in which a computer checks every logical step. OpenAI says that took another 17 hours. The company also reported an earlier result from the same system on the Euler equations, which are Navier–Stokes with the viscosity switched off. Keep that detail in mind for the next section.</p>
 </div>
 <div class="col-wide cols-4" style="margin-top:40px">
@@ -1024,6 +1079,16 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">09</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
+<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/8640ecc3e79609c3709944fae4972088)"><div class="pf-in"><div class="pf-top"><span class="pf-name">Mathematician vs Clanker</span><span class="pf-hp"><b>17</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 09"><span class="pf-badge">TALK 09</span></div><!-- /pf:c1 -->
+
+
+
+
+
+
+
+
+
 <p style="font-style:italic;font-size:22px">From plughole to press release, in five steps...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Navier–Stokes is <span class="m">F = ma</span> for fluids. A squared transport term fights against viscosity, and nobody knew if it could ever win completely.</li>
@@ -1032,6 +1097,16 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b style="color:#7C6F5E">4</b>Buckmaster and Alpöge questioned whether their unpublished Euler work fed into it. OpenAI denies it. Accounts of the private talks differ.</li>
 <li><b style="color:#7C6F5E">5</b>It’s the forced version, it still needs peer review, and the bigger questions are about credit, trust and cost.</li>
 </ol>
+
+
+
+
+
+
+
+
+
+<!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 23 Sep 2026</span><span aria-label="Rarity">★★★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 </div>
 </section>
@@ -1141,8 +1216,50 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":16300}}'>
 class Component extends DCLogic {
   // ── GelasTinta motion layer (anime.js v4) ─────────────────────────────
-  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.cmMount(); }
+  // pf:start · playful layer: guess cards and asides (tools/playful.py)
+  pfInit() {
+    if (this.pfOff) return;
+    const on = (e) => {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      const b = t.closest('[data-pf-opt]');
+      if (b) {
+        const card = b.closest('[data-pf-guess]');
+        if (!card || card.classList.contains('done')) return;
+        const a = card.getAttribute('data-a');
+        card.querySelectorAll('[data-pf-opt]').forEach((x) => {
+          if (x.getAttribute('data-pf-opt') === a) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+          x.setAttribute('aria-disabled', 'true');
+        });
+        const r = card.querySelector('.pf-reveal');
+        if (r) r.firstChild.textContent = b.getAttribute('data-pf-opt') === a ? 'Spot on. ' : 'Not quite. ';
+        card.classList.add('done');
+        return;
+      }
+      const s = t.closest('.pf-aside');
+      document.querySelectorAll('.pf-aside.on').forEach((x) => { if (x !== s) x.classList.remove('on'); });
+      if (s) s.classList.toggle('on');
+      // phones: show the aside as a toast on the page itself, clear of the scroll cards
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        let tt = document.querySelector('.pf-toast');
+        if (!tt) { tt = document.createElement('div'); tt.className = 'pf-toast'; tt.setAttribute('role', 'status'); document.body.appendChild(tt); }
+        clearTimeout(this.pfT);
+        if (s && s.classList.contains('on')) {
+          tt.textContent = s.getAttribute('data-aside');
+          tt.style.setProperty('--wada-fill', getComputedStyle(s).getPropertyValue('--wada-fill'));
+          tt.classList.add('on');
+          this.pfT = setTimeout(() => { tt.classList.remove('on'); s.classList.remove('on'); }, 5000);
+        } else tt.classList.remove('on');
+      }
+    };
+    document.addEventListener('click', on, true);
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+  }
+  // pf:end
+  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.pfInit(); this.cmMount(); }
   componentWillUnmount() {
+    if (this.pfOff) this.pfOff();
     if (this.thOff) this.thOff();
     clearTimeout(this.gtWait);
     clearInterval(this.gtSlideT);

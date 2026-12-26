@@ -302,6 +302,61 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .gbar.wide .vl{white-space:nowrap}
 .catch{border:1px solid #4D5160;background:#1F2333;padding:22px;display:flex;flex-direction:column;gap:10px}
 @media (max-width:640px){.readout.r3{grid-template-columns:minmax(0,1fr)}.readout.r3 div{border-right:0;border-bottom:1px solid #111314}.readout.r3 div:last-child{border-bottom:0}.gbar.wide{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.gbar.wide .vl{font-size:17px}.gbar.wide .nm{grid-column:1 / -1}}
+/* pf:start · playful layer (tools/playful.py) */
+.pf-guess{border:2px solid #10131C;background:#FBF9F6;padding:18px 20px;margin:28px 0;box-shadow:6px 6px 0 var(--wada-fill,#2B44C8)}
+.pf-q{margin:0 0 14px;font-size:19px;line-height:1.45;font-weight:600}
+.pf-tag{display:inline-block;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#10131C;color:#FBF9F6;padding:3px 8px;margin:0 10px 6px 0;vertical-align:2px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:10px}
+.pf-opts button{font:inherit;font-size:16px;padding:9px 16px;border:2px solid #10131C;background:#FFFFFF;color:#10131C;cursor:pointer;border-radius:999px;transition:transform .15s,background .2s}
+.pf-opts button:hover{transform:translateY(-2px)}
+.pf-guess.done .pf-opts button{cursor:default;transform:none;opacity:.55}
+.pf-guess.done .pf-opts button.right{opacity:1;background:var(--wada-fill,#2B44C8);color:var(--pf-on,#10131C)}
+.pf-guess.done .pf-opts button.wrong{opacity:1;text-decoration:line-through}
+.pf-reveal{display:none;margin:14px 0 0;font-size:17px;line-height:1.55}
+.pf-guess.done .pf-reveal{display:block;animation:pfIn .35s ease-out}
+@keyframes pfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
+.pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
+.pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
+.pf-meme:nth-of-type(even){transform:rotate(.6deg)}
+.pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
+.pf-meme p{margin:0;font-size:17px;line-height:1.6}
+.pf-meme .meta{display:block;font-size:11px;opacity:.8;margin-top:6px}
+.pf-card{position:relative;max-width:560px;margin:26px auto 8px;padding:14px;border-radius:20px;background:linear-gradient(150deg,var(--wada-fill,#2B44C8),var(--wada-ink,#10131C));box-shadow:0 18px 40px rgba(16,19,28,.28);transform:rotate(-1.4deg);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.pf-card:hover{transform:rotate(0) translateY(-4px)}
+.pf-card::before,.pf-card::after{content:"";position:absolute;width:120px;height:28px;background:rgba(244,236,214,.88);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:2}
+.pf-card::before{top:-13px;left:-18px;transform:rotate(-28deg)}
+.pf-card::after{bottom:-12px;right:-20px;transform:rotate(-24deg)}
+.pf-in{background:#FBF9F6;border:2px solid #10131C;border-radius:12px;padding:14px 18px 16px;color:#10131C}
+.pf-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pf-name{font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.15}
+.pf-hp{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;white-space:nowrap}
+.pf-hp b{font-size:20px;color:var(--wada-ink,#10131C)}
+.pf-art{position:relative;aspect-ratio:16/9;margin:10px 0 12px;border:2px solid #10131C;background:#10131C var(--pf-img) center/cover;overflow:hidden}
+.pf-art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,rgba(255,220,250,.25) 52%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
+.pf-card:hover .pf-art::after{transform:translateX(120%)}
+.pf-badge{position:absolute;left:8px;top:8px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;background:#FBF9F6;color:#10131C;border:2px solid #10131C;padding:2px 8px;z-index:1}
+.pf-in > p[style*="italic"]{font-size:17px !important;margin:0 0 8px;padding:6px 10px;border-left:4px solid var(--wada-fill,#2B44C8);background:rgba(16,19,28,.04)}
+.pf-in .steps{margin-top:10px !important}
+.pf-in .steps li{font-size:15px;line-height:1.5}
+.pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
+.pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter:none}
+@media (max-width:640px){
+.pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-q{font-size:17px}
+.pf-card{transform:rotate(-.8deg);padding:10px}
+.pf-card::before,.pf-card::after{width:80px;height:22px}
+.pf-name{font-size:19px}
+.pf-aside::after{display:none}
+}
+.pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pf-toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+.pf-guess{--pf-on:#10131C}
+/* pf:end */
 /* wada:start */:root{--wada-ink:#1C4286;--wada-fill:#FDC57E}
 .cp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:3;background:linear-gradient(90deg,#FDC57E 0.0% 25.0%,#1C4286 25.0% 50.0%,#A36AA5 50.0% 75.0%,#111314 75.0% 100.0%)}
 .gt-progress{background:linear-gradient(90deg,#FDC57E 0.0% 25.0%,#1C4286 25.0% 50.0%,#A36AA5 50.0% 75.0%,#111314 75.0% 100.0%)}
@@ -975,20 +1030,20 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 <div class="col" style="margin-top:32px">
 <h3 class="t-h3" style="margin-bottom:12px">Why there is no paper</h3>
-<p>Normally a proof is a paper that other experts read line by line. Alpöge released no paper. In a footnote he said his written version had passed 250,000 pages and he would not post an unreadable heap of it. The number went viral. Three days later he wrote on X that the figure was a joke and apologised for the confusion. He did accept that his Lean code holds a lot of unnecessary material and that critics of its tidiness had a point.</p>
+<!-- pf:g --><div class="pf-guess" data-pf-guess data-a="2" role="group" aria-label="Guess first"><p class="pf-q"><span class="pf-tag">Guess first</span>How long had Alpöge’s written version grown before he decided not to post it?</p><div class="pf-opts"><button type="button" data-pf-opt="0">250 pages</button><button type="button" data-pf-opt="1">25,000 pages</button><button type="button" data-pf-opt="2">250,000 pages</button></div><p class="pf-reveal" aria-live="polite"><b>…</b>Past 250,000 pages. Printed double sided, a stack about 12 metres tall.</p></div><!-- /pf:g --><p>Normally a proof is a paper that other experts read line by line. Alpöge released no paper. In a footnote he said his written version had passed <span class="pf-aside" tabindex="0" data-aside="Printed double sided, a stack about 12 metres tall.">250,000 pages</span> and he would not post an unreadable heap of it. The number went viral. Three days later he wrote on X that the figure was a joke and apologised for the confusion. He did accept that his Lean code holds a lot of unnecessary material and that critics of its tidiness had a point.</p><!-- pf:m --><figure class="pf-meme"><img src="/_blob/9a1db4a62527f3100a7b5b03519c7d93" alt="SpongeBob in an armchair, getting up to leave, with the caption ight imma head out" loading="lazy"><p>Me, reaching page three of the 250,000.<span class="meta">Meme picked by me. Still from SpongeBob SquarePants, © Nickelodeon.</span></p></figure><!-- /pf:m -->
 <p>What he released instead is a library in Lean, a programming language in which every step of a proof must be justified down to basic logic before the program accepts it. If it compiles, the logic holds. That moves the question of trust somewhere new.</p>
 </div>
 <div class="col-wide" style="margin-top:40px">
 <div class="stack g8" style="margin-bottom:16px"><p class="kicker">Figure · Three checks</p><h3 class="t-h3">How do you trust a proof nobody has read?</h3><p class="small muted" style="max-width:64ch">Kevin Buzzard of Imperial College London set out the questions. Here is how each one was answered by 23 November.</p></div>
 <div class="cols-3 rh-checks">
 <div class="rh-ck"><span class="meta">Check 1</span><b>Is it the right question?</b><p>A proof is worthless if the code states something slightly different from the real hypothesis. Alpöge’s theorem uses the definition of the Riemann Hypothesis already in Mathlib, Lean’s shared maths library, written and vetted years earlier.</p><span class="rh-ok">Passed</span></div>
-<div class="rh-ck"><span class="meta">Check 2</span><b>Does it run for anyone else?</b><p>Andrew Sutherland of MIT rebuilt the whole library on his own machines. All 175,187 modules compiled with no errors, rechecked by Lean’s core with only its three standard axioms.</p><span class="rh-ok">Passed</span></div>
+<div class="rh-ck"><span class="meta">Check 2</span><b>Does it run for anyone else?</b><p>Andrew Sutherland of MIT rebuilt the whole library on his own machines. All <span class="pf-aside" tabindex="0" data-aside="Every one compiled first time round. Programmers, take a moment.">175,187 modules</span> compiled with no errors, rechecked by Lean’s core with only its three standard axioms.</p><span class="rh-ok">Passed</span></div>
 <div class="rh-ck"><span class="meta">Check 3</span><b>Any hidden tricks?</b><p>Code can cheat, by quietly redefining a symbol or exploiting a bug. Two separate tools, Comparator and con-leche, matched the final theorem against Mathlib’s statement in a clean file.</p><span class="rh-ok">Passed</span></div>
 </div>
 <p class="meta muted" style="font-size:12px;margin-top:12px">Sources: Scientific American (21 November 2026), the Lean FRO and Mathlib Initiative statement (21 November 2026) and Sutherland’s verification log as reported by Data Phoenix and Interesting Engineering. One of Sutherland’s further tests was still running on 23 November.</p>
 </div>
 <div class="col" style="margin-top:40px">
-<p>On 21 November the Lean Focused Research Organization and the Mathlib Initiative put out a joint statement. They wrote that they certify <q>both the statement and the proof of the Riemann Hypothesis are correct</q>. One day after the note.</p>
+<p>On 21 November the Lean Focused Research Organization and the Mathlib Initiative put out a joint statement. They wrote that they certify <q>both the statement and the proof of the Riemann Hypothesis are correct</q>. One day after the note.</p><!-- pf:m --><figure class="pf-meme"><img src="/_blob/f44a0e366448dedf2e9f3d8796eb5322" alt="Todd Howard on stage with the caption it just works" loading="lazy"><p>Lean, after 175,187 modules compile and still nobody can say why the proof is true.<span class="meta">Meme picked by me. Todd Howard at E3 2015, © Bethesda.</span></p></figure><!-- /pf:m -->
 </div>
 </div>
 </section>
@@ -1093,6 +1148,16 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">05</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
+<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/7e05dd227b0d3c458455da774d2721b8)"><div class="pf-in"><div class="pf-top"><span class="pf-name">Proved, Checked, Not Yet Understood</span><span class="pf-hp"><b>21</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 15"><span class="pf-badge">TALK 15</span></div><!-- /pf:c1 -->
+
+
+
+
+
+
+
+
+
 <p style="font-style:italic;font-size:22px">True, says the machine. Why, asks everyone else...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>The Riemann Hypothesis says every nontrivial zero of the zeta function sits on one line, which would pin down how evenly the primes are spread. It has been open since 1859.</li>
@@ -1100,11 +1165,21 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>The Lean community certified the statement and the proof a day later, after three separate checks, while a human written rival proof ran into problems within hours.</li>
 <li><b style="color:#1C4286">4</b>Clay calls the problem active, not solved. The proof still needs a readable version, peer review and two years of scrutiny, and nobody can yet explain why it works.</li>
 </ol>
+
+
+
+
+
+<!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 27 Nov 2026</span><span aria-label="Rarity">★★★★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 <div class="col" style="margin-top:48px">
 <p class="kicker">Sources</p>
 <ol class="rh-src small"><li>L. Alpöge, note on a proof of the Riemann Hypothesis with Claude, 20 November 2026. <a href="https://alpo.ge/remark.pdf">alpo.ge/remark.pdf</a></li><li>B. Riemann, On the Number of Prime Numbers less than a Given Quantity, 1859, translated by D. R. Wilkins (1998).</li><li>A. Connes, The Riemann Hypothesis. Past, Present and a Letter Through Time, arXiv 2602.04022 (2026). <a href="https://arxiv.org/abs/2602.04022">arXiv</a></li><li>Scientific American, independent mathematicians confirm the AI Riemann hypothesis proof, 21 November 2026. <a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/">article</a></li></ol>
 <div class="viz-more" style="border:0;padding:0;margin-top:12px"><button type="button" class="more" aria-expanded="{{ex.c.aria}}" onClick="{{ex.c.toggle}}"><span class="more-ico" aria-hidden="true">{{ex.c.ico}}</span>{{ex.c.text}} all 11 sources</button><sc-if value="{{ex.c.open}}"><ol class="rh-src small" start="5"><li>The Next Web, Anthropic mathematician says he and Claude proved the Riemann hypothesis, November 2026. <a href="https://thenextweb.com/news/anthropic-alpoge-claude-riemann-hypothesis-proof-lean">article</a></li><li>IBM Think, S. Brodsky, Anthropic mathematician claims AI helped solve a 167 year old math mystery, 20 to 23 November 2026. <a href="https://www.ibm.com/think/news/anthropic-claude-riemann-hypothesis-math-proof">article</a></li><li>The Register, T. Mann, 24 November 2026, on the Clay status and Masullo’s draft. <a href="https://www.theregister.com/ai-and-ml/2026/11/24/anthropic-says-claude-solved-an-age-old-math-problem-but-the-written-proof-is-250000-pages-of-slop/5311775">article</a></li><li>Interesting Engineering, A. Khollam, the 250,000 page figure was a joke, 23 November 2026. <a href="https://interestingengineering.com/ai-robotics/anthropic-mathematician-riemann-proof-joke">article</a></li><li>Anthropic, Learning more about Claude’s mathematical capabilities, 10 August 2026. <a href="https://www.anthropic.com/research/riemann-zeta">post</a></li><li>Quanta Magazine, AI proved the quasi Riemann hypothesis. What happens now?, 19 October 2026, and its weekly AI and maths updates. <a href="https://quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019">article</a></li><li>T. Buckmaster, statement of 7 September 2026. <a href="https://cims.nyu.edu/~tristanb/statement.pdf">PDF</a></li></ol></sc-if></div>
+
+
+
+
 </div>
 </div>
 </section>
@@ -1204,8 +1279,50 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10400}}'>
 class Component extends DCLogic {
   // ── GelasTinta motion layer (anime.js v4) ─────────────────────────────
-  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.cmMount(); }
+  // pf:start · playful layer: guess cards and asides (tools/playful.py)
+  pfInit() {
+    if (this.pfOff) return;
+    const on = (e) => {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      const b = t.closest('[data-pf-opt]');
+      if (b) {
+        const card = b.closest('[data-pf-guess]');
+        if (!card || card.classList.contains('done')) return;
+        const a = card.getAttribute('data-a');
+        card.querySelectorAll('[data-pf-opt]').forEach((x) => {
+          if (x.getAttribute('data-pf-opt') === a) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+          x.setAttribute('aria-disabled', 'true');
+        });
+        const r = card.querySelector('.pf-reveal');
+        if (r) r.firstChild.textContent = b.getAttribute('data-pf-opt') === a ? 'Spot on. ' : 'Not quite. ';
+        card.classList.add('done');
+        return;
+      }
+      const s = t.closest('.pf-aside');
+      document.querySelectorAll('.pf-aside.on').forEach((x) => { if (x !== s) x.classList.remove('on'); });
+      if (s) s.classList.toggle('on');
+      // phones: show the aside as a toast on the page itself, clear of the scroll cards
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        let tt = document.querySelector('.pf-toast');
+        if (!tt) { tt = document.createElement('div'); tt.className = 'pf-toast'; tt.setAttribute('role', 'status'); document.body.appendChild(tt); }
+        clearTimeout(this.pfT);
+        if (s && s.classList.contains('on')) {
+          tt.textContent = s.getAttribute('data-aside');
+          tt.style.setProperty('--wada-fill', getComputedStyle(s).getPropertyValue('--wada-fill'));
+          tt.classList.add('on');
+          this.pfT = setTimeout(() => { tt.classList.remove('on'); s.classList.remove('on'); }, 5000);
+        } else tt.classList.remove('on');
+      }
+    };
+    document.addEventListener('click', on, true);
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+  }
+  // pf:end
+  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.pfInit(); this.cmMount(); }
   componentWillUnmount() {
+    if (this.pfOff) this.pfOff();
     if (this.tdOff) this.tdOff();
     if (this.thOff) this.thOff();
     this.gtFigStop();
