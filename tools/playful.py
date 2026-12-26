@@ -179,15 +179,42 @@ html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter
 /* pf:end */
 '''
 
-JS = '''  // pf:start · playful layer: guess cards and asides (tools/playful.py)
+JS = r'''  // pf:start · playful layer: guess cards and asides (tools/playful.py)
   pfInit() {
     if (this.pfOff) return;
     // hero clips: start muted on loop, or hold still for readers who turn motion off
     const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+    // figures with Play and Replay buttons play by themselves and loop, until the reader takes over
+    const figOf = (el) => el.closest('.viz') || el.closest('figure') || el.closest('[data-gd]');
+    const isPlay = (b) => /^\s*▶\s*Play\s*$/.test(b.textContent);
+    const isGo = (b) => isPlay(b) || /^\s*↺?\s*(Replay|Start again)\s*$/.test(b.textContent);
+    const tick = () => {
+      if (still || document.visibilityState !== 'visible') return;
+      const h = window.innerHeight || 800, now = Date.now(), figs = new Set();
+      document.querySelectorAll('button').forEach((b) => { if (b.offsetParent && isGo(b)) { const f = figOf(b); if (f) figs.add(f); } });
+      figs.forEach((f) => {
+        if (f.__pfHeld) return;
+        const bs = Array.from(f.querySelectorAll('button')).filter((x) => x.offsetParent);
+        const race = f.querySelector('[data-cp-race]');
+        if (bs.some((x) => /‖\s*Pause/.test(x.textContent)) || (race && race.__cp && race.__cp.raf)) { f.__pfStop = 0; return; }
+        const r = f.getBoundingClientRect();
+        if (!(r.height && r.top < h * 0.75 && r.bottom > h * 0.25)) { f.__pfStop = 0; return; }
+        if (!f.__pfStop) { f.__pfStop = now; return; }
+        if (now - f.__pfStop < (f.__pfRan ? 3000 : 900)) return;
+        const go = bs.find((x) => /Replay/.test(x.textContent)) || bs.find(isPlay) || bs.find(isGo);
+        f.__pfStop = 0; f.__pfRan = true;
+        if (go) go.click();
+      });
+    };
+    this.pfAutoT = setInterval(tick, 700);
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
+      if (e.isTrusted) {
+        const f = figOf(t), c = t.closest('button, input, select, [role="button"], [data-mx-s], [data-bd-s], [tabindex]');
+        if (f && c) f.__pfHeld = !(c.tagName === 'BUTTON' && isGo(c));
+      }
       const b = t.closest('[data-pf-opt]');
       if (b) {
         const card = b.closest('[data-pf-guess]');
@@ -220,7 +247,7 @@ JS = '''  // pf:start · playful layer: guess cards and asides (tools/playful.py
       }
     };
     document.addEventListener('click', on, true);
-    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); clearInterval(this.pfAutoT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
   }
   // pf:end
 '''
@@ -334,7 +361,7 @@ def build(name, d, meta):
     else:
         s, n1 = re.subn(r'(componentDidMount\(\) \{[^\n]*?)( \})', r'\1 this.pfInit();\2', s, count=1)
     s, n2 = re.subn(r'(componentWillUnmount\(\) \{)', r'\1\n    if (this.pfOff) this.pfOff();', s, count=1)
-    s, n3 = re.subn(r'(\n  componentDidMount\(\))', '\n' + JS.rstrip('\n') + r'\1', s, count=1)
+    s, n3 = re.subn(r'(\n  componentDidMount\(\))', lambda m: '\n' + JS.rstrip('\n') + m.group(1), s, count=1)
     assert n1 == n3 == 1, (name, n1, n2, n3)
     if n2 != 1: warn.append('no componentWillUnmount')
     open(p, 'w').write(s)

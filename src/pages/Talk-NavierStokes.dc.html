@@ -1090,6 +1090,8 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
+
 <p style="font-style:italic;font-size:22px">From plughole to press release, in five steps...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Navier–Stokes is <span class="m">F = ma</span> for fluids. A squared transport term fights against viscosity, and nobody knew if it could ever win completely.</li>
@@ -1098,6 +1100,8 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b style="color:#7C6F5E">4</b>Buckmaster and Alpöge questioned whether their unpublished Euler work fed into it. OpenAI denies it. Accounts of the private talks differ.</li>
 <li><b style="color:#7C6F5E">5</b>It’s the forced version, it still needs peer review, and the bigger questions are about credit, trust and cost.</li>
 </ol>
+
+
 
 
 
@@ -1224,9 +1228,36 @@ class Component extends DCLogic {
     // hero clips: start muted on loop, or hold still for readers who turn motion off
     const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+    // figures with Play and Replay buttons play by themselves and loop, until the reader takes over
+    const figOf = (el) => el.closest('.viz') || el.closest('figure') || el.closest('[data-gd]');
+    const isPlay = (b) => /^\s*▶\s*Play\s*$/.test(b.textContent);
+    const isGo = (b) => isPlay(b) || /^\s*↺?\s*(Replay|Start again)\s*$/.test(b.textContent);
+    const tick = () => {
+      if (still || document.visibilityState !== 'visible') return;
+      const h = window.innerHeight || 800, now = Date.now(), figs = new Set();
+      document.querySelectorAll('button').forEach((b) => { if (b.offsetParent && isGo(b)) { const f = figOf(b); if (f) figs.add(f); } });
+      figs.forEach((f) => {
+        if (f.__pfHeld) return;
+        const bs = Array.from(f.querySelectorAll('button')).filter((x) => x.offsetParent);
+        const race = f.querySelector('[data-cp-race]');
+        if (bs.some((x) => /‖\s*Pause/.test(x.textContent)) || (race && race.__cp && race.__cp.raf)) { f.__pfStop = 0; return; }
+        const r = f.getBoundingClientRect();
+        if (!(r.height && r.top < h * 0.75 && r.bottom > h * 0.25)) { f.__pfStop = 0; return; }
+        if (!f.__pfStop) { f.__pfStop = now; return; }
+        if (now - f.__pfStop < (f.__pfRan ? 3000 : 900)) return;
+        const go = bs.find((x) => /Replay/.test(x.textContent)) || bs.find(isPlay) || bs.find(isGo);
+        f.__pfStop = 0; f.__pfRan = true;
+        if (go) go.click();
+      });
+    };
+    this.pfAutoT = setInterval(tick, 700);
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
+      if (e.isTrusted) {
+        const f = figOf(t), c = t.closest('button, input, select, [role="button"], [data-mx-s], [data-bd-s], [tabindex]');
+        if (f && c) f.__pfHeld = !(c.tagName === 'BUTTON' && isGo(c));
+      }
       const b = t.closest('[data-pf-opt]');
       if (b) {
         const card = b.closest('[data-pf-guess]');
@@ -1259,7 +1290,7 @@ class Component extends DCLogic {
       }
     };
     document.addEventListener('click', on, true);
-    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); clearInterval(this.pfAutoT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
   }
   // pf:end
   componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.pfInit(); this.cmMount(); }

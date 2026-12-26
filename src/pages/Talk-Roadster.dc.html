@@ -1057,6 +1057,8 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
+
 <p style="font-style:italic;font-size:22px">Real jumps, clever control, very short wind...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Tesla’s new Roadster drove on a ceiling and flipped over five cars using four fans under the floor and cold gas thrusters fed by a 200 to 600 litre tank of nitrogen at 10,000 psi.</li>
@@ -1064,6 +1066,8 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>A full 200 litre tank holds about 99 kg of nitrogen and about 30 kN s of push. That is 6 kN for five seconds, or the reported 80 kN for about a third of a second, not both.</li>
 <li><b style="color:#064F6E">4</b>The fans likely matter more than the rockets for the 0.81 second sprint, flight is really hopping, and the refill takes hours. None of it has been measured independently yet.</li>
 </ol>
+
+
 
 
 
@@ -1185,9 +1189,36 @@ class Component extends DCLogic {
     // hero clips: start muted on loop, or hold still for readers who turn motion off
     const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+    // figures with Play and Replay buttons play by themselves and loop, until the reader takes over
+    const figOf = (el) => el.closest('.viz') || el.closest('figure') || el.closest('[data-gd]');
+    const isPlay = (b) => /^\s*▶\s*Play\s*$/.test(b.textContent);
+    const isGo = (b) => isPlay(b) || /^\s*↺?\s*(Replay|Start again)\s*$/.test(b.textContent);
+    const tick = () => {
+      if (still || document.visibilityState !== 'visible') return;
+      const h = window.innerHeight || 800, now = Date.now(), figs = new Set();
+      document.querySelectorAll('button').forEach((b) => { if (b.offsetParent && isGo(b)) { const f = figOf(b); if (f) figs.add(f); } });
+      figs.forEach((f) => {
+        if (f.__pfHeld) return;
+        const bs = Array.from(f.querySelectorAll('button')).filter((x) => x.offsetParent);
+        const race = f.querySelector('[data-cp-race]');
+        if (bs.some((x) => /‖\s*Pause/.test(x.textContent)) || (race && race.__cp && race.__cp.raf)) { f.__pfStop = 0; return; }
+        const r = f.getBoundingClientRect();
+        if (!(r.height && r.top < h * 0.75 && r.bottom > h * 0.25)) { f.__pfStop = 0; return; }
+        if (!f.__pfStop) { f.__pfStop = now; return; }
+        if (now - f.__pfStop < (f.__pfRan ? 3000 : 900)) return;
+        const go = bs.find((x) => /Replay/.test(x.textContent)) || bs.find(isPlay) || bs.find(isGo);
+        f.__pfStop = 0; f.__pfRan = true;
+        if (go) go.click();
+      });
+    };
+    this.pfAutoT = setInterval(tick, 700);
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
+      if (e.isTrusted) {
+        const f = figOf(t), c = t.closest('button, input, select, [role="button"], [data-mx-s], [data-bd-s], [tabindex]');
+        if (f && c) f.__pfHeld = !(c.tagName === 'BUTTON' && isGo(c));
+      }
       const b = t.closest('[data-pf-opt]');
       if (b) {
         const card = b.closest('[data-pf-guess]');
@@ -1220,7 +1251,7 @@ class Component extends DCLogic {
       }
     };
     document.addEventListener('click', on, true);
-    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); clearInterval(this.pfAutoT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
   }
   // pf:end
   componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.pfInit(); this.cmMount(); }

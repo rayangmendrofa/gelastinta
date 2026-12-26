@@ -1023,6 +1023,8 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">05</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
 <!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/964793070a1905947422f544f09f53ba)"><div class="pf-in"><div class="pf-top"><span class="pf-name">Sudoku on Steroids</span><span class="pf-hp"><b>13</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 18"><span class="pf-badge">TALK 18</span></div><!-- /pf:c1 -->
+
+
 <p style="font-style:italic;font-size:22px">Cross things off first, guess later...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>WaveFunctionCollapse grows a big picture from a small sample by making sure every small window of the output appears exactly in the sample, and it spread through indie games within days of its 2016 release.</li>
@@ -1030,6 +1032,8 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Rebuilt in a logic solver, about 400 choices fill 2,304 cells with zero dead ends, even with the heuristic switched off. Constraint propagation does the heavy lifting.</li>
 <li><b style="color:#F37420">4</b>Restarting from scratch is fine for pictures, but rules that span the whole output, like every room being reachable, will need a solver that can backtrack.</li>
 </ol>
+
+
 <!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 18 Dec 2026</span><span aria-label="Rarity">★★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 <div class="col" style="margin-top:48px">
@@ -1137,9 +1141,36 @@ class Component extends DCLogic {
     // hero clips: start muted on loop, or hold still for readers who turn motion off
     const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+    // figures with Play and Replay buttons play by themselves and loop, until the reader takes over
+    const figOf = (el) => el.closest('.viz') || el.closest('figure') || el.closest('[data-gd]');
+    const isPlay = (b) => /^\s*▶\s*Play\s*$/.test(b.textContent);
+    const isGo = (b) => isPlay(b) || /^\s*↺?\s*(Replay|Start again)\s*$/.test(b.textContent);
+    const tick = () => {
+      if (still || document.visibilityState !== 'visible') return;
+      const h = window.innerHeight || 800, now = Date.now(), figs = new Set();
+      document.querySelectorAll('button').forEach((b) => { if (b.offsetParent && isGo(b)) { const f = figOf(b); if (f) figs.add(f); } });
+      figs.forEach((f) => {
+        if (f.__pfHeld) return;
+        const bs = Array.from(f.querySelectorAll('button')).filter((x) => x.offsetParent);
+        const race = f.querySelector('[data-cp-race]');
+        if (bs.some((x) => /‖\s*Pause/.test(x.textContent)) || (race && race.__cp && race.__cp.raf)) { f.__pfStop = 0; return; }
+        const r = f.getBoundingClientRect();
+        if (!(r.height && r.top < h * 0.75 && r.bottom > h * 0.25)) { f.__pfStop = 0; return; }
+        if (!f.__pfStop) { f.__pfStop = now; return; }
+        if (now - f.__pfStop < (f.__pfRan ? 3000 : 900)) return;
+        const go = bs.find((x) => /Replay/.test(x.textContent)) || bs.find(isPlay) || bs.find(isGo);
+        f.__pfStop = 0; f.__pfRan = true;
+        if (go) go.click();
+      });
+    };
+    this.pfAutoT = setInterval(tick, 700);
     const on = (e) => {
       const t = e.target && e.target.closest ? e.target : null;
       if (!t) return;
+      if (e.isTrusted) {
+        const f = figOf(t), c = t.closest('button, input, select, [role="button"], [data-mx-s], [data-bd-s], [tabindex]');
+        if (f && c) f.__pfHeld = !(c.tagName === 'BUTTON' && isGo(c));
+      }
       const b = t.closest('[data-pf-opt]');
       if (b) {
         const card = b.closest('[data-pf-guess]');
@@ -1172,7 +1203,7 @@ class Component extends DCLogic {
       }
     };
     document.addEventListener('click', on, true);
-    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); clearInterval(this.pfAutoT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
   }
   // pf:end
   componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.pfInit(); this.cmMount(); }
