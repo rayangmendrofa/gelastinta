@@ -97,12 +97,48 @@
  },
  {
   "shelf": "latest",
+  "href": "Talk-EdibleBattery.dc.html",
+  "bg": "#003A4A",
+  "img": "d16cd8dad5a0c6bca343866f8d440e50",
+  "alt": "Two small yellow beeswax battery cells on a circuit board, wired in series, lighting a red LED",
+  "style": "object-fit:cover;object-position:70% 50%",
+  "kicker": "Talk 19 · New",
+  "title": "A Battery You Could Eat. Vitamins, Capers and Gold Leaf",
+  "p": "Riboflavin, quercetin, charcoal, gold leaf, nori and beeswax. The first edible rechargeable battery, and what it can really power.",
+  "meta": "25th December 2026 · 13 min read"
+ },
+ {
+  "shelf": "latest",
+  "href": "Talk-WaveCollapse.dc.html",
+  "bg": "#12354E",
+  "img": "c89cdf03357ea1fab59af63d66276033",
+  "alt": "A pixel maze of dark pipes and orange lamps, solid on the left and still a grey fog of possibilities on the right",
+  "style": "object-fit:cover;object-position:60% 50%",
+  "kicker": "Talk 18 · New",
+  "title": "Sudoku on Steroids. How WaveFunctionCollapse Draws a Level",
+  "p": "WaveFunctionCollapse grows a game level from a tiny picture. It is a constraint solver in disguise, and propagation does the heavy lifting.",
+  "meta": "18th December 2026 · 13 min read"
+ },
+ {
+  "shelf": "latest",
+  "href": "Talk-Crowds.dc.html",
+  "bg": "#051230",
+  "img": "89de67601bb4bef70e637890505e1ab4",
+  "alt": "Dots packed into a square, seen from above, with pale loops showing patches of crowd circling clockwise and anticlockwise",
+  "style": "object-fit:cover;object-position:50% 50%",
+  "kicker": "Talk 17 · New",
+  "title": "Eighteen Seconds a Lap. Why Packed Crowds Start to Orbit",
+  "p": "Past four people per square metre, a packed crowd starts to orbit, one lap every 18 seconds, with nobody leading. The odd friction that explains it.",
+  "meta": "11th December 2026 · 19 min read"
+ },
+ {
+  "shelf": "latest",
   "href": "Talk-Roadster.dc.html",
   "bg": "#2a4f8a",
   "img": "46556eaccf8805c03eb25c2ff889fb97",
   "alt": "A silver hatchback flying high over a rooftop and a pine tree against a blue sky",
   "style": "object-fit:cover;object-position:50% 35%",
-  "kicker": "Talk 16 · New",
+  "kicker": "Talk 16",
   "title": "Five Seconds of Wind. The Physics of Tesla’s Flying Roadster",
   "p": "Tesla’s new Roadster drove on a ceiling and flipped over five cars. The physics of how, from fans and a mixer to a 10,000 psi tank of nitrogen that empties in five seconds.",
   "meta": "4th December 2026 · 19 min read"
@@ -118,41 +154,5 @@
   "title": "Proved, Checked, Not Yet Understood. Claude and the Riemann Hypothesis",
   "p": "An Anthropic mathematician says he proved the Riemann Hypothesis with Claude. Lean certified it in a day. Nobody can yet explain why it is true.",
   "meta": "27th November 2026 · 21 min read"
- },
- {
-  "shelf": "latest",
-  "href": "Talk-Voyager.dc.html",
-  "bg": "#111314",
-  "img": "9c8c4ece7789f21bf4a15d98dbfbc209",
-  "alt": "The gold plated cover of the Voyager Golden Record against black",
-  "style": "object-fit:contain;object-position:50% 50%",
-  "kicker": "Talk 14",
-  "title": "A Day Away. Voyager 1 Is Now One Light Day from Home",
-  "p": "Voyager 1 is the first spacecraft a full light day from Earth, so a radio hello now takes a day each way. How it got there, what it found and what it still carries.",
-  "meta": "20th November 2026 · 16 min read"
- },
- {
-  "shelf": "latest",
-  "href": "Talk-SkinEffect.dc.html",
-  "bg": "#40456A",
-  "img": "ce2c9f2fca64d8e2148366c7bc188439",
-  "alt": "A man in a blue polo shirt making the time out sign with his hands",
-  "style": "object-fit:cover;object-position:50% 30%",
-  "kicker": "Talk 13",
-  "title": "Skin in the Game. Why Noise Can Help Light Pile Up at One Edge",
-  "p": "Lossy steps push light towards one edge. Scrambling its phase can speed that drift up, and damping kills or boosts it depending on when it acts.",
-  "meta": "13th November 2026 · 16 min read"
- },
- {
-  "shelf": "latest",
-  "href": "Talk-LearningBrain.dc.html",
-  "bg": "#10131C",
-  "img": "e630aa6d0d98a9a270f6319834ff68ff",
-  "alt": "A man typing furiously at a keyboard with a big grin",
-  "style": "object-fit:cover;object-position:50% 50%",
-  "kicker": "Talk 12",
-  "title": "Practice Makes Plastic. Brain Cells After One Typing Lesson",
-  "p": "A finger tapping lesson made brain cell bodies swell for a while and cell branches grow denser by the next day, seen in living people with an ultra strong MRI.",
-  "meta": "6th November 2026 · 14 min read"
  }
 ]
