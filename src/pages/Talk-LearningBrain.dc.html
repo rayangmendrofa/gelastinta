@@ -877,7 +877,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">02</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">So, how did they do it?</h2>
-<p class="pull">Diffusion MRI does not photograph cells. It times how far water molecules wander, and works out the shape of the walls they keep bumping into.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/e98495d26db9ed073b97eb498cb9dcaf" alt="A white Siemens MRI scanner with its patient table in a clinic room" loading="lazy"><figcaption>A clinical MRI scanner. The study used the Connectome scanner, a research machine with far stronger gradients, but the bore and the table look much the same. <span>Siemens Magnetom Spectra. Source to confirm.</span></figcaption></figure><!-- /pf:p -->
+<p class="pull">Diffusion MRI does not photograph cells. It times how far water molecules wander, and works out the shape of the walls they keep bumping into.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/e98495d26db9ed073b97eb498cb9dcaf" alt="A white Siemens MRI scanner with its patient table in a clinic room" loading="lazy"><figcaption>A clinical MRI scanner. The study used the Connectome scanner, a research machine with far stronger gradients, but the bore and the table look much the same. <span>Siemens Magnetom Spectra.</span></figcaption></figure><!-- /pf:p -->
 <p style="margin-top:28px">Here is the idea in engineering terms. Water molecules in tissue <span class="pf-aside" tabindex="0" data-aside="Brownian motion, the same jiggle Einstein used in 1905 to argue that atoms are real.">jiggle about randomly</span>. In open water they spread out freely. Inside a cell body, which the model treats as a tiny sphere, they hit the membrane and stay put. Inside a thin branch, treated as a stick, they can travel along it but not across it. The scanner tags each molecule’s position with a magnetic gradient pulse, waits, and then checks how far it has drifted. In this study the pulses lasted 8 ms and the wait (the diffusion time) was 24 ms.</p>
 <p>How hard the scanner “leans” on that motion is called the b value. A low b value only notices large, easy movements, while a high b value is sensitive to the tiny, restricted ones trapped inside small cells. Strong gradients are what let you reach high b values while keeping the timing short, and the original 3T Connectome scanner used here was built for exactly that, with gradients of up to 300 mT/m. The team collected seven b values from 200 to 8,000 s/mm², with 32 or 64 gradient directions each, plus 22 reference images with no gradient at all.</p>
 <p>Then comes the trick. Every <span class="pf-aside" tabindex="0" data-aside="A pixel with depth, like a tiny sugar cube of brain.">2 mm voxel</span> holds a huge number of cells, so no single cell is ever seen. But the way the signal fades as the b value rises has a different shape for water in spheres, water in sticks and free water. Fit the measured curve with a mix of those three shapes and you get three fractions that add up to one: <b>soma</b> (cell bodies), <b>neurite</b> (cell branches, including the branches of support cells) and <b>extracellular</b> (the space between). That is what the paper means by sub voxel sensitivity. A 2 mm sensor reports on structures far smaller than itself, through physics rather than resolution.</p>
@@ -1007,6 +1007,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
 <p style="font-style:italic;font-size:22px">One voxel, three compartments, two timetables...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Twenty nine people learned a five tap finger sequence and were scanned before, 30 minutes after and 24 hours after.</li>
@@ -1014,6 +1015,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Cell bodies swelled briefly in all four active regions and were back to normal the next day, which looks like housekeeping.</li>
 <li><b style="color:#66629C">4</b>Cell branches got denser in two parietal regions and stayed that way overnight, which looks like real rebuilding, and it tracked how well people learned.</li>
 </ol>
+
 
 
 
