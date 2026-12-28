@@ -98,8 +98,6 @@ def bookend():
 # ── CSS ───────────────────────────────────────────────────────────────────
 def css():
     return f"""/* wood:start · wooden shelves and the things on them (tools/shelves.py, tools/shelfart.py) */
-.shelf-sign{{position:relative;display:flex;justify-content:center;margin:0 0 -34px;z-index:1;pointer-events:none}}
-.shelf-sign svg{{width:min(460px,82%);height:auto;display:block;filter:drop-shadow(0 8px 6px rgba(16,19,28,.25))}}
 .shelf,.shelf.tall{{background:{back_tile()} left top/840px 480px repeat,#B57C45;border:0;padding:0 14px;margin:16px 20px 30px;gap:6px;box-shadow:0 0 0 2px {INK},inset 0 26px 22px -14px rgba(30,16,6,.6),inset 16px 0 16px -12px rgba(30,16,6,.45),inset -16px 0 16px -12px rgba(30,16,6,.45),inset 0 -18px 18px -14px rgba(30,16,6,.35)}}
 .shelf::before{{content:"";position:absolute;left:-22px;right:-22px;top:-18px;bottom:0;pointer-events:none;z-index:1;outline:2px solid {INK};
 background:linear-gradient({INK},{INK}) left 16px/100% 2px no-repeat,linear-gradient({INK},{INK}) 20px 16px/2px 100% no-repeat,linear-gradient({INK},{INK}) calc(100% - 20px) 16px/2px 100% no-repeat,
@@ -136,14 +134,13 @@ border:2px solid {INK};border-radius:3px 3px 4px 4px;box-shadow:0 10px 0 -4px rg
 @keyframes dk-spin-b{{from{{transform:rotate(15deg)}}to{{transform:rotate(-345deg)}}}}
 .dk-leaf{{transform-box:fill-box;transform-origin:50% 100%;animation:dk-sway 6s ease-in-out infinite}}
 @keyframes dk-sway{{0%,100%{{transform:rotate(0)}}50%{{transform:rotate(3deg)}}}}
-html[data-theme="dark"] .shelf,html[data-theme="dark"] .shelf-sign{{filter:invert(1) hue-rotate(180deg)}}
+html[data-theme="dark"] .shelf{{filter:invert(1) hue-rotate(180deg)}}
 html[data-theme="dark"] .shelf .book{{filter:none}}
 @media (max-width:1000px){{.cover{{flex-basis:360px}}.book.open{{flex-basis:calc(var(--w,58px) + 362px);min-width:calc(var(--w,58px) + 362px)}}}}
 @media (max-width:760px){{
 .shelf,.shelf.tall{{background:none;border:0;padding:0;margin:0;gap:6px;box-shadow:none}}
 .shelf::before,.shelf::after,.shelf-deco{{display:none}}
 .book,.book.open{{min-width:0}}
-.shelf-sign{{margin:0 0 6px}}
 }}
 @media (prefers-reduced-motion:reduce){{.dk-bub,.dk-steam,.dk-ball-l,.dk-ball-r,.dk-gear-a,.dk-gear-b,.dk-leaf{{animation:none}}}}
 /* wood:end */

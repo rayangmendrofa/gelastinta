@@ -47,18 +47,23 @@ DECO = r"""<div class="shelf-deco" aria-hidden="true"><svg class="dk-plant" view
 
 WEIGHT = r"""/* weight:start · books with thickness and weight (tools/shelves.py) */
 .book{flex:0 0 var(--w,58px);border-radius:4px 4px 0 0;box-shadow:inset 0 4px 0 #F4ECDA,inset 0 5px 0 rgba(16,19,28,.35),4px 2px 0 -1px rgba(16,19,28,.28)}
-.spine{flex:0 0 calc(var(--w,58px) - 2px);background:linear-gradient(90deg,rgba(16,19,28,.26) 0,rgba(16,19,28,.08) 6%,rgba(255,255,255,.12) 16%,rgba(255,255,255,.26) 30%,rgba(255,255,255,.06) 50%,rgba(16,19,28,.06) 72%,rgba(16,19,28,.2) 92%,rgba(16,19,28,.34) 100%)}
-.spine::before,.spine::after{box-shadow:0 10px 0 -3px var(--b2),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(16,19,28,.3)}
-.spine::after{box-shadow:0 -10px 0 -3px var(--b2),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(16,19,28,.3)}
-.sp-t{text-shadow:0 1px 0 rgba(255,255,255,.18)}
+.spine{flex:0 0 calc(var(--w,58px) - 2px);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;gap:0;padding:38px 0 34px;background:linear-gradient(90deg,rgba(16,19,28,.26) 0,rgba(16,19,28,.08) 6%,rgba(255,255,255,.12) 16%,rgba(255,255,255,.26) 30%,rgba(255,255,255,.06) 50%,rgba(16,19,28,.06) 72%,rgba(16,19,28,.2) 92%,rgba(16,19,28,.34) 100%)}
+.spine::before{top:8px;height:6px;box-shadow:0 10px 0 -2px var(--b2),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(16,19,28,.3)}
+.spine::after{bottom:8px;height:6px;box-shadow:0 -10px 0 -2px var(--b2),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(16,19,28,.3)}
+.sp-n{margin:0;box-sizing:border-box;width:32px;max-width:calc(100% - 10px);padding:4px 0 3px;text-align:center;font-size:12px;line-height:1;letter-spacing:.02em;color:#10131C;background:#FBF6E9;border:1.5px solid #10131C;border-radius:3px;box-shadow:inset 0 -2px 0 rgba(16,19,28,.12),0 1px 0 rgba(255,255,255,.4)}
+.sp-t{align-self:stretch;margin:14px 0;font-weight:700;font-size:15.5px;letter-spacing:.015em;line-height:1.05;text-align:center;text-shadow:none;max-height:none}
+.sp-y{margin:0;font-size:9.5px;letter-spacing:.16em;opacity:.8;padding-top:10px;border-top:1.5px solid currentColor;border-top-color:color-mix(in srgb,currentColor 35%,transparent)}
+.book:not(.open) .spine{flex:0 0 100%;min-width:0}
 .book.open{box-shadow:inset 0 4px 0 #F4ECDA,inset 0 5px 0 rgba(16,19,28,.35),8px 4px 0 -2px rgba(16,19,28,.3)}
 .book:not(.open):hover{transform:translateY(-8px);box-shadow:inset 0 4px 0 #F4ECDA,inset 0 5px 0 rgba(16,19,28,.35),5px 10px 0 -2px rgba(16,19,28,.25)}
 .shelf:not([data-ready]):hover .book.open{flex:0 0 var(--w,58px)}
-.shelf{box-shadow:0 10px 0 -4px #C9CED8,inset 0 -6px 10px -6px rgba(16,19,28,.35)}
 @media (max-width:760px){
 .book{border-radius:4px;box-shadow:3px 3px 0 -1px rgba(16,19,28,.25)}
-.spine{height:calc(var(--w,58px) * .85);background:linear-gradient(180deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.06) 40%,rgba(16,19,28,.08) 70%,rgba(16,19,28,.26) 100%)}
-.spine::before,.spine::after{box-shadow:none}
+.spine{display:flex;padding:0 16px;height:calc(var(--w,58px) * .85);background:linear-gradient(180deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.06) 40%,rgba(16,19,28,.08) 70%,rgba(16,19,28,.26) 100%)}
+.spine::before,.spine::after{top:0;bottom:0;height:auto;box-shadow:none}
+.sp-n{width:auto;padding:4px 6px 3px}
+.sp-t{margin:0;text-align:left;align-self:auto}
+.sp-y{padding:0;border:0}
 }
 /* weight:end */
 """
@@ -99,7 +104,7 @@ def reflow(s):
         raise SystemExit('no talks shelf found')
     books = BOOK_RE.findall(m.group(0))
     rows = [books[k:k + PER] for k in range(0, len(books), PER)]
-    out = ['<div class="shelf-stack">', SIGN]
+    out = ['<div class="shelf-stack">']
     g = 0
     for r, row in enumerate(rows):
         first = re.search(r'sp-n">(\d+)', row[0]).group(1)
