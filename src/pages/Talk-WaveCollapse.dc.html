@@ -333,6 +333,7 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-pol:nth-of-type(even){transform:rotate(-2deg)}
 .pf-pol:hover{transform:rotate(0) scale(1.03)}
 .pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-px img{image-rendering:crisp-edges;image-rendering:pixelated}
 .pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
 .pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
 .pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
@@ -1020,7 +1021,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 
 <div class="col" style="margin-top:36px">
-<!-- pf:p --><figure class="pf-pol"><img src="/_blob/99edde7b74f439699822c0028a9399b3" alt="A Sudoku grid with a pencil writing small candidate digits in an empty cell" loading="lazy"><figcaption><b>Pencil marks, the original propagation</b><span>Source to confirm.</span></figcaption></figure><!-- /pf:p --><p>That is the paper’s main finding. The strength of WFC is constraint propagation, removing bad options before they are ever considered, not the clever order in which it picks cells. The lowest entropy rule and reading order behave alike in one important way. Both tend to pick a cell right next to cells that are already decided, so each new choice is well informed.</p>
+<!-- pf:p --><figure class="pf-pol pf-px"><img src="/_blob/d2864960c28d81c52dd5a591fe592d9e" alt="Pixel art of the GelasTinta character thinking over a newspaper Sudoku with a pencil" loading="lazy"><figcaption><b>Pencil marks, the original propagation</b><span>My GelasTinta character, in pixels.</span></figcaption></figure><!-- /pf:p --><p>That is the paper’s main finding. The strength of WFC is constraint propagation, removing bad options before they are ever considered, not the clever order in which it picks cells. The lowest entropy rule and reading order behave alike in one important way. Both tend to pick a cell right next to cells that are already decided, so each new choice is well informed.</p>
 <p>There is one ordering that fails badly, and it is a nice lesson. If the solver picks the next cell completely at random, it often lands somewhere with no decided neighbours, makes a blind guess, and later finds that guess clashes with another blind guess. With random cell order, Clingo always ran out of its one minute limit after thousands of dead ends.</p>
 
 <h3 class="t-h3" style="margin:40px 0 12px">Where starting over stops working</h3>
@@ -1057,6 +1058,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
 <p style="font-style:italic;font-size:22px">Cross things off first, guess later...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>WaveFunctionCollapse grows a big picture from a small sample by making sure every small window of the output appears exactly in the sample, and it spread through indie games within days of its 2016 release.</li>
@@ -1064,6 +1066,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Rebuilt in a logic solver, about 400 choices fill 2,304 cells with zero dead ends, even with the heuristic switched off. Constraint propagation does the heavy lifting.</li>
 <li><b style="color:#F37420">4</b>Restarting from scratch is fine for pictures, but rules that span the whole output, like every room being reachable, will need a solver that can backtrack.</li>
 </ol>
+
 
 
 
@@ -1088,7 +1091,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">06</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">Personal Take</h2>
 <!-- OWNER TO CHECK: generic draft of your Personal Take, add or rewrite with your own view and stories -->
-<p>I came to this paper as someone who makes a small pixel art farm game, GH-1, in my spare time. Drawing the tiles is the fun part. Laying out a whole map so that every fence meets a fence and every path goes somewhere is the slow part. So when I first saw WFC clear its fog from the inside out, my first thought was not quantum physics. It was, could this plant my fields for me?</p>
+<!-- pf:p --><figure class="pf-pol pf-px"><img src="/_blob/7304770207ae5969afdd671c8656faf7" alt="Pixel art of the GelasTinta character at his monitor while a pixel farm fills in from grey fog" loading="lazy"><figcaption><b>Could it plant my fields?</b><span>My GelasTinta character, in pixels.</span></figcaption></figure><!-- /pf:p --><p>I came to this paper as someone who makes a small pixel art farm game, GH-1, in my spare time. Drawing the tiles is the fun part. Laying out a whole map so that every fence meets a fence and every path goes somewhere is the slow part. So when I first saw WFC clear its fog from the inside out, my first thought was not quantum physics. It was, could this plant my fields for me?</p>
 <p>What surprised me is which part does the real work. I expected the clever lowest entropy rule, the one that gives the algorithm its name. Karth and Smith show it is mostly the plain bookkeeping, crossing off what cannot fit before anyone guesses. That felt very familiar from my PLC work. When I write interlocks for a greenhouse, a valve may not open while its pump is off, a heater may not run while the vents are open. Each rule crosses off impossible states so the machine never has to guess. Good engineering, it turns out, is mostly good pencil marks.</p>
 <p class="pull">A fancy name can hide a simple, beautiful idea.</p>
 <p>Feynman used to tell a story about his father. You can know the name of a bird in every language and still know nothing about the bird. WaveFunctionCollapse is a great name, and it made me think of physics labs. This paper showed me the bird underneath, a Sudoku solver with very good taste. I find that more impressive, not less.</p>

@@ -333,6 +333,7 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-pol:nth-of-type(even){transform:rotate(-2deg)}
 .pf-pol:hover{transform:rotate(0) scale(1.03)}
 .pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-px img{image-rendering:crisp-edges;image-rendering:pixelated}
 .pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
 .pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
 .pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
@@ -840,7 +841,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">01</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">What’s in the paper?</h2><span class="px pxc-thinking px-beat" style="--w:41" role="img" aria-label="The GelasTinta pixel character in a hoodie, hand on chin, thinking"><span class="px-v px-ai" style="--n:8;--t:1280ms"><img src="/_blob/4c1e039267cfd582c0ee4d5930f6998b" alt="" draggable="false"></span><span class="px-v px-am" style="--n:10;--t:2200ms"><img src="/_blob/e88a75bea0e274305b8af51e265cba31" alt="" draggable="false"></span><span class="px-v px-hm" style="--n:10;--t:2200ms"><img src="/_blob/e88a75bea0e274305b8af51e265cba31" alt="" draggable="false"></span></span>
 <p>The question is simple to say and hard to answer. When a brain learns, which changes are real rebuilding and which are just the tissue reacting to being busy? Hard working brain tissue is known to swell slightly for a while, as cells take up ions and water follows them in. That swelling is temporary housekeeping, not learning. Rebuilding, on the other hand, means more and longer cell branches, with dendrites growing new contact points and the arms of support cells called astrocytes reaching out to stabilise them.</p>
-<!-- pf:p --><figure class="pf-pol"><img src="/_blob/90fe6a6417d87bb571e4b9871eb34e0d" alt="A child’s hands playing an upright piano" loading="lazy"><figcaption><b>Same keys, again and again</b><span>Source to confirm.</span></figcaption></figure><!-- /pf:p --><p>The trouble is that the standard MRI measure of tissue microstructure, called mean diffusivity or MD, cannot tell those two apart. The same team showed in an earlier study that MD drops in some brain regions within half an hour of learning. But a drop in MD only says that water in that patch of brain has become a bit less free to move. Swollen cell bodies would do that. So would more branches. So would both.</p>
+<!-- pf:p --><figure class="pf-pol pf-px"><img src="/_blob/347f770cbf9c59d4556f82e913f9129b" alt="Pixel art of the GelasTinta character at an upright piano with notes floating up" loading="lazy"><figcaption><b>Same keys, again and again</b><span>My GelasTinta character, in pixels.</span></figcaption></figure><!-- /pf:p --><p>The trouble is that the standard MRI measure of tissue microstructure, called mean diffusivity or MD, cannot tell those two apart. The same team showed in an earlier study that MD drops in some brain regions within half an hour of learning. But a drop in MD only says that water in that patch of brain has become a bit less free to move. Swollen cell bodies would do that. So would more branches. So would both.</p>
 <!-- pf:g --><div class="pf-guess" data-pf-guess data-a="1" role="group" aria-label="Guess first"><p class="pf-q"><span class="pf-tag">Guess first</span>How many key presses did each volunteer make in the scanner?</p><div class="pf-opts"><button type="button" data-pf-opt="0">60</button><button type="button" data-pf-opt="1">900</button><button type="button" data-pf-opt="2">9,000</button></div><p class="pf-reveal" aria-live="polite"><b>…</b>15 blocks of 60 presses, so 900 in one sitting.</p></div><!-- /pf:g --><p>So this paper runs the same learning experiment again, on a much stronger scanner, and adds a model called SANDI (soma and neurite density imaging) that tries to say which part of the tissue changed. The subjects are 29 healthy volunteers, 16 of them female, with no neurological or sleep problems. What changes between scans is time: before learning, 30 minutes after, and 24 hours after.</p>
 </div>
 <div class="col-wide viz" style="margin-top:48px" role="group" aria-label="Chart A: try the finger sequence used in the study" data-kp>
@@ -1005,6 +1006,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
 <p style="font-style:italic;font-size:22px">One voxel, three compartments, two timetables...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Twenty nine people learned a five tap finger sequence and were scanned before, 30 minutes after and 24 hours after.</li>
@@ -1012,6 +1014,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Cell bodies swelled briefly in all four active regions and were back to normal the next day, which looks like housekeeping.</li>
 <li><b style="color:#66629C">4</b>Cell branches got denser in two parietal regions and stayed that way overnight, which looks like real rebuilding, and it tracked how well people learned.</li>
 </ol>
+
 
 
 
@@ -1050,7 +1053,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <a href="Talks.dc.html" class="back" style="margin-top:24px;color:#2B44C8">← Back to all talks</a>
 </div>
 <div class="stack g24">
-<figure class="me-pol"><div class="me-pol-c" style="--r:-2deg;--tr:-4deg"><img src="/_blob/513e3ff8f60571f681ec74cc805c0179" alt="A laptop showing an MSc paper on soft pneumatic actuators, on a desk by a window over the London skyline" loading="lazy"><div class="me-pol-cap"><b>Practice, page by page</b><span>Writing up my MSc project at UCL</span></div></div></figure><figure class="me-pol"><div class="me-pol-c" style="--r:1.6deg;--tr:3deg"><img src="/_blob/6186286ff61fc78bc67a672586d5ab78" alt="Stickman drawing of Rayang raising both hands in hand signs in front of a laptop webcam, with music notes floating above" loading="lazy"><div class="me-pol-cap"><b>Practising my hand signs</b><span>Gesture Music, as a stickman</span></div></div></figure>
+<figure class="me-pol"><div class="me-pol-c" style="--r:-2deg;--tr:-4deg"><img src="/_blob/513e3ff8f60571f681ec74cc805c0179" alt="A laptop showing an MSc paper on soft pneumatic actuators, on a desk by a window over the London skyline" loading="lazy"><div class="me-pol-cap"><b>Practice, page by page</b><span>Writing up my MSc project at UCL</span></div></div></figure><figure class="me-pol"><div class="me-pol-c" style="--r:1.6deg;--tr:3deg"><img src="/_blob/c31b7f99504865299a4f764e7aecc651" alt="Pixel art of the GelasTinta character with both arms up making hand signs at a laptop webcam, music notes floating" style="image-rendering:pixelated" loading="lazy"><div class="me-pol-cap"><b>Practising my hand signs</b><span>Gesture Music, in pixels</span></div></div></figure>
 </div>
 </div>
 </div>

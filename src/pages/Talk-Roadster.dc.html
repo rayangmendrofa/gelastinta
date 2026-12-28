@@ -333,6 +333,7 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-pol:nth-of-type(even){transform:rotate(-2deg)}
 .pf-pol:hover{transform:rotate(0) scale(1.03)}
 .pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-px img{image-rendering:crisp-edges;image-rendering:pixelated}
 .pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
 .pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
 .pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
@@ -856,7 +857,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="wrap article">
 <div class="col">
 <p class="dropcap">Seven weeks ago a white sports car drove up a giant curved ramp, kept going until it was upside down, hung there from the ceiling, let go, turned itself the right way up in mid air and landed on its wheels. Then a second one jumped a row of five parked cars and did a full barrel roll on the way over. Nobody was inside either of them. It was the reveal of the new Tesla Roadster, held at SpaceX’s rocket test site in Texas, and the internet spent the night arguing about whether it was real.</p>
-<!-- pf:p --><figure class="pf-pol"><img src="/_blob/81cbf922e0a389b9a9d3cf21327d179b" alt="A red Tesla Roadster with a dummy in a spacesuit at the wheel, Earth behind it" loading="lazy"><figcaption><b>The last Roadster that flew had a rocket</b><span>Starman, Falcon Heavy test flight, 2018. SpaceX.</span></figcaption></figure><!-- /pf:p --><p>It was real. The more interesting question is how. A car is not a plane. It has no wings, and its battery can’t lift it. What it had instead was a tank of very high pressure gas, a set of nozzles, four fans under the floor and a controller doing a lot of quick sums. So this talk is mostly physics. I take the equations my rigid body dynamics lecture uses for a flying car, rebuild both stunts from them, open up the pressure tank, and then check Tesla’s numbers against what a tank that size can actually do.</p>
+<!-- pf:p --><figure class="pf-pol pf-px"><img src="/_blob/f9448b2f6a9aba553fa0fc5ddf034045" alt="Pixel art of the GelasTinta character in a suit driving a red roadster through space above Earth" loading="lazy"><figcaption><b>The last Roadster that flew had a rocket</b><span>My GelasTinta character, in pixels.</span></figcaption></figure><!-- /pf:p --><p>It was real. The more interesting question is how. A car is not a plane. It has no wings, and its battery can’t lift it. What it had instead was a tank of very high pressure gas, a set of nozzles, four fans under the floor and a controller doing a lot of quick sums. So this talk is mostly physics. I take the equations my rigid body dynamics lecture uses for a flying car, rebuild both stunts from them, open up the pressure tank, and then check Tesla’s numbers against what a tank that size can actually do.</p>
 </div>
 <div class="col-wide cols-4" style="margin-top:48px">
 <div class="stat"><b>0.81 s</b><p>From 0 to 60 mph in the live run, on Tesla’s own timer.</p></div>
@@ -1091,6 +1092,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
 <p style="font-style:italic;font-size:22px">Real jumps, clever control, very short wind...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Tesla’s new Roadster drove on a ceiling and flipped over five cars using four fans under the floor and cold gas thrusters fed by a 200 to 600 litre tank of nitrogen at 10,000 psi.</li>
@@ -1098,6 +1100,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>A full 200 litre tank holds about 99 kg of nitrogen and about 30 kN s of push. That is 6 kN for five seconds, or the reported 80 kN for about a third of a second, not both.</li>
 <li><b style="color:#064F6E">4</b>The fans likely matter more than the rockets for the 0.81 second sprint, flight is really hopping, and the refill takes hours. None of it has been measured independently yet.</li>
 </ol>
+
 
 
 
@@ -1133,7 +1136,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">07</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">Personal Take</h2>
 <!-- OWNER TO CHECK: drafted for you, rewrite in your own words -->
-<p>I went into this expecting to write a debunking. I came out more impressed than I thought I would be, just not by the part everyone was filming. A car that hangs off a ceiling on its own fans, lets go, rights itself and lands softly is a control system doing its job, live, with no second take. As someone who has spent a lot of hours tuning controllers that refused to behave in simulation, I know how hard that is.</p>
+<!-- pf:p --><figure class="pf-pol pf-px"><img src="/_blob/1851b3e8d586b160bf5b08a1510a78eb" alt="Pixel art of the GelasTinta character with a lightbulb moment as a toy car leaves a ramp" loading="lazy"><figcaption><b>Came to debunk, left impressed</b><span>My GelasTinta character, in pixels.</span></figcaption></figure><!-- /pf:p --><p>I went into this expecting to write a debunking. I came out more impressed than I thought I would be, just not by the part everyone was filming. A car that hangs off a ceiling on its own fans, lets go, rights itself and lands softly is a control system doing its job, live, with no second take. As someone who has spent a lot of hours tuning controllers that refused to behave in simulation, I know how hard that is.</p>
 <p>The rocket part is where I get cautious. Five seconds of cold gas is a party trick with a very long recharge, and the thrust numbers floating around don’t agree with a tank that size. I would love to see Tesla publish one plot of thrust against time. Until then I trust the conservation of momentum more than I trust a press release.</p>
 <p>What I like most is that the whole thing is teachable. The equations behind both stunts sit in one lecture of a free online course, and a student can rebuild them in an afternoon, which is more or less what I did here. If the Roadster gets a few more people to open that lecture, that might be its most useful trick.</p>
 <nav class="talk-nav" aria-label="More talks"><a class="tn prev" href="Talk-Riemann.dc.html"><span class="tn-k">← Previous talk · 15</span><span class="tn-t">Proved, Checked, Not Yet Understood. Claude and the Riemann Hypothesis</span><span class="tn-m">27th November 2026 · 21 min read</span></a><a class="tn next" href="Talk-Crowds.dc.html"><span class="tn-k">Next talk · 17 →</span><span class="tn-t">Eighteen Seconds a Lap. Why Packed Crowds Start to Orbit</span><span class="tn-m">11th December 2026 · 19 min read</span></a></nav>

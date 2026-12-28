@@ -14,8 +14,8 @@ PAGES = os.path.join(ROOT, 'src', 'pages')
 # Captions are drafts in the owner's voice and credits marked "to confirm" need checking: OWNER TO CHECK.
 PICS = {
  'OrigamiRobot': [
-  ('The clever part is the folding, not the magnets', 'pol', '20f4e70bd67f14c3eb1062593ed382c3', 'Two folded paper cranes, one cream and one red with white flowers',
-   'Paper with a memory', 'Source to confirm.'),
+  ('The clever part is the folding, not the magnets', 'polpx', 'bbf29642a669fc3f77c45f0abeeee1ad', 'Pixel art of the GelasTinta character behind his desk with a red paper crane and a creased sheet',
+   'Paper with a memory', 'My GelasTinta character, in pixels.'),
   ('The robot starts from an origami gripper pattern', 'pic', '21e3a7b3ac98f0d6606215eb640368e7', 'Three white paper sheets folded into zigzag and diamond patterns on a dark table',
    'Fold a flat sheet the right way and it gains new shapes and new stiffness. The robot’s panels use the same trick, in plastic.', 'Source to confirm.'),
   ('Instead of chasing a uniform field, the team built a rig', 'pic', '8a51ab75d1d144754c5f2d398a739e7f', 'Iron filings lined up in curved lines around the two poles of a bar magnet',
@@ -23,8 +23,8 @@ PICS = {
  'LearningBrain': [
   ('Every time you learn something, your brain is supposed to rebuild', 'pic', '0fc73ba4d60d2156ee6fed84dbd0464c', 'A hand drawn ink picture of neurons with cell bodies and long branching fibres',
    'Neurons drawn by hand more than a century ago. Cell bodies and branches, the same two parts this paper tries to measure.', 'Drawing by Santiago Ramón y Cajal, public domain.'),
-  ('The trouble is that the standard MRI measure', 'pol', '90fe6a6417d87bb571e4b9871eb34e0d', 'A child’s hands playing an upright piano',
-   'Same keys, again and again', 'Source to confirm.'),
+  ('The trouble is that the standard MRI measure', 'polpx', '347f770cbf9c59d4556f82e913f9129b', 'Pixel art of the GelasTinta character at an upright piano with notes floating up',
+   'Same keys, again and again', 'My GelasTinta character, in pixels.'),
   ('Diffusion MRI does not photograph cells', 'pic', 'e98495d26db9ed073b97eb498cb9dcaf', 'A white Siemens MRI scanner with its patient table in a clinic room',
    'A clinical MRI scanner. The study used the Connectome scanner, a research machine with far stronger gradients, but the bore and the table look much the same.', 'Siemens Magnetom Spectra. Source to confirm.')],
  'SkinEffect': [
@@ -35,13 +35,17 @@ PICS = {
   ('A flow that heads one way no matter where it starts is useful', 'pic', '579a4f348ba4afc223e26bedbb3fd77f', 'A bundle of glowing optical fibres fanning out against black',
    'Light already does a lot of our heavy lifting, down fibres like these. A one way street for it that survives noise is what this paper is about.', 'Image: AFL.')],
  'Voyager': [
-  ('Voyager 1 launched from Cape Canaveral on 5 September 1977', 'pol', '35bceb593a48b2ff687cd76a864d164c', 'A Titan IIIE Centaur rocket lifting off beside its launch tower in a cloud of exhaust',
-   'Lift off, 1977', 'A Titan IIIE Centaur launching a Voyager. NASA.'),
+  ('Of all the numbers in this story', 'polpx', 'ff01a47c8e3262f33bf89937091517bd', 'Pixel art of the GelasTinta character waving from a terracotta roof at night at a tiny Voyager under a crescent moon',
+   'Selamat malam, Voyager', 'My GelasTinta character, in pixels.'),
+  ('Voyager 1 launched from Cape Canaveral on 5 September 1977', 'polpx', '0d8dc882cb998501df43da81b2cdad2f', 'Pixel art of the GelasTinta character on the grass at dusk watching a rocket climb from its tower',
+   'Lift off, 1977', 'My GelasTinta character, in pixels.'),
   ('Every word goes through NASA’s Deep Space Network', 'pic', '3dfb65d97754e46faccbbb1225e1a646', 'A huge white radio dish on a steel frame in front of forested hills',
    'A big radio dish. The Deep Space Network’s largest are 70 metres across, and they need every square metre to hear a spacecraft more than 25 billion km away.', 'Source to confirm.'),
   ('Both Voyagers carry a 12 inch, gold plated copper record', 'pic', '9c7d10701611fc9c8e991db195d3c970', 'The Golden Record’s gold cover etched with diagrams, beside the gold disc itself',
    'The Golden Record. On the left, the cover, with instructions drawn in pictures. On the right, the disc, The Sounds of Earth.', 'NASA/JPL.')],
  'Riemann': [
+  ('Two months ago I called Talk 09', 'polpx', '693b58a1c166c32ecc9fefb28f56df45', 'Pixel art of the GelasTinta character thinking beside a laptop with a green tick and a paper stack that runs off the top',
+   'Checked, not yet understood', 'My GelasTinta character, in pixels.'),
   ('The problem is the Riemann Hypothesis, a guess about prime numbers', 'pol', '014d0764964e73d0581ec58918c7f187', 'A handwritten page in German, the first page of Riemann’s 1859 paper',
    'Where it all started', 'Riemann’s 1859 paper, in his own hand. Public domain.'),
   ('Riemann worked out the first few of these zeros', 'pic', '0c281d58c0cdc854e179349a7a604601', 'A plot of the real part in red and the imaginary part in blue of zeta on the critical line, from minus 30 to 30',
@@ -49,8 +53,10 @@ PICS = {
   ('The Clay Mathematics Institute offers $1 million for each of its seven', 'pic', 'd0fcffebccd024ddd7a94c91261bd0aa', 'A table of the seven Millennium Prize Problems with Clay’s label and this week’s claims for each',
    'Where the seven Millennium Prize Problems stood on 22 November. Two claims in one week.', 'Chart: FourWeekMBA.')],
  'Roadster': [
-  ('It was real. The more interesting question is how', 'pol', '81cbf922e0a389b9a9d3cf21327d179b', 'A red Tesla Roadster with a dummy in a spacesuit at the wheel, Earth behind it',
-   'The last Roadster that flew had a rocket', 'Starman, Falcon Heavy test flight, 2018. SpaceX.'),
+  ('I went into this expecting to write a debunking', 'polpx', '1851b3e8d586b160bf5b08a1510a78eb', 'Pixel art of the GelasTinta character with a lightbulb moment as a toy car leaves a ramp',
+   'Came to debunk, left impressed', 'My GelasTinta character, in pixels.'),
+  ('It was real. The more interesting question is how', 'polpx', 'f9448b2f6a9aba553fa0fc5ddf034045', 'Pixel art of the GelasTinta character in a suit driving a red roadster through space above Earth',
+   'The last Roadster that flew had a rocket', 'My GelasTinta character, in pixels.'),
   ('The Roadster was first shown in 2017', 'pic', 'ef51d511e25c05f1b821185cbd1931e8', 'Elon Musk on stage beside a red Tesla Roadster under spotlights',
    'The 2017 reveal, and the 1.9 second promise that took eight more years to arrive.', 'Photo: Tesla.'),
   ('My dynamics course has a lecture on exactly this', 'pol', '405cdd2cd2a789589e5ee33bff267717', 'A flying DeLorean hovering at night with Marty standing on the bonnet and Doc at the wheel',
@@ -58,21 +64,25 @@ PICS = {
   ('None of the parts are new. Cold gas thrusters', 'pic', '3e4c010aac7db8b3429125aa55ea5949', 'Two jets of gas firing sideways from the top of a black rocket booster against a blue sky',
    'Gas thrusters puffing sideways on a SpaceX booster to turn it. The same idea as the Roadster’s Thrust version, at rocket scale.', 'SpaceX.')],
  'Crowds': [
+  ('Most of us have stood in a crowd', 'polpx', '9a768f432dac1512386189ac2c395c57', 'Pixel art of the GelasTinta character squeezed into a swaying crowd of white shirts and red scarves, thinking 18 seconds',
+   'Counting to 18', 'My GelasTinta character, in pixels.'),
   ('Every year on 6 July, just before noon', 'pic', '9c40812929b42824af9174948594d858', 'A packed square of people in white with red scarves held up high, confetti and a giant yellow ball in the air',
    'The Chupinazo in Pamplona at noon. Red scarves up, confetti in the air, and about five thousand people in a square only about 50 by 20 metres.', 'Source to confirm.'),
-  ('A team of physicists from Lyon and Pamplona', 'pol', '2e732eda4d18a3a62baeb68db94a3959', 'Milk swirling in a cup of coffee, seen from above',
-   'Nobody thinks about the molecules', 'Source to confirm.'),
+  ('A team of physicists from Lyon and Pamplona', 'polpx', '8c9c4d71b2891c979f83e5aea5b5fb29', 'Pixel art of the GelasTinta character thinking beside a big mug with a milk swirl and rising steam',
+   'Nobody thinks about the molecules', 'My GelasTinta character, in pixels.'),
   ('Most crowd models you will meet', 'pol', 'c715b38dcd29bb7b8220c184e4e14909', 'A huge flock of starlings making a wave shaped cloud against an orange sunset',
    'No leader here either', 'Starling murmuration. Source to confirm.'),
   ('Crowd crushes keep happening, and they rarely look dramatic', 'pic', '1c5af2d94dcccd18ee588b6f62f0e50a', 'A dense, cheerful crowd dancing in a street in front of a domed city hall',
    'A packed street festival in San Francisco. From inside, a dense crowd mostly feels fine, which is why a warning sign you can read from above matters.', '© David Yu Photography. Event to confirm.')],
  'WaveCollapse': [
+  ('I came to this paper as someone who makes', 'polpx', '7304770207ae5969afdd671c8656faf7', 'Pixel art of the GelasTinta character at his monitor while a pixel farm fills in from grey fog',
+   'Could it plant my fields?', 'My GelasTinta character, in pixels.'),
   ('In September 2016 a game developer called Maxim Gumin', 'pic', '8eb9df80624cc599f3dc91be19ccf8ba', 'An animation where a tiny pixel art sample of green vines and yellow flowers grows into a bigger garden in the same style',
    'Gumin’s own demo. A tiny sample of vines and flowers, windows of 3 by 3 pixels, and a much bigger garden grown from it.', 'Maxim Gumin, WaveFunctionCollapse on GitHub.'),
   ('Oskar Stålberg, a technical artist, pushed it furthest', 'pic', 'b6fe5e22d26032c7c7760a9119e84e47', 'A colourful island town of red, yellow and blue houses with orange roofs, stairs and arches over teal water',
    'Townscaper, Stålberg’s town builder. You click on the water, and rules about which pieces may sit next to which decide the houses, stairs and arches.', 'Townscaper, © Oskar Stålberg and Raw Fury.'),
-  ('That is the paper’s main finding. The strength of WFC', 'pol', '99edde7b74f439699822c0028a9399b3', 'A Sudoku grid with a pencil writing small candidate digits in an empty cell',
-   'Pencil marks, the original propagation', 'Source to confirm.'),
+  ('That is the paper’s main finding. The strength of WFC', 'polpx', 'd2864960c28d81c52dd5a591fe592d9e', 'Pixel art of the GelasTinta character thinking over a newspaper Sudoku with a pencil',
+   'Pencil marks, the original propagation', 'My GelasTinta character, in pixels.'),
   ('Even the name has a sensible reading in the new language', 'pic', '480538414b77a599063af4d41d987cc6', 'Schrödinger’s cat drawn twice, once alive and once lying down, beside a broken poison flask and a radioactive trigger',
    'Schrödinger’s cat, alive and not until someone looks. A WFC cell is the same joke with tiles, every pattern at once until it collapses to one.', 'Schrödinger’s cat diagram by Dhatfield, Wikimedia Commons, CC BY SA 3.0, to confirm.')],
  'EdibleBattery': [
@@ -85,8 +95,8 @@ PICS = {
    'The view from a swallowed camera', 'Capsule endoscopy frame. Source to confirm.'),
   ('So researchers have been building edible electronics instead', 'pol', '69e628207cd47d18611840ebc6cc685a', 'A warning label: ingestion hazard, this product contains a button cell or coin battery, keep out of reach of children',
    'On every coin cell, for a reason', 'Warning label. Source to confirm.'),
-  ('In 1959 Feynman gave a talk called', 'pol', '3ff06b4b87210465399a147c1a144b6d', 'Richard Feynman explaining something at a blackboard full of equations, a student in front of him',
-   'Plenty of room at the bottom', 'Richard Feynman teaching. Source to confirm.')],
+  ('In 1959 Feynman gave a talk called', 'polpx', 'ab916556e4a305cc1f67c4b2104d2344', 'Pixel art of the GelasTinta character in a lab coat beside a chalkboard that reads plenty of room at the bottom, 1959',
+   'Plenty of room at the bottom', 'My GelasTinta character, in pixels.')],
 }
 
 DATA = {
@@ -238,6 +248,7 @@ CSS = r'''/* pf:start · playful layer (tools/playful.py) */
 .pf-pol:nth-of-type(even){transform:rotate(-2deg)}
 .pf-pol:hover{transform:rotate(0) scale(1.03)}
 .pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-px img{image-rendering:crisp-edges;image-rendering:pixelated}
 .pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
 .pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
 .pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
@@ -442,8 +453,9 @@ def build(name, d, meta):
                    f'<figcaption>{esc(cap)} <span>{esc(credit)}</span></figcaption></figure><!-- /pf:p -->')
             s = s[:pe] + fig + s[pe:]
             continue
-        if style == 'pol':
-            fig = (f'<!-- pf:p --><figure class="pf-pol"><img src="/_blob/{blob}" alt="{esc(alt)}" loading="lazy">'
+        if style in ('pol', 'polpx'):
+            px = ' pf-px' if style == 'polpx' else ''
+            fig = (f'<!-- pf:p --><figure class="pf-pol{px}"><img src="/_blob/{blob}" alt="{esc(alt)}" loading="lazy">'
                    f'<figcaption><b>{esc(cap)}</b><span>{esc(credit)}</span></figcaption></figure><!-- /pf:p -->')
             s = s[:ps] + fig + s[ps:]
         else:
