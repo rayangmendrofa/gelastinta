@@ -598,9 +598,14 @@ html[data-theme="dark"] .px:not(.dark .px){filter:drop-shadow(0 0 1px rgba(16,19
 .px-lineup .px{--s:2;margin-bottom:calc(-1.5px*var(--s))}
 .px-lineup .px::after{display:none}
 .menu-head .px{margin-top:8px}
-.px-beat{float:right;--s:2;margin:6px 0 14px 28px}
+.px-beat{float:right;--s:1.6;margin:4px 0 12px 24px}
+.col:has(>.px-beat){position:relative}
+.sec-head:has(>.px-beat){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
+.sec-head:has(>.px-beat)>:not(.px-beat){grid-column:1}
+.sec-head>.px-beat{grid-column:2;grid-row:1/span 3;align-self:end;float:none;--s:2;margin:0 8px calc(-1.5px*var(--s)) 0}
+@media (min-width:1360px){.col>.px-beat{position:absolute;left:calc(100% + 40px);float:none;--s:2;margin:calc(-58px*var(--s) - 10px) 0 0 0}}
 @media (max-width:960px){.px-row{grid-template-columns:minmax(0,1fr);gap:20px}.px-row>.px{justify-self:start}}
-@media (max-width:640px){.px{--s:2}.px-lineup .px{--s:1.6}.px-lineup{gap:18px}.px-beat{--s:1.6;margin:4px 0 8px 16px}}
+@media (max-width:640px){.px{--s:2}.px-lineup .px{--s:1.6}.px-lineup{gap:18px}.px-beat{--s:1.25;margin:2px 0 8px 14px}.sec-head>.px-beat{--s:1.4;margin-right:0}}
 @media (prefers-reduced-motion:reduce){.px-v img,.px-ai,.px-am{animation:none}}
 .pxc-eureka .px-ai{animation:pxvi-eureka 6820ms step-end infinite}
 .pxc-eureka .px-am{animation:pxvm-eureka 6820ms step-end infinite}
