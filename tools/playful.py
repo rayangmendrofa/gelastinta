@@ -11,27 +11,27 @@ PAGES = os.path.join(ROOT, 'src', 'pages')
 # asides: (exact words in the text, the aside). memes: (anchor of the paragraph it follows, blob, alt, caption, credit)
 # Pictures the owner pulled from the web (28 Dec). (anchor of the paragraph, style, blob, alt, caption, credit)
 # style 'pic' = full width figure after the paragraph, 'pol' = tilted polaroid floated beside the paragraph.
-# Captions are drafts in the owner's voice and credits marked "to confirm" need checking: OWNER TO CHECK.
+# Captions are drafts in the owner's voice. An empty credit leaves the credit line out.
 PICS = {
  'OrigamiRobot': [
   ('The clever part is the folding, not the magnets', 'polpx', 'bbf29642a669fc3f77c45f0abeeee1ad', 'Pixel art of the GelasTinta character behind his desk with a red paper crane and a creased sheet',
    'Paper with a memory', 'My GelasTinta character, in pixels.'),
   ('The robot starts from an origami gripper pattern', 'pic', '21e3a7b3ac98f0d6606215eb640368e7', 'Three white paper sheets folded into zigzag and diamond patterns on a dark table',
-   'Fold a flat sheet the right way and it gains new shapes and new stiffness. The robot’s panels use the same trick, in plastic.', 'Source to confirm.'),
+   'Fold a flat sheet the right way and it gains new shapes and new stiffness. The robot’s panels use the same trick, in plastic.', ''),
   ('Instead of chasing a uniform field, the team built a rig', 'pic', '8a51ab75d1d144754c5f2d398a739e7f', 'Iron filings lined up in curved lines around the two poles of a bar magnet',
-   'Iron filings tracing the field of a bar magnet. Near the poles the lines bunch up, and that uneven pull is exactly what the rig puts to work.', 'Black and Davis, Practical Physics (1913), public domain, to confirm.')],
+   'Iron filings tracing the field of a bar magnet. Near the poles the lines bunch up, and that uneven pull is exactly what the rig puts to work.', 'Black and Davis, Practical Physics (1913), public domain.')],
  'LearningBrain': [
   ('Every time you learn something, your brain is supposed to rebuild', 'pic', '0fc73ba4d60d2156ee6fed84dbd0464c', 'A hand drawn ink picture of neurons with cell bodies and long branching fibres',
    'Neurons drawn by hand more than a century ago. Cell bodies and branches, the same two parts this paper tries to measure.', 'Drawing by Santiago Ramón y Cajal, public domain.'),
   ('The trouble is that the standard MRI measure', 'polpx', '347f770cbf9c59d4556f82e913f9129b', 'Pixel art of the GelasTinta character at an upright piano with notes floating up',
    'Same keys, again and again', 'My GelasTinta character, in pixels.'),
   ('Diffusion MRI does not photograph cells', 'pic', 'e98495d26db9ed073b97eb498cb9dcaf', 'A white Siemens MRI scanner with its patient table in a clinic room',
-   'A clinical MRI scanner. The study used the Connectome scanner, a research machine with far stronger gradients, but the bore and the table look much the same.', 'Siemens Magnetom Spectra. Source to confirm.')],
+   'A clinical MRI scanner. The study used the Connectome scanner, a research machine with far stronger gradients, but the bore and the table look much the same.', 'Siemens Magnetom Spectra.')],
  'SkinEffect': [
   ('The skin effect is the oddest of those things', 'pol', '96a282f52334c32cb2688e4926b6f6be', 'Cross section of a litz wire, seven bundles of many thin copper strands',
-   'Not that skin effect', 'Litz wire diagram. Source to confirm.'),
+   'Not that skin effect', 'Litz wire diagram.'),
   ('Each step is built from ordinary optics', 'pic', 'd3136281c621d22f51f5939b797c1bfe', 'A black optical table covered in mirrors, lenses and mounts with green laser beams bouncing between them',
-   'An optical table of the kind these experiments live on. Every mirror and plate is bolted to a heavy table that soaks up vibration.', 'Image: Thorlabs. Source to confirm.'),
+   'An optical table of the kind these experiments live on. Every mirror and plate is bolted to a heavy table that soaks up vibration.', 'Image: Thorlabs.'),
   ('A flow that heads one way no matter where it starts is useful', 'pic', '579a4f348ba4afc223e26bedbb3fd77f', 'A bundle of glowing optical fibres fanning out against black',
    'Light already does a lot of our heavy lifting, down fibres like these. A one way street for it that survives noise is what this paper is about.', 'Image: AFL.')],
  'Voyager': [
@@ -40,7 +40,7 @@ PICS = {
   ('Voyager 1 launched from Cape Canaveral on 5 September 1977', 'polpx', '0d8dc882cb998501df43da81b2cdad2f', 'Pixel art of the GelasTinta character on the grass at dusk watching a rocket climb from its tower',
    'Lift off, 1977', 'My GelasTinta character, in pixels.'),
   ('Every word goes through NASA’s Deep Space Network', 'pic', '3dfb65d97754e46faccbbb1225e1a646', 'A huge white radio dish on a steel frame in front of forested hills',
-   'A big radio dish. The Deep Space Network’s largest are 70 metres across, and they need every square metre to hear a spacecraft more than 25 billion km away.', 'Source to confirm.'),
+   'A big radio dish. The Deep Space Network’s largest are 70 metres across, and they need every square metre to hear a spacecraft more than 25 billion km away.', ''),
   ('Both Voyagers carry a 12 inch, gold plated copper record', 'pic', '9c7d10701611fc9c8e991db195d3c970', 'The Golden Record’s gold cover etched with diagrams, beside the gold disc itself',
    'The Golden Record. On the left, the cover, with instructions drawn in pictures. On the right, the disc, The Sounds of Earth.', 'NASA/JPL.')],
  'Riemann': [
@@ -49,7 +49,7 @@ PICS = {
   ('The problem is the Riemann Hypothesis, a guess about prime numbers', 'pol', '014d0764964e73d0581ec58918c7f187', 'A handwritten page in German, the first page of Riemann’s 1859 paper',
    'Where it all started', 'Riemann’s 1859 paper, in his own hand. Public domain.'),
   ('Riemann worked out the first few of these zeros', 'pic', '0c281d58c0cdc854e179349a7a604601', 'A plot of the real part in red and the imaginary part in blue of zeta on the critical line, from minus 30 to 30',
-   'Zeta walking up the critical line. Red is the real part, blue the imaginary part. Where both hit zero at the same height there is a zero, the first at about 14.13.', 'Plot of ζ(½ + ix). Source to confirm.'),
+   'Zeta walking up the critical line. Red is the real part, blue the imaginary part. Where both hit zero at the same height there is a zero, the first at about 14.13.', 'Plot of ζ(½ + ix).'),
   ('The Clay Mathematics Institute offers $1 million for each of its seven', 'pic', 'd0fcffebccd024ddd7a94c91261bd0aa', 'A table of the seven Millennium Prize Problems with Clay’s label and this week’s claims for each',
    'Where the seven Millennium Prize Problems stood on 22 November. Two claims in one week.', 'Chart: FourWeekMBA.')],
  'Roadster': [
@@ -67,13 +67,13 @@ PICS = {
   ('Most of us have stood in a crowd', 'polpx', '9a768f432dac1512386189ac2c395c57', 'Pixel art of the GelasTinta character squeezed into a swaying crowd of white shirts and red scarves, thinking 18 seconds',
    'Counting to 18', 'My GelasTinta character, in pixels.'),
   ('Every year on 6 July, just before noon', 'pic', '9c40812929b42824af9174948594d858', 'A packed square of people in white with red scarves held up high, confetti and a giant yellow ball in the air',
-   'The Chupinazo in Pamplona at noon. Red scarves up, confetti in the air, and about five thousand people in a square only about 50 by 20 metres.', 'Source to confirm.'),
+   'The Chupinazo in Pamplona at noon. Red scarves up, confetti in the air, and about five thousand people in a square only about 50 by 20 metres.', ''),
   ('A team of physicists from Lyon and Pamplona', 'polpx', '8c9c4d71b2891c979f83e5aea5b5fb29', 'Pixel art of the GelasTinta character thinking beside a big mug with a milk swirl and rising steam',
    'Nobody thinks about the molecules', 'My GelasTinta character, in pixels.'),
   ('Most crowd models you will meet', 'pol', 'c715b38dcd29bb7b8220c184e4e14909', 'A huge flock of starlings making a wave shaped cloud against an orange sunset',
-   'No leader here either', 'Starling murmuration. Source to confirm.'),
+   'No leader here either', 'Starling murmuration.'),
   ('Crowd crushes keep happening, and they rarely look dramatic', 'pic', '1c5af2d94dcccd18ee588b6f62f0e50a', 'A dense, cheerful crowd dancing in a street in front of a domed city hall',
-   'A packed street festival in San Francisco. From inside, a dense crowd mostly feels fine, which is why a warning sign you can read from above matters.', '© David Yu Photography. Event to confirm.')],
+   'A packed street festival in San Francisco. From inside, a dense crowd mostly feels fine, which is why a warning sign you can read from above matters.', '© David Yu Photography.')],
  'WaveCollapse': [
   ('I came to this paper as someone who makes', 'polpx', '7304770207ae5969afdd671c8656faf7', 'Pixel art of the GelasTinta character at his monitor while a pixel farm fills in from grey fog',
    'Could it plant my fields?', 'My GelasTinta character, in pixels.'),
@@ -84,17 +84,17 @@ PICS = {
   ('That is the paper’s main finding. The strength of WFC', 'polpx', 'd2864960c28d81c52dd5a591fe592d9e', 'Pixel art of the GelasTinta character thinking over a newspaper Sudoku with a pencil',
    'Pencil marks, the original propagation', 'My GelasTinta character, in pixels.'),
   ('Even the name has a sensible reading in the new language', 'pic', '480538414b77a599063af4d41d987cc6', 'Schrödinger’s cat drawn twice, once alive and once lying down, beside a broken poison flask and a radioactive trigger',
-   'Schrödinger’s cat, alive and not until someone looks. A WFC cell is the same joke with tiles, every pattern at once until it collapses to one.', 'Schrödinger’s cat diagram by Dhatfield, Wikimedia Commons, CC BY SA 3.0, to confirm.')],
+   'Schrödinger’s cat, alive and not until someone looks. A WFC cell is the same joke with tiles, every pattern at once until it collapses to one.', 'Schrödinger’s cat diagram by Dhatfield, Wikimedia Commons, CC BY SA 3.0.')],
  'EdibleBattery': [
   ('It sounds like a party trick, and in a way it is', 'grid', [('c5e38e5a5194b003582a61fed9c46d98', 'A botanical drawing of the caper plant with its white flower and buds', 'Capers'),
                                                                ('65b9a8268eb479fec056815dfc8936b0', 'A sheet of gold leaf being lifted with a bamboo tool', 'Gold leaf'),
                                                                ('98f871a6b07c1514fef02e57edd2b74a', 'Sheets of dried nori seaweed', 'Nori'),
                                                                ('75aef178d3a5a1cb3a8424fcea02ac6c', 'A small glass vial of bright yellow powder', 'Riboflavin')],
-   'Shopping list', 'Four of the nine ingredients. Capers are where the quercetin comes from, and the yellow powder is vitamin B2.', 'Caper plate from Thomé, Flora von Deutschland (1885), public domain. Others: sources to confirm.'),
+   'Shopping list', 'Four of the nine ingredients. Capers are where the quercetin comes from, and the yellow powder is vitamin B2.', 'Caper plate from Thomé, Flora von Deutschland (1885), public domain.'),
   ('Looking inside the gut today usually means a gastroscopy', 'pol', 'e30ebaca60464cc73636546c2218dbb8', 'A round, blurry reddish view of the inside of a gut, taken by a capsule camera',
-   'The view from a swallowed camera', 'Capsule endoscopy frame. Source to confirm.'),
+   'The view from a swallowed camera', 'Capsule endoscopy frame.'),
   ('So researchers have been building edible electronics instead', 'pol', '69e628207cd47d18611840ebc6cc685a', 'A warning label: ingestion hazard, this product contains a button cell or coin battery, keep out of reach of children',
-   'On every coin cell, for a reason', 'Warning label. Source to confirm.'),
+   'On every coin cell, for a reason', 'Warning label.'),
   ('In 1959 Feynman gave a talk called', 'polpx', 'ab916556e4a305cc1f67c4b2104d2344', 'Pixel art of the GelasTinta character in a lab coat beside a chalkboard that reads plenty of room at the bottom, 1959',
    'Plenty of room at the bottom', 'My GelasTinta character, in pixels.')],
 }
@@ -450,18 +450,18 @@ def build(name, d, meta):
             cells = ''.join(f'<div class="pf-gcell"><img src="/_blob/{b}" alt="{esc(a)}" loading="lazy"><span>{esc(lab)}</span></div>' for b, a, lab in blob)
             pe = s.index('</p>', i) + 4
             fig = (f'<!-- pf:p --><figure class="pf-pic pf-grid"><p class="pf-gtitle">{esc(alt)}</p><div class="pf-gcells">{cells}</div>'
-                   f'<figcaption>{esc(cap)} <span>{esc(credit)}</span></figcaption></figure><!-- /pf:p -->')
+                   f'<figcaption>{esc(cap)}' + (f' <span>{esc(credit)}</span>' if credit else '') + '</figcaption></figure><!-- /pf:p -->')
             s = s[:pe] + fig + s[pe:]
             continue
         if style in ('pol', 'polpx'):
             px = ' pf-px' if style == 'polpx' else ''
             fig = (f'<!-- pf:p --><figure class="pf-pol{px}"><img src="/_blob/{blob}" alt="{esc(alt)}" loading="lazy">'
-                   f'<figcaption><b>{esc(cap)}</b><span>{esc(credit)}</span></figcaption></figure><!-- /pf:p -->')
+                   f'<figcaption><b>{esc(cap)}</b>' + (f'<span>{esc(credit)}</span>' if credit else '') + '</figcaption></figure><!-- /pf:p -->')
             s = s[:ps] + fig + s[ps:]
         else:
             pe = s.index('</p>', i) + 4
             fig = (f'<!-- pf:p --><figure class="pf-pic"><img src="/_blob/{blob}" alt="{esc(alt)}" loading="lazy">'
-                   f'<figcaption>{esc(cap)} <span>{esc(credit)}</span></figcaption></figure><!-- /pf:p -->')
+                   f'<figcaption>{esc(cap)}' + (f' <span>{esc(credit)}</span>' if credit else '') + '</figcaption></figure><!-- /pf:p -->')
             s = s[:pe] + fig + s[pe:]
     # guess card before its paragraph
     anchor, q, opts, a, reveal = d['guess']

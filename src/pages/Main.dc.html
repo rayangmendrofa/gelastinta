@@ -479,7 +479,8 @@ html.st-live .v2 .scene{min-height:calc(100vh - var(--st-top))}
 .v2 .tbar-k{font-family:'Ubuntu Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
 .v2 .tbar-t{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(22px,2.2vw,30px);line-height:1.1}
 .v2 .tbar-go{font-family:'Ubuntu Mono',monospace;font-size:12px;letter-spacing:.06em;white-space:nowrap}
-.v2 .cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,340px);gap:22px;overflow-x:auto;padding:8px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.v2 .cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,340px);gap:22px;overflow-x:auto;padding:8px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none}
+.cards::-webkit-scrollbar{display:none}
 .v2 .cards:focus-visible{outline:3px solid #8DB0DA;outline-offset:4px}
 .v2 .hcard{scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#EDEFF2}
 .v2 .hcard-img{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:2px solid rgba(237,239,242,.85)}
