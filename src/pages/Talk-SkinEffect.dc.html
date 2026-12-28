@@ -302,6 +302,82 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .gbar.wide .vl{white-space:nowrap}
 .catch{border:1px solid #4C4F66;background:#252A40;padding:22px;display:flex;flex-direction:column;gap:10px}
 @media (max-width:640px){.readout.r3{grid-template-columns:minmax(0,1fr)}.readout.r3 div{border-right:0;border-bottom:1px solid #171A2B}.readout.r3 div:last-child{border-bottom:0}.gbar.wide{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.gbar.wide .vl{font-size:17px}.gbar.wide .nm{grid-column:1 / -1}}
+/* pf:start · playful layer (tools/playful.py) */
+.pf-guess{border:2px solid #10131C;background:#FBF9F6;padding:18px 20px;margin:28px 0;box-shadow:6px 6px 0 var(--wada-fill,#2B44C8)}
+.pf-q{margin:0 0 14px;font-size:19px;line-height:1.45;font-weight:600}
+.pf-tag{display:inline-block;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#10131C;color:#FBF9F6;padding:3px 8px;margin:0 10px 6px 0;vertical-align:2px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:10px}
+.pf-opts button{font:inherit;font-size:16px;padding:9px 16px;border:2px solid #10131C;background:#FFFFFF;color:#10131C;cursor:pointer;border-radius:999px;transition:transform .15s,background .2s}
+.pf-opts button:hover{transform:translateY(-2px)}
+.pf-guess.done .pf-opts button{cursor:default;transform:none;opacity:.55}
+.pf-guess.done .pf-opts button.right{opacity:1;background:var(--wada-fill,#2B44C8);color:var(--pf-on,#10131C)}
+.pf-guess.done .pf-opts button.wrong{opacity:1;text-decoration:line-through}
+.pf-reveal{display:none;margin:14px 0 0;font-size:17px;line-height:1.55}
+.pf-guess.done .pf-reveal{display:block;animation:pfIn .35s ease-out}
+@keyframes pfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
+.pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
+.pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-pic{margin:30px 0 34px;padding:0}
+.pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
+.pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
+.pf-pic figcaption span{opacity:.6}
+.pf-grid{border:1px solid #111314;background:#FBF9F6;padding:16px 16px 14px;transform:rotate(-.4deg)}
+.pf-gtitle{margin:0 0 12px!important;font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:18px;color:#111314}
+.pf-gcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pf-gcell img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #111314;background:#fff}
+.pf-gcell span{display:block;margin-top:6px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:#111314}
+.pf-grid figcaption{color:#111314}
+.pf-pol{float:right;clear:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.talk-nav,.pf-meme,.pf-pic,.pf-guess{clear:both}
+.pf-pol:nth-of-type(even){transform:rotate(-2deg)}
+.pf-pol:hover{transform:rotate(0) scale(1.03)}
+.pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-px img{image-rendering:crisp-edges;image-rendering:pixelated}
+.pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
+.pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
+.pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
+.pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
+.pf-meme:nth-of-type(even){transform:rotate(.6deg)}
+.pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
+.pf-meme p{margin:0;font-size:17px;line-height:1.6}
+.pf-meme .meta{display:block;font-size:11px;opacity:.8;margin-top:6px}
+.pf-card{position:relative;max-width:560px;margin:26px auto 8px;padding:14px;border-radius:20px;background:linear-gradient(150deg,var(--wada-fill,#2B44C8),var(--wada-ink,#10131C));box-shadow:0 18px 40px rgba(16,19,28,.28);transform:rotate(-1.4deg);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.pf-card:hover{transform:rotate(0) translateY(-4px)}
+.pf-card::before,.pf-card::after{content:"";position:absolute;width:120px;height:28px;background:rgba(244,236,214,.88);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:2}
+.pf-card::before{top:-13px;left:-18px;transform:rotate(-28deg)}
+.pf-card::after{bottom:-12px;right:-20px;transform:rotate(-24deg)}
+.pf-in{background:#FBF9F6;border:2px solid #10131C;border-radius:12px;padding:14px 18px 16px;color:#10131C}
+.pf-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pf-name{font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.15}
+.pf-hp{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;white-space:nowrap}
+.pf-hp b{font-size:20px;color:var(--wada-ink,#10131C)}
+.pf-art{position:relative;aspect-ratio:16/9;margin:10px 0 12px;border:2px solid #10131C;background:#10131C var(--pf-img) center/cover;overflow:hidden}
+.pf-art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,rgba(255,220,250,.25) 52%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
+.pf-card:hover .pf-art::after{transform:translateX(120%)}
+.pf-badge{position:absolute;left:8px;top:8px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;background:#FBF9F6;color:#10131C;border:2px solid #10131C;padding:2px 8px;z-index:1}
+.pf-in > p[style*="italic"]{font-size:17px !important;margin:0 0 8px;padding:6px 10px;border-left:4px solid var(--wada-fill,#2B44C8);background:rgba(16,19,28,.04)}
+.pf-in .steps{margin-top:10px !important}
+.pf-in .steps li{font-size:15px;line-height:1.5}
+.pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
+.pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol,html[data-theme="dark"] .pf-grid{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img,html[data-theme="dark"] .pf-grid img{filter:none}
+@media (max-width:640px){
+.pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
+.pf-gcells{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pf-q{font-size:17px}
+.pf-card{transform:rotate(-.8deg);padding:10px}
+.pf-card::before,.pf-card::after{width:80px;height:22px}
+.pf-name{font-size:19px}
+.pf-aside::after{display:none}
+}
+.pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pf-toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme,.pf-pol,.pf-pol:hover{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+.pf-guess{--pf-on:#FFFFFF}
+/* pf:end */
 /* wada:start */:root{--wada-ink:#40456A;--wada-fill:#0093A5}
 .cp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:3;background:linear-gradient(90deg,#D1B0A7 0.0% 33.33%,#0093A5 33.33% 66.67%,#40456A 66.67% 100.0%)}
 .gt-progress{background:linear-gradient(90deg,#D1B0A7 0.0% 33.33%,#0093A5 33.33% 66.67%,#40456A 66.67% 100.0%)}
@@ -505,9 +581,14 @@ html[data-theme="dark"] .px:not(.dark .px){filter:drop-shadow(0 0 1px rgba(16,19
 .px-lineup .px{--s:2;margin-bottom:calc(-1.5px*var(--s))}
 .px-lineup .px::after{display:none}
 .menu-head .px{margin-top:8px}
-.px-beat{float:right;--s:2;margin:6px 0 14px 28px}
+.px-beat{float:right;--s:1.6;margin:4px 0 12px 24px}
+.col:has(>.px-beat){position:relative}
+.sec-head:has(>.px-beat){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
+.sec-head:has(>.px-beat)>:not(.px-beat){grid-column:1}
+.sec-head>.px-beat{grid-column:2;grid-row:1/span 3;align-self:end;float:none;--s:2;margin:0 8px calc(-1.5px*var(--s)) 0}
+@media (min-width:1360px){.col>.px-beat{position:absolute;left:calc(100% + 40px);float:none;--s:2;margin:calc(-58px*var(--s) - 10px) 0 0 0}}
 @media (max-width:960px){.px-row{grid-template-columns:minmax(0,1fr);gap:20px}.px-row>.px{justify-self:start}}
-@media (max-width:640px){.px{--s:2}.px-lineup .px{--s:1.6}.px-lineup{gap:18px}.px-beat{--s:1.6;margin:4px 0 8px 16px}}
+@media (max-width:640px){.px{--s:2}.px-lineup .px{--s:1.6}.px-lineup{gap:18px}.px-beat{--s:1.25;margin:2px 0 8px 14px}.sec-head>.px-beat{--s:1.4;margin-right:0}}
 @media (prefers-reduced-motion:reduce){.px-v img,.px-ai,.px-am{animation:none}}
 .pxc-eureka .px-ai{animation:pxvi-eureka 6820ms step-end infinite}
 .pxc-eureka .px-am{animation:pxvm-eureka 6820ms step-end infinite}
@@ -764,9 +845,9 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">01</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">What’s in the paper?</h2>
 <p>First, the name. Most of the physics you meet at university describes closed systems. Energy stays in, and the maths has a tidy property called being Hermitian. Real things leak. A laser cavity loses light, a circuit loses charge, and once you write the leaks into the equations they stop being Hermitian. Physicists call these non Hermitian systems, and over the past decade they have turned out to do things closed systems cannot.</p>
-<p>The skin effect is the oddest of those things. In a normal material an edge changes things near the edge and leaves the middle alone. In a system with the right one sided losses, the edge reorganises everything. Every wave the system can carry ends up squeezed against one boundary, its skin. Start some light in the middle and it does more than spread out. It walks steadily towards that edge, at a speed the paper calls the drift velocity.</p>
+<!-- pf:p --><figure class="pf-pol"><img src="/_blob/96a282f52334c32cb2688e4926b6f6be" alt="Cross section of a litz wire, seven bundles of many thin copper strands" loading="lazy"><figcaption><b>Not that skin effect</b><span>Litz wire diagram. Source to confirm.</span></figcaption></figure><!-- /pf:p --><p>The skin effect is the oddest of those things. In a normal material an edge changes things near the edge and leaves the middle alone. In a system with the right one sided losses, the edge reorganises everything. Every wave the system can carry ends up squeezed against one boundary, its skin. Start some light in the middle and it does more than spread out. It walks steadily towards that edge, at a speed the paper calls the drift velocity.</p>
 <p>That much was known for clean, coherent light. Noisy light was the open question, and noise usually wrecks wave effects. Once a wave loses track of its own phase it behaves like a crowd of classical particles bumping around at random, like the water molecules wandering through brain tissue in <a href="Talk-LearningBrain.dc.html">Talk 12</a>. Would the drift survive that? The four authors, from Anhui University, Southeast University, Politecnico di Milano and IFISC in Palma de Mallorca, set out to measure it.</p>
-<p>Their test bed is a photonic quantum walk. Picture a coin toss game played by a single photon. Its polarisation is the coin, horizontal (H) or vertical (V) or a mix of both. Its position, from −8 to +8, is stored in how much the light’s wavefront is twisted (its orbital angular momentum). Every step does three things. A leaky element throws away part of the vertical light, with a strength γ (gamma) between 0 and 1. A coin turns the polarisation by a fixed angle. Then a shift moves the horizontal part one place right and the vertical part one place left. The team changed how leaky each step is, plus two kinds of noise, each with a dial from 0 (none) to 1 (full).</p>
+<!-- pf:g --><div class="pf-guess" data-pf-guess data-a="1" role="group" aria-label="Guess first"><p class="pf-q"><span class="pf-tag">Guess first</span>In this experiment, what plays the coin in the coin toss game?</p><div class="pf-opts"><button type="button" data-pf-opt="0">A real coin and a robot</button><button type="button" data-pf-opt="1">The photon’s polarisation</button><button type="button" data-pf-opt="2">The photon’s colour</button></div><p class="pf-reveal" aria-live="polite"><b>…</b>The photon’s polarisation, horizontal or vertical. A coin that refuses to land.</p></div><!-- /pf:g --><p>Their test bed is a photonic quantum walk. <span class="pf-aside" tabindex="0" data-aside="Heads or tails, except the coin is quantum and keeps both.">Picture a coin toss game</span> played by a single photon. Its polarisation is the coin, horizontal (H) or vertical (V) or a mix of both. Its position, from −8 to +8, is stored in how much the light’s wavefront is twisted (its orbital angular momentum). Every step does three things. A leaky element throws away part of the vertical light, with a strength γ (gamma) between 0 and 1. A coin turns the polarisation by a fixed angle. Then a shift moves the horizontal part one place right and the vertical part one place left. The team changed how leaky each step is, plus two kinds of noise, each with a dial from 0 (none) to 1 (full).</p>
 </div>
 <div class="col-wide viz" style="margin-top:48px" role="group" aria-label="Chart A: how the light spreads over eight steps for five settings" data-wa>
 <div class="viz-head">
@@ -799,8 +880,8 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">02</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">So, how did they do it?</h2>
 <p class="pull">Every step does the three jobs from section 01, a leak, a coin turn and a shift. Everything below is the hardware for those jobs, plus the noise, which the team makes on purpose by running clean settings one at a time and mixing them by how long each one runs.</p>
-<p style="margin-top:28px">The photons come in pairs from a nonlinear crystal called BBO. Detecting one photon of a pair tells the team that its twin has entered the walk. The twin starts in a plain, untwisted beam, which is position 0, with its starting polarisation set by a half wave plate and a quarter wave plate.</p>
-<p>Each step is built from ordinary optics. A pair of beam displacers splits the light into two parallel paths by polarisation. A half wave plate in the vertical path, turned to the right angle, throws away a share γ of that light before the paths merge again. Two more half wave plates turn the polarisation by the coin angle θ, which was π/4 (45°) in every measurement. Then a q plate, a thin liquid crystal layer with a swirl of optic axes, adds or removes one unit of twist depending on the polarisation. That is the step left or right. At the end a spatial light modulator untwists one chosen position back into a plain beam, so a photon counter can read it.</p>
+<p style="margin-top:28px">The photons come in pairs from a nonlinear crystal called <span class="pf-aside" tabindex="0" data-aside="Beta barium borate. Every optics lab talks about its crystal like a pet.">BBO</span>. Detecting one photon of a pair tells the team that its twin has entered the walk. The twin starts in a plain, untwisted beam, which is position 0, with its starting polarisation set by a half wave plate and a quarter wave plate.</p>
+<p>Each step is built from ordinary optics. A pair of beam displacers splits the light into two parallel paths by polarisation. A half wave plate in the vertical path, turned to the right angle, throws away a share γ of that light before the paths merge again. Two more half wave plates turn the polarisation by the coin angle θ, which was π/4 (45°) in every measurement. Then a q plate, a thin liquid crystal layer with a swirl of optic axes, adds or removes one unit of twist depending on the polarisation. That is the step left or right. At the end a spatial light modulator untwists one chosen position back into a plain beam, so a photon counter can read it.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/d3136281c621d22f51f5939b797c1bfe" alt="A black optical table covered in mirrors, lenses and mounts with green laser beams bouncing between them" loading="lazy"><figcaption>An optical table of the kind these experiments live on. Every mirror and plate is bolted to a heavy table that soaks up vibration. <span>Image: Thorlabs. Source to confirm.</span></figcaption></figure><!-- /pf:p -->
 <p>Now the noise. Dephasing uses one more half wave plate, set at 0°, which flips the sign of the vertical part. At each step that plate is either in or out, and the share of photon collection time spent in each setting, 1 − η/2 without it and η/2 with it, sets the dephasing strength η. Amplitude damping uses the same trick with the loss optics, two plate settings for the two pieces of the damping, collected for equal times. So the noise is never random in the lab. It is a weighted average of clean runs.</p>
 <p>The measurements are all eight step walks at θ = π/4, with three loss strengths, γ = 0.4, 0.854 and 0.93. For dephasing they compare none with full (η = 1). For damping they use μ = 0.2, 0.6 and 1.0. In every run they track the centre of mass, the average position of the surviving photons. Its slope over the later steps is the drift velocity. A drift of 1 would mean one place right at every step, the fastest the light can go.</p>
 </div>
@@ -919,7 +1000,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">04</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">It matters? How?</h2>
-<p>A flow that heads one way no matter where it starts is useful. Think of the skin effect as a one way street for waves, a bit like a diode or a ratchet built into a material. The paper lists where people hope to use it, moving quantum states in one direction, sensing, a form of machine learning called quantum reservoir computing, and programmable flow.</p>
+<p>A flow that heads one way no matter where it starts is useful. Think of the skin effect as a one way street for waves, a bit like a diode or a ratchet built into a material. The paper lists where people hope to use it, moving quantum states in one direction, sensing, a form of machine learning called quantum reservoir computing, and programmable flow.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/579a4f348ba4afc223e26bedbb3fd77f" alt="A bundle of glowing optical fibres fanning out against black" loading="lazy"><figcaption>Light already does a lot of our heavy lifting, down fibres like these. A one way street for it that survives noise is what this paper is about. <span>Image: AFL.</span></figcaption></figure><!-- /pf:p -->
 <p>Every real device is noisy, so the practical question is whether the one way street survives the real world. This paper’s answer is mostly yes, and sometimes the noise even helps. The bigger lesson for me is that the type of noise and where it enters matter as much as how much there is. That is a design rule you can use, since you often get some say over where losses and noise sit. The authors frame the work as a bridge between quantum and classical skin effects, since one dial takes the same walk smoothly from one to the other.</p>
 </div>
 <div class="col" style="margin-top:40px"><figure class="meme-sm" style="margin:0"><img src="/_blob/18063bd51a19fe39b38e56b181c26931" alt="Two astronauts looking at Earth. One says wait, it is all, and the other, holding a gun behind him, says always has been" loading="lazy"><p style="margin:0;font-size:17px;line-height:1.6">Wait, every real device is noisy? Always has been. The useful question was never how to remove all of it. It is which noise, and where it enters.</p></figure></div>
@@ -940,6 +1021,27 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">05</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
+<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/ce2c9f2fca64d8e2148366c7bc188439)"><div class="pf-in"><div class="pf-top"><span class="pf-name">Skin in the Game</span><span class="pf-hp"><b>16</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 13"><span class="pf-badge">TALK 13</span></div><!-- /pf:c1 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p style="font-style:italic;font-size:22px">Leaky steps, noisy coins, one way light...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Single photons took an eight step quantum walk where every step throws away part of the vertical light, which makes the surviving light drift to one side. That drift is the skin effect.</li>
@@ -947,6 +1049,27 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Amplitude damping placed before the loss reset every photon and, at full strength, killed the drift at any loss.</li>
 <li><b style="color:#40456A">4</b>The same damping placed after the loss kept the drift alive and at strong loss sped it up, so where the noise enters matters as much as how much there is.</li>
 </ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 13 Nov 2026</span><span aria-label="Rarity">★★★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 </div>
 </section>
@@ -965,7 +1088,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <a href="Talks.dc.html" class="back" style="margin-top:24px;color:#2B44C8">← Back to all talks</a>
 </div>
 <div class="stack g24">
-<figure class="me-pol"><div class="me-pol-c" style="--r:-2deg;--tr:-4deg"><img src="/_blob/2eb99d74260932bb8039f0b6ee3f9afa" alt="Stickman drawing of Rayang scratching his head at a screen showing a jagged noisy wave above a smooth one, with a die on the floor" loading="lazy"><div class="me-pol-cap"><b>Filter it, or keep it?</b><span>Me versus noise, as a stickman</span></div></div></figure><figure class="me-pol"><div class="me-pol-c" style="--r:1.6deg;--tr:3deg"><video src="/_blob/e0a9cd132783656034ad0c7015e8db9e" poster="/_blob/9578f42d66893a939ee6415820eac3c0" autoplay muted loop playsinline preload="metadata" aria-label="Looping clip: Rayang playing Gesture Music, the app tracking both of his hands and turning finger counts into notes" data-gt-autoplay="" style="aspect-ratio:7/4"></video><div class="me-pol-cap"><b>Hand tracking, live</b><span>My Gesture Music app reading both hands</span></div></div></figure>
+<figure class="me-pol"><div class="me-pol-c" style="--r:-2deg;--tr:-4deg"><img src="/_blob/3cd7424e178cfb3077d473abed118a7b" alt="Pixel art of the GelasTinta character, hand on chin, at a board showing a noisy wave above a smooth one, a die on the floor" style="image-rendering:pixelated" loading="lazy"><div class="me-pol-cap"><b>Filter it, or keep it?</b><span>Me versus noise, in pixels</span></div></div></figure><figure class="me-pol"><div class="me-pol-c" style="--r:1.6deg;--tr:3deg"><video src="/_blob/e0a9cd132783656034ad0c7015e8db9e" poster="/_blob/9578f42d66893a939ee6415820eac3c0" autoplay muted loop playsinline preload="metadata" aria-label="Looping clip: Rayang playing Gesture Music, the app tracking both of his hands and turning finger counts into notes" data-gt-autoplay="" style="aspect-ratio:7/4"></video><div class="me-pol-cap"><b>Hand tracking, live</b><span>My Gesture Music app reading both hands</span></div></div></figure>
 </div>
 </div>
 </div>
@@ -1051,8 +1174,80 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10400}}'>
 class Component extends DCLogic {
   // ── GelasTinta motion layer (anime.js v4) ─────────────────────────────
-  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.cmMount(); }
+  // pf:start · playful layer: guess cards and asides (tools/playful.py)
+  pfInit() {
+    if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+    // figures with Play and Replay buttons play by themselves and loop, until the reader takes over
+    const figOf = (el) => el.closest('.viz') || el.closest('figure') || el.closest('[data-gd]');
+    const isPlay = (b) => /^\s*▶\s*Play\s*$/.test(b.textContent);
+    const isGo = (b) => isPlay(b) || /^\s*↺?\s*(Replay|Start again)\s*$/.test(b.textContent);
+    const tick = () => {
+      if (still || document.visibilityState !== 'visible') return;
+      const h = window.innerHeight || 800, now = Date.now(), figs = new Set();
+      document.querySelectorAll('button').forEach((b) => { if (b.offsetParent && isGo(b)) { const f = figOf(b); if (f) figs.add(f); } });
+      figs.forEach((f) => {
+        if (f.__pfHeld) return;
+        const bs = Array.from(f.querySelectorAll('button')).filter((x) => x.offsetParent);
+        const race = f.querySelector('[data-cp-race]');
+        if (bs.some((x) => /‖\s*Pause/.test(x.textContent)) || (race && race.__cp && race.__cp.raf)) { f.__pfStop = 0; return; }
+        const r = f.getBoundingClientRect();
+        if (!(r.height && r.top < h * 0.75 && r.bottom > h * 0.25)) { f.__pfStop = 0; return; }
+        if (!f.__pfStop) { f.__pfStop = now; return; }
+        if (now - f.__pfStop < (f.__pfRan ? 3000 : 900)) return;
+        const go = bs.find((x) => /Replay/.test(x.textContent)) || bs.find(isPlay) || bs.find(isGo);
+        f.__pfStop = 0; f.__pfRan = true;
+        if (go) go.click();
+      });
+    };
+    this.pfAutoT = setInterval(tick, 700);
+    const on = (e) => {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      if (e.isTrusted) {
+        const f = figOf(t), c = t.closest('button, input, select, [role="button"], [data-mx-s], [data-bd-s], [tabindex]');
+        if (f && c) f.__pfHeld = !(c.tagName === 'BUTTON' && isGo(c));
+      }
+      const b = t.closest('[data-pf-opt]');
+      if (b) {
+        const card = b.closest('[data-pf-guess]');
+        if (!card || card.classList.contains('done')) return;
+        const a = card.getAttribute('data-a');
+        card.querySelectorAll('[data-pf-opt]').forEach((x) => {
+          if (x.getAttribute('data-pf-opt') === a) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+          x.setAttribute('aria-disabled', 'true');
+        });
+        const r = card.querySelector('.pf-reveal');
+        if (r) r.firstChild.textContent = b.getAttribute('data-pf-opt') === a ? 'Spot on. ' : 'Not quite. ';
+        card.classList.add('done');
+        return;
+      }
+      const s = t.closest('.pf-aside');
+      document.querySelectorAll('.pf-aside.on').forEach((x) => { if (x !== s) x.classList.remove('on'); });
+      if (s) s.classList.toggle('on');
+      // phones: show the aside as a toast on the page itself, clear of the scroll cards
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        let tt = document.querySelector('.pf-toast');
+        if (!tt) { tt = document.createElement('div'); tt.className = 'pf-toast'; tt.setAttribute('role', 'status'); document.body.appendChild(tt); }
+        clearTimeout(this.pfT);
+        if (s && s.classList.contains('on')) {
+          tt.textContent = s.getAttribute('data-aside');
+          tt.style.setProperty('--wada-fill', getComputedStyle(s).getPropertyValue('--wada-fill'));
+          tt.classList.add('on');
+          this.pfT = setTimeout(() => { tt.classList.remove('on'); s.classList.remove('on'); }, 5000);
+        } else tt.classList.remove('on');
+      }
+    };
+    document.addEventListener('click', on, true);
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); clearInterval(this.pfAutoT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+  }
+  // pf:end
+  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.pfInit(); this.cmMount(); }
   componentWillUnmount() {
+    if (this.pfOff) this.pfOff();
     if (this.tdOff) this.tdOff();
     if (this.thOff) this.thOff();
     this.gtFigStop();

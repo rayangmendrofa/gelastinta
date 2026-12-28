@@ -302,6 +302,82 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .gbar.wide .vl{white-space:nowrap}
 .catch{border:1px solid #55534A;background:#23251F;padding:22px;display:flex;flex-direction:column;gap:10px}
 @media (max-width:640px){.readout.r3{grid-template-columns:minmax(0,1fr)}.readout.r3 div{border-right:0;border-bottom:1px solid #111314}.readout.r3 div:last-child{border-bottom:0}.gbar.wide{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.gbar.wide .vl{font-size:17px}.gbar.wide .nm{grid-column:1 / -1}}
+/* pf:start · playful layer (tools/playful.py) */
+.pf-guess{border:2px solid #10131C;background:#FBF9F6;padding:18px 20px;margin:28px 0;box-shadow:6px 6px 0 var(--wada-fill,#2B44C8)}
+.pf-q{margin:0 0 14px;font-size:19px;line-height:1.45;font-weight:600}
+.pf-tag{display:inline-block;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#10131C;color:#FBF9F6;padding:3px 8px;margin:0 10px 6px 0;vertical-align:2px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:10px}
+.pf-opts button{font:inherit;font-size:16px;padding:9px 16px;border:2px solid #10131C;background:#FFFFFF;color:#10131C;cursor:pointer;border-radius:999px;transition:transform .15s,background .2s}
+.pf-opts button:hover{transform:translateY(-2px)}
+.pf-guess.done .pf-opts button{cursor:default;transform:none;opacity:.55}
+.pf-guess.done .pf-opts button.right{opacity:1;background:var(--wada-fill,#2B44C8);color:var(--pf-on,#10131C)}
+.pf-guess.done .pf-opts button.wrong{opacity:1;text-decoration:line-through}
+.pf-reveal{display:none;margin:14px 0 0;font-size:17px;line-height:1.55}
+.pf-guess.done .pf-reveal{display:block;animation:pfIn .35s ease-out}
+@keyframes pfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
+.pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
+.pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-pic{margin:30px 0 34px;padding:0}
+.pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
+.pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
+.pf-pic figcaption span{opacity:.6}
+.pf-grid{border:1px solid #111314;background:#FBF9F6;padding:16px 16px 14px;transform:rotate(-.4deg)}
+.pf-gtitle{margin:0 0 12px!important;font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:18px;color:#111314}
+.pf-gcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pf-gcell img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #111314;background:#fff}
+.pf-gcell span{display:block;margin-top:6px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:#111314}
+.pf-grid figcaption{color:#111314}
+.pf-pol{float:right;clear:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.talk-nav,.pf-meme,.pf-pic,.pf-guess{clear:both}
+.pf-pol:nth-of-type(even){transform:rotate(-2deg)}
+.pf-pol:hover{transform:rotate(0) scale(1.03)}
+.pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-px img{image-rendering:crisp-edges;image-rendering:pixelated}
+.pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
+.pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
+.pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
+.pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
+.pf-meme:nth-of-type(even){transform:rotate(.6deg)}
+.pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
+.pf-meme p{margin:0;font-size:17px;line-height:1.6}
+.pf-meme .meta{display:block;font-size:11px;opacity:.8;margin-top:6px}
+.pf-card{position:relative;max-width:560px;margin:26px auto 8px;padding:14px;border-radius:20px;background:linear-gradient(150deg,var(--wada-fill,#2B44C8),var(--wada-ink,#10131C));box-shadow:0 18px 40px rgba(16,19,28,.28);transform:rotate(-1.4deg);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.pf-card:hover{transform:rotate(0) translateY(-4px)}
+.pf-card::before,.pf-card::after{content:"";position:absolute;width:120px;height:28px;background:rgba(244,236,214,.88);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:2}
+.pf-card::before{top:-13px;left:-18px;transform:rotate(-28deg)}
+.pf-card::after{bottom:-12px;right:-20px;transform:rotate(-24deg)}
+.pf-in{background:#FBF9F6;border:2px solid #10131C;border-radius:12px;padding:14px 18px 16px;color:#10131C}
+.pf-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pf-name{font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.15}
+.pf-hp{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;white-space:nowrap}
+.pf-hp b{font-size:20px;color:var(--wada-ink,#10131C)}
+.pf-art{position:relative;aspect-ratio:16/9;margin:10px 0 12px;border:2px solid #10131C;background:#10131C var(--pf-img) center/cover;overflow:hidden}
+.pf-art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,rgba(255,220,250,.25) 52%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
+.pf-card:hover .pf-art::after{transform:translateX(120%)}
+.pf-badge{position:absolute;left:8px;top:8px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;background:#FBF9F6;color:#10131C;border:2px solid #10131C;padding:2px 8px;z-index:1}
+.pf-in > p[style*="italic"]{font-size:17px !important;margin:0 0 8px;padding:6px 10px;border-left:4px solid var(--wada-fill,#2B44C8);background:rgba(16,19,28,.04)}
+.pf-in .steps{margin-top:10px !important}
+.pf-in .steps li{font-size:15px;line-height:1.5}
+.pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
+.pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol,html[data-theme="dark"] .pf-grid{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img,html[data-theme="dark"] .pf-grid img{filter:none}
+@media (max-width:640px){
+.pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
+.pf-gcells{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pf-q{font-size:17px}
+.pf-card{transform:rotate(-.8deg);padding:10px}
+.pf-card::before,.pf-card::after{width:80px;height:22px}
+.pf-name{font-size:19px}
+.pf-aside::after{display:none}
+}
+.pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pf-toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme,.pf-pol,.pf-pol:hover{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+.pf-guess{--pf-on:#10131C}
+/* pf:end */
 /* wada:start */:root{--wada-ink:#BB7125;--wada-fill:#78CDD0}
 .cp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:3;background:linear-gradient(90deg,#BB7125 0.0% 25.0%,#CAB356 25.0% 50.0%,#78CDD0 50.0% 75.0%,#111314 75.0% 100.0%)}
 .gt-progress{background:linear-gradient(90deg,#BB7125 0.0% 25.0%,#CAB356 25.0% 50.0%,#78CDD0 50.0% 75.0%,#111314 75.0% 100.0%)}
@@ -505,6 +581,7 @@ html{scroll-padding-top:60px}
 @media (prefers-reduced-motion:reduce){.lt-bar{transition:none}}
 @media (max-width:640px){[data-lt] .sk-svg text.vl,[data-mg] .sk-svg text.vl,.vy-dist text.vl{font-size:24px}[data-lt] .sk-svg text.sm,[data-mg] .sk-svg text.sm,.vy-dist text.sm{font-size:22px}[data-mg] .sk-svg text[data-clk]{font-size:30px !important}}
 .vy-yt{background:#111314 url(/_blob/5d1734ac39915d6fe9df4f046aef598e) center/cover}
+html[data-theme="dark"] .vy-yt{filter:invert(1) hue-rotate(180deg)}html[data-theme="dark"] .vy-yt iframe{filter:none}
 .vy-float{float:right;width:170px;margin:6px 0 18px 32px}
 .vy-float.wide{width:230px}
 .vy-float img{display:block;width:100%;height:auto}
@@ -547,9 +624,14 @@ html[data-theme="dark"] .px:not(.dark .px){filter:drop-shadow(0 0 1px rgba(16,19
 .px-lineup .px{--s:2;margin-bottom:calc(-1.5px*var(--s))}
 .px-lineup .px::after{display:none}
 .menu-head .px{margin-top:8px}
-.px-beat{float:right;--s:2;margin:6px 0 14px 28px}
+.px-beat{float:right;--s:1.6;margin:4px 0 12px 24px}
+.col:has(>.px-beat){position:relative}
+.sec-head:has(>.px-beat){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
+.sec-head:has(>.px-beat)>:not(.px-beat){grid-column:1}
+.sec-head>.px-beat{grid-column:2;grid-row:1/span 3;align-self:end;float:none;--s:2;margin:0 8px calc(-1.5px*var(--s)) 0}
+@media (min-width:1360px){.col>.px-beat{position:absolute;left:calc(100% + 40px);float:none;--s:2;margin:calc(-58px*var(--s) - 10px) 0 0 0}}
 @media (max-width:960px){.px-row{grid-template-columns:minmax(0,1fr);gap:20px}.px-row>.px{justify-self:start}}
-@media (max-width:640px){.px{--s:2}.px-lineup .px{--s:1.6}.px-lineup{gap:18px}.px-beat{--s:1.6;margin:4px 0 8px 16px}}
+@media (max-width:640px){.px{--s:2}.px-lineup .px{--s:1.6}.px-lineup{gap:18px}.px-beat{--s:1.25;margin:2px 0 8px 14px}.sec-head>.px-beat{--s:1.4;margin-right:0}}
 @media (prefers-reduced-motion:reduce){.px-v img,.px-ai,.px-am{animation:none}}
 .pxc-eureka .px-ai{animation:pxvi-eureka 6820ms step-end infinite}
 .pxc-eureka .px-am{animation:pxvm-eureka 6820ms step-end infinite}
@@ -811,7 +893,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">01</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">What’s the milestone?</h2>
-<p>A light day is a distance, not a time. It is how far light travels in 24 hours, about 25.9 billion kilometres, or 173 times the distance from Earth to the Sun. Radio is light too, just at a wavelength our eyes cannot see, so a radio message to Voyager 1 now spends a whole day in flight. A command from Earth arrives a day later, and the reply needs another day to come back. Suzanne Dodd, the Voyager project manager at NASA’s Jet Propulsion Laboratory (JPL), put it plainly. Once you send a message, you wait two days for the answer.</p>
+<!-- pf:g --><div class="pf-guess" data-pf-guess data-a="2" role="group" aria-label="Guess first"><p class="pf-q"><span class="pf-tag">Guess first</span>Driving nonstop at 100 km/h, how long would one light day take?</p><div class="pf-opts"><button type="button" data-pf-opt="0">About 3 years</button><button type="button" data-pf-opt="1">About 300 years</button><button type="button" data-pf-opt="2">About 30,000 years</button></div><p class="pf-reveal" aria-live="polite"><b>…</b>About 30,000 years. Bring snacks.</p></div><!-- /pf:g --><p>A light day is a distance, not a time. It is how far light travels in 24 hours, about 25.9 billion kilometres, or 173 times the distance from Earth to the Sun. Radio is light too, just at a wavelength our eyes cannot see, so a radio message to Voyager 1 now spends a whole day in flight. A command from Earth arrives a day later, and the reply needs another day to come back. Suzanne Dodd, the Voyager project manager at NASA’s Jet Propulsion Laboratory (JPL), put it plainly. Once you send a message, you wait two days for the answer.</p>
 <p>The team gave the moment to the second, 10:16:07 UTC on 18 November 2026. That was 5:16 in the morning in Florida, where Voyager launched, and 17:16 in the afternoon in Jakarta. The distance is measured from Earth, not from the Sun. Earth swings round the Sun once a year, sometimes moving towards Voyager and sometimes away, so the gap between them wobbles a little on top of its steady growth. News stories over the past year gave dates from 13 to 18 November before the team confirmed the exact moment.</p>
 <p>Nothing physical happens at a light day, and JPL says so. The spacecraft does not feel it and the space around it does not change. It is a milestone the way a birthday is, a round number we picked. But it is a very good round number, because it turns a distance too big to picture into something everyone knows. A day.</p>
 <p>Voyager 2, the twin, took the long way past Uranus and Neptune and is further back. It is not expected to reach a light day until November 2035, and even hopeful estimates say it will probably have gone quiet by then.</p>
@@ -848,7 +930,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">02</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">So, how did it get there?</h2>
 <p class="pull">Three things got Voyager 1 this far. A rare line up of the planets, a power supply that never needs the Sun, and a team on Earth that keeps a 1970s computer running from a day away.</p>
-<p style="margin-top:28px">Voyager 1 launched from Cape Canaveral on 5 September 1977, two weeks after its twin, on a Titan IIIE Centaur rocket. The timing came from a line up of Jupiter, Saturn, Uranus and Neptune that happens about once every 175 years. It let a spacecraft use each planet’s gravity to bend its path and pick up speed for the next one, a trick called a gravity assist.</p>
+<!-- pf:p --><figure class="pf-pol pf-px"><img src="/_blob/0d8dc882cb998501df43da81b2cdad2f" alt="Pixel art of the GelasTinta character on the grass at dusk watching a rocket climb from its tower" loading="lazy"><figcaption><b>Lift off, 1977</b><span>My GelasTinta character, in pixels.</span></figcaption></figure><!-- /pf:p --><p style="margin-top:28px">Voyager 1 launched from Cape Canaveral on 5 September 1977, two weeks after its twin, on a <span class="pf-aside" tabindex="0" data-aside="Only seven ever flew, and two of them launched the Voyagers.">Titan IIIE Centaur</span> rocket. The timing came from a line up of Jupiter, Saturn, Uranus and Neptune that happens about once every 175 years. It let a spacecraft use each planet’s gravity to bend its path and pick up speed for the next one, a trick called a gravity assist.</p>
 <p>Voyager 1 took the faster route. It passed Jupiter on 5 March 1979 and Saturn on 12 November 1980. At Saturn the team chose a close pass of Titan, Saturn’s largest moon, over a path on to Uranus and Neptune. That flyby flung Voyager 1 north, out of the flat plane the planets orbit in, and it has coasted outwards on the same path ever since. Today it moves at about 61,000 km/h, roughly 17 kilometres every second.</p>
 </div>
 <div class="col-wide viz" style="margin-top:40px" role="group" aria-label="Figure: Voyager 1’s route out of the solar system">
@@ -860,7 +942,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <figure class="vy-float"><img src="/_blob/4396de36f65b1ce488404bbb52cd6618" alt="Drawing of an RTG cutaway, a metal can with glowing heat sources stacked inside and fins along its sides" loading="lazy"><figcaption>An RTG, sketched as a cutaway. Voyager carries three on a boom.</figcaption></figure>
 <p>Out there the Sun is far too faint for solar panels. Voyager runs on radioisotope thermoelectric generators, RTGs, which turn the heat of decaying plutonium into electricity. The plutonium slowly runs down and the parts that convert its heat age too, so each Voyager loses about 4 watts of power every year. That is about what a small LED bulb uses. On a machine with this little to spare, every 4 watts is a decision.</p>
 </div>
-<div class="col-wide" style="margin-top:40px"><div class="vy-diag"><div class="vy-diag-img"><img src="/_blob/ab6fcecf830307852259a131536db67d" alt="NASA line drawing of a Voyager spacecraft without its thermal blankets, labelling the science instruments on the top boom, the 3.7 metre high gain antenna, the thrusters, the three RTGs on a lower boom, the magnetometers on a long lattice boom and the two long antennas for planetary radio astronomy and plasma waves" loading="lazy"><span class="vy-hl" style="left:18.24%;top:88.91%;width:19.36%;height:5.14%"></span><span class="vy-hl" style="left:2.56%;top:68.91%;width:18.88%;height:3.54%"></span><span class="vy-hl" style="left:62.08%;top:65.49%;width:20.80%;height:6.86%"></span><span class="vy-hl pw" style="left:72.00%;top:74.40%;width:23.36%;height:6.06%"></span><span class="vy-hl pw" style="left:2.72%;top:21.03%;width:14.40%;height:5.49%"></span><span class="vy-hl pw" style="left:67.84%;top:28.46%;width:16.80%;height:3.77%"></span></div><div class="stack g12"><p class="kicker">Figure · Where everything sits</p><h3 class="t-h3">NASA’s own drawing of a Voyager</h3><p class="small">This is how the spacecraft looks with its thermal blankets off. The science instruments crowd onto the boom at the top, and the two still working are elsewhere.</p><p class="small"><span class="vy-key"></span>Blue boxes mark the two instruments still on. The magnetometers sit on a 13 metre boom, far from the spacecraft’s own magnetism, and the plasma wave instrument listens through the long antennas it once shared with planetary radio astronomy.</p><p class="small"><span class="vy-key pw"></span>Orange boxes mark what keeps Voyager alive. The 3.7 metre dish talks to Earth, the thrusters keep that dish pointed at us, and the three RTGs make the power.</p><span class="meta muted" style="font-size:11px">Diagram: NASA/JPL, the Voyager spacecraft, public domain. Boxes mine.</span></div></div></div>
+<div class="col-wide" style="margin-top:40px"><div class="vy-diag"><div class="vy-diag-img"><img src="/_blob/ab6fcecf830307852259a131536db67d" alt="NASA line drawing of a Voyager spacecraft without its thermal blankets, labelling the science instruments on the top boom, the 3.7 metre high gain antenna, the thrusters, the three RTGs on a lower boom, the magnetometers on a long lattice boom and the two long antennas for planetary radio astronomy and plasma waves" loading="lazy"><span class="vy-hl" style="left:18.24%;top:88.91%;width:19.36%;height:5.14%"></span><span class="vy-hl" style="left:2.56%;top:68.91%;width:18.88%;height:3.54%"></span><span class="vy-hl" style="left:62.08%;top:65.49%;width:20.80%;height:6.86%"></span><span class="vy-hl pw" style="left:72.00%;top:74.40%;width:23.36%;height:6.06%"></span><span class="vy-hl pw" style="left:2.72%;top:21.03%;width:14.40%;height:5.49%"></span><span class="vy-hl pw" style="left:67.84%;top:28.46%;width:16.80%;height:3.77%"></span></div><div class="stack g12"><p class="kicker">Figure · Where everything sits</p><h3 class="t-h3">NASA’s own drawing of a Voyager</h3><p class="small">This is how the spacecraft looks with its thermal blankets off. The science instruments crowd onto the boom at the top, and the two still working are elsewhere.</p><p class="small"><span class="vy-key"></span>Blue boxes mark the two instruments still on. The magnetometers sit on a <span class="pf-aside" tabindex="0" data-aside="Longer than a London double decker bus.">13 metre boom</span>, far from the spacecraft’s own magnetism, and the plasma wave instrument listens through the long antennas it once shared with planetary radio astronomy.</p><p class="small"><span class="vy-key pw"></span>Orange boxes mark what keeps Voyager alive. The 3.7 metre dish talks to Earth, the thrusters keep that dish pointed at us, and the three RTGs make the power.</p><span class="meta muted" style="font-size:11px">Diagram: NASA/JPL, the Voyager spacecraft, public domain. Boxes mine.</span></div></div></div>
 <div class="col-wide viz" style="margin-top:40px" role="group" aria-label="Chart B: the ten science instruments of Voyager 1 and which are still on">
 <div class="viz-head">
 <span class="kicker">Chart B · Ten instruments, two left</span>
@@ -886,7 +968,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col" style="margin-top:48px">
 <p>To buy more time, the team tried something bold this year. In early September they swapped three devices on Voyager 1 for lower power versions in a single operation they nicknamed the Big Bang. The six devices involved help keep the inside of the spacecraft warm, so all three swaps had to happen together. They had done the same on Voyager 2 about six weeks earlier. Without it, another instrument could have been switched off as early as the summer of 2027.</p>
 <figure class="vy-float"><img src="/_blob/4b01ac2be89bd81dd3da96275d31b6e1" alt="Drawing of a large white radio dish on a conical stand" loading="lazy"><figcaption>A Deep Space Network dish, sketched. The biggest are 70 metres across.</figcaption></figure>
-<p>Every word goes through NASA’s Deep Space Network, giant radio dishes in California, near Madrid and near Canberra, spread round the globe so one of them can always see the right patch of sky. In late October the Canberra antenna tracked Voyager 1 at 25.80 billion km.</p>
+<p>Every word goes through NASA’s Deep Space Network, giant radio dishes in California, near Madrid and near Canberra, spread round the globe so one of them can always see the right patch of sky. In late October the Canberra antenna tracked Voyager 1 at 25.80 billion km.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/3dfb65d97754e46faccbbb1225e1a646" alt="A huge white radio dish on a steel frame in front of forested hills" loading="lazy"><figcaption>A big radio dish. The Deep Space Network’s largest are 70 metres across, and they need every square metre to hear a spacecraft more than 25 billion km away. <span>Source to confirm.</span></figcaption></figure><!-- /pf:p -->
 <p>The delay shapes how the team works. On 14 November 2023 Voyager 1 started sending back data that made no sense. Engineers traced it to one memory chip in the flight data subsystem (FDS), the computer that packages science and engineering data before it is sent home. About 3 % of that computer’s memory was corrupted. Nobody can swap a chip 24 billion kilometres away, so they rewrote the software around it and moved the affected code to other parts of memory. The first patch went up on 18 April 2024. The signal needed 22.5 hours each way, so the team gathered on 20 April to see whether it had worked. It had.</p>
 <p>The surprises have not stopped. On 18 and 19 October 2026 the Deep Space Network missed two scheduled contacts with Voyager 1. The signal came back on 20 October. One set of thrusters had stopped working and the spacecraft had switched itself to its backups, part of its fault protection, which can change to spare hardware without waiting for Earth. NASA has not found the cause yet. The mission manager, Kareem Badaruddin, said the team has to expect the unexpected at this stage.</p>
 </div>
@@ -956,7 +1038,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 <div class="col" style="margin:48px 0 0;max-width:720px">
 <h3 class="t-h3" style="margin-bottom:12px">A record for whoever finds it</h3>
-<p>Both Voyagers carry a 12 inch, gold plated copper record, the disc at the top of this page. It is a message for anyone who might find the spacecraft one day, chosen by a committee chaired by Carl Sagan. It holds 116 images, natural sounds, spoken greetings in 55 languages and 27 pieces of music. The cover shows how to play it and a map that places the Sun among 14 pulsars. A small patch of uranium 238 is plated on the cover too. Half of it decays every 4.468 billion years, so whoever finds it can tell how long it has been travelling.</p>
+<p>Both Voyagers carry a 12 inch, gold plated copper record, the disc at the top of this page. It is a message for anyone who might find the spacecraft one day, chosen by a committee chaired by Carl Sagan. It holds 116 images, natural sounds, spoken greetings in 55 languages and 27 pieces of music. The cover shows how to play it and a map that places the Sun among 14 pulsars. A small patch of uranium 238 is plated on the cover too. Half of it decays every 4.468 billion years, so whoever finds it can tell how long it has been travelling.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/9c7d10701611fc9c8e991db195d3c970" alt="The Golden Record’s gold cover etched with diagrams, beside the gold disc itself" loading="lazy"><figcaption>The Golden Record. On the left, the cover, with instructions drawn in pictures. On the right, the disc, The Sounds of Earth. <span>NASA/JPL.</span></figcaption></figure><!-- /pf:p -->
 <p>Indonesia is on it twice. One of the 27 pieces is Puspawarna, Kinds of Flowers, a Javanese gamelan piece played by the court gamelan of Paku Alaman in Yogyakarta and recorded in 1971 by the ethnomusicologist Robert E. Brown. And one of the 55 greetings is in Indonesian. “Selamat malam hadirin sekalian, selamat berpisah dan sampai bertemu lagi di lain waktu.” NASA translates it as good night, ladies and gentlemen, goodbye and see you next time.</p>
 </div>
 </div>
@@ -989,6 +1071,27 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">05</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
+<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/9c8c4ece7789f21bf4a15d98dbfbc209)"><div class="pf-in"><div class="pf-top"><span class="pf-name">A Day Away</span><span class="pf-hp"><b>16</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 14"><span class="pf-badge">TALK 14</span></div><!-- /pf:c1 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p style="font-style:italic;font-size:22px">One day out, two days for an answer...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>On 18 November 2026 at 10:16:07 UTC, 17:16 in Jakarta, Voyager 1 became the first human made object one light day from Earth, about 25.9 billion km away.</li>
@@ -996,6 +1099,27 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>It still works, on a plutonium power supply that loses about 4 watts a year, with two of its ten instruments on and a team that fixes it over a two day round trip.</li>
 <li><b style="color:#8A5214">4</b>On the way it found volcanoes on Io, took the Pale Blue Dot and entered interstellar space, and it still carries a golden record with a gamelan piece from Yogyakarta and a greeting in Indonesian.</li>
 </ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 20 Nov 2026</span><span aria-label="Rarity">★★★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 </div>
 </section>
@@ -1006,7 +1130,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">06</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">Personal Take</h2>
 <!-- OWNER TO CHECK: drafted for you, rewrite in your own words -->
-<p>Of all the numbers in this story, the one I keep coming back to is 4 watts. That is about what a small LED bulb uses, and every year Voyager loses that much and someone at JPL has to decide what to switch off next. Most of my engineering life has been about making things work. These people spend their days deciding, very carefully, how a machine should slowly stop working, from a day away, on computers older than the IBM PC. I find that a little sad and incredibly cool at the same time.</p>
+<!-- pf:p --><figure class="pf-pol pf-px"><img src="/_blob/ff01a47c8e3262f33bf89937091517bd" alt="Pixel art of the GelasTinta character waving from a terracotta roof at night at a tiny Voyager under a crescent moon" loading="lazy"><figcaption><b>Selamat malam, Voyager</b><span>My GelasTinta character, in pixels.</span></figcaption></figure><!-- /pf:p --><p>Of all the numbers in this story, the one I keep coming back to is 4 watts. That is about what a small LED bulb uses, and every year Voyager loses that much and someone at JPL has to decide what to switch off next. Most of my engineering life has been about making things work. These people spend their days deciding, very carefully, how a machine should slowly stop working, from a day away, on computers older than the IBM PC. I find that a little sad and incredibly cool at the same time.</p>
 <p>What I did not know before I started this talk is that Indonesia is on the Golden Record twice. A gamelan piece from Yogyakarta, and a greeting in our own language. Of all the things someone could say to strangers between the stars, ours is a polite goodbye at the end of an evening. Selamat malam, sampai bertemu lagi. Somehow that feels very Indonesian to me.</p>
 <p>As a former international student, I know a little about messages that land while everyone at home is asleep. Voyager’s take a whole day, and the team still waits up for every one of them. I also made a short video for this one, linked at the top, if you would rather watch than read.</p>
 <p>So happy light day, Voyager 1. Selamat malam, and see you next time.</p>
@@ -1096,8 +1220,80 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10400}}'>
 class Component extends DCLogic {
   // ── GelasTinta motion layer (anime.js v4) ─────────────────────────────
-  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.cmMount(); }
+  // pf:start · playful layer: guess cards and asides (tools/playful.py)
+  pfInit() {
+    if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+    // figures with Play and Replay buttons play by themselves and loop, until the reader takes over
+    const figOf = (el) => el.closest('.viz') || el.closest('figure') || el.closest('[data-gd]');
+    const isPlay = (b) => /^\s*▶\s*Play\s*$/.test(b.textContent);
+    const isGo = (b) => isPlay(b) || /^\s*↺?\s*(Replay|Start again)\s*$/.test(b.textContent);
+    const tick = () => {
+      if (still || document.visibilityState !== 'visible') return;
+      const h = window.innerHeight || 800, now = Date.now(), figs = new Set();
+      document.querySelectorAll('button').forEach((b) => { if (b.offsetParent && isGo(b)) { const f = figOf(b); if (f) figs.add(f); } });
+      figs.forEach((f) => {
+        if (f.__pfHeld) return;
+        const bs = Array.from(f.querySelectorAll('button')).filter((x) => x.offsetParent);
+        const race = f.querySelector('[data-cp-race]');
+        if (bs.some((x) => /‖\s*Pause/.test(x.textContent)) || (race && race.__cp && race.__cp.raf)) { f.__pfStop = 0; return; }
+        const r = f.getBoundingClientRect();
+        if (!(r.height && r.top < h * 0.75 && r.bottom > h * 0.25)) { f.__pfStop = 0; return; }
+        if (!f.__pfStop) { f.__pfStop = now; return; }
+        if (now - f.__pfStop < (f.__pfRan ? 3000 : 900)) return;
+        const go = bs.find((x) => /Replay/.test(x.textContent)) || bs.find(isPlay) || bs.find(isGo);
+        f.__pfStop = 0; f.__pfRan = true;
+        if (go) go.click();
+      });
+    };
+    this.pfAutoT = setInterval(tick, 700);
+    const on = (e) => {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      if (e.isTrusted) {
+        const f = figOf(t), c = t.closest('button, input, select, [role="button"], [data-mx-s], [data-bd-s], [tabindex]');
+        if (f && c) f.__pfHeld = !(c.tagName === 'BUTTON' && isGo(c));
+      }
+      const b = t.closest('[data-pf-opt]');
+      if (b) {
+        const card = b.closest('[data-pf-guess]');
+        if (!card || card.classList.contains('done')) return;
+        const a = card.getAttribute('data-a');
+        card.querySelectorAll('[data-pf-opt]').forEach((x) => {
+          if (x.getAttribute('data-pf-opt') === a) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+          x.setAttribute('aria-disabled', 'true');
+        });
+        const r = card.querySelector('.pf-reveal');
+        if (r) r.firstChild.textContent = b.getAttribute('data-pf-opt') === a ? 'Spot on. ' : 'Not quite. ';
+        card.classList.add('done');
+        return;
+      }
+      const s = t.closest('.pf-aside');
+      document.querySelectorAll('.pf-aside.on').forEach((x) => { if (x !== s) x.classList.remove('on'); });
+      if (s) s.classList.toggle('on');
+      // phones: show the aside as a toast on the page itself, clear of the scroll cards
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        let tt = document.querySelector('.pf-toast');
+        if (!tt) { tt = document.createElement('div'); tt.className = 'pf-toast'; tt.setAttribute('role', 'status'); document.body.appendChild(tt); }
+        clearTimeout(this.pfT);
+        if (s && s.classList.contains('on')) {
+          tt.textContent = s.getAttribute('data-aside');
+          tt.style.setProperty('--wada-fill', getComputedStyle(s).getPropertyValue('--wada-fill'));
+          tt.classList.add('on');
+          this.pfT = setTimeout(() => { tt.classList.remove('on'); s.classList.remove('on'); }, 5000);
+        } else tt.classList.remove('on');
+      }
+    };
+    document.addEventListener('click', on, true);
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); clearInterval(this.pfAutoT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+  }
+  // pf:end
+  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.pfInit(); this.cmMount(); }
   componentWillUnmount() {
+    if (this.pfOff) this.pfOff();
     if (this.tdOff) this.tdOff();
     if (this.thOff) this.thOff();
     this.gtFigStop();

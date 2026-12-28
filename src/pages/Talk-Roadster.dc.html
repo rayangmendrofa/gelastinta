@@ -302,6 +302,82 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .gbar.wide .vl{white-space:nowrap}
 .catch{border:1px solid #4D5160;background:#1F2333;padding:22px;display:flex;flex-direction:column;gap:10px}
 @media (max-width:640px){.readout.r3{grid-template-columns:minmax(0,1fr)}.readout.r3 div{border-right:0;border-bottom:1px solid #111314}.readout.r3 div:last-child{border-bottom:0}.gbar.wide{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.gbar.wide .vl{font-size:17px}.gbar.wide .nm{grid-column:1 / -1}}
+/* pf:start · playful layer (tools/playful.py) */
+.pf-guess{border:2px solid #10131C;background:#FBF9F6;padding:18px 20px;margin:28px 0;box-shadow:6px 6px 0 var(--wada-fill,#2B44C8)}
+.pf-q{margin:0 0 14px;font-size:19px;line-height:1.45;font-weight:600}
+.pf-tag{display:inline-block;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#10131C;color:#FBF9F6;padding:3px 8px;margin:0 10px 6px 0;vertical-align:2px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:10px}
+.pf-opts button{font:inherit;font-size:16px;padding:9px 16px;border:2px solid #10131C;background:#FFFFFF;color:#10131C;cursor:pointer;border-radius:999px;transition:transform .15s,background .2s}
+.pf-opts button:hover{transform:translateY(-2px)}
+.pf-guess.done .pf-opts button{cursor:default;transform:none;opacity:.55}
+.pf-guess.done .pf-opts button.right{opacity:1;background:var(--wada-fill,#2B44C8);color:var(--pf-on,#10131C)}
+.pf-guess.done .pf-opts button.wrong{opacity:1;text-decoration:line-through}
+.pf-reveal{display:none;margin:14px 0 0;font-size:17px;line-height:1.55}
+.pf-guess.done .pf-reveal{display:block;animation:pfIn .35s ease-out}
+@keyframes pfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
+.pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
+.pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-pic{margin:30px 0 34px;padding:0}
+.pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
+.pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
+.pf-pic figcaption span{opacity:.6}
+.pf-grid{border:1px solid #111314;background:#FBF9F6;padding:16px 16px 14px;transform:rotate(-.4deg)}
+.pf-gtitle{margin:0 0 12px!important;font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:18px;color:#111314}
+.pf-gcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pf-gcell img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #111314;background:#fff}
+.pf-gcell span{display:block;margin-top:6px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:#111314}
+.pf-grid figcaption{color:#111314}
+.pf-pol{float:right;clear:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.talk-nav,.pf-meme,.pf-pic,.pf-guess{clear:both}
+.pf-pol:nth-of-type(even){transform:rotate(-2deg)}
+.pf-pol:hover{transform:rotate(0) scale(1.03)}
+.pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-px img{image-rendering:crisp-edges;image-rendering:pixelated}
+.pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
+.pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
+.pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
+.pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
+.pf-meme:nth-of-type(even){transform:rotate(.6deg)}
+.pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
+.pf-meme p{margin:0;font-size:17px;line-height:1.6}
+.pf-meme .meta{display:block;font-size:11px;opacity:.8;margin-top:6px}
+.pf-card{position:relative;max-width:560px;margin:26px auto 8px;padding:14px;border-radius:20px;background:linear-gradient(150deg,var(--wada-fill,#2B44C8),var(--wada-ink,#10131C));box-shadow:0 18px 40px rgba(16,19,28,.28);transform:rotate(-1.4deg);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.pf-card:hover{transform:rotate(0) translateY(-4px)}
+.pf-card::before,.pf-card::after{content:"";position:absolute;width:120px;height:28px;background:rgba(244,236,214,.88);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:2}
+.pf-card::before{top:-13px;left:-18px;transform:rotate(-28deg)}
+.pf-card::after{bottom:-12px;right:-20px;transform:rotate(-24deg)}
+.pf-in{background:#FBF9F6;border:2px solid #10131C;border-radius:12px;padding:14px 18px 16px;color:#10131C}
+.pf-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pf-name{font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.15}
+.pf-hp{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;white-space:nowrap}
+.pf-hp b{font-size:20px;color:var(--wada-ink,#10131C)}
+.pf-art{position:relative;aspect-ratio:16/9;margin:10px 0 12px;border:2px solid #10131C;background:#10131C var(--pf-img) center/cover;overflow:hidden}
+.pf-art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,rgba(255,220,250,.25) 52%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
+.pf-card:hover .pf-art::after{transform:translateX(120%)}
+.pf-badge{position:absolute;left:8px;top:8px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;background:#FBF9F6;color:#10131C;border:2px solid #10131C;padding:2px 8px;z-index:1}
+.pf-in > p[style*="italic"]{font-size:17px !important;margin:0 0 8px;padding:6px 10px;border-left:4px solid var(--wada-fill,#2B44C8);background:rgba(16,19,28,.04)}
+.pf-in .steps{margin-top:10px !important}
+.pf-in .steps li{font-size:15px;line-height:1.5}
+.pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
+.pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol,html[data-theme="dark"] .pf-grid{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img,html[data-theme="dark"] .pf-grid img{filter:none}
+@media (max-width:640px){
+.pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
+.pf-gcells{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pf-q{font-size:17px}
+.pf-card{transform:rotate(-.8deg);padding:10px}
+.pf-card::before,.pf-card::after{width:80px;height:22px}
+.pf-name{font-size:19px}
+.pf-aside::after{display:none}
+}
+.pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pf-toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme,.pf-pol,.pf-pol:hover{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+.pf-guess{--pf-on:#10131C}
+/* pf:end */
 /* wada:start */:root{--wada-ink:#064F6E;--wada-fill:#F99D1B}
 .cp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:3;background:linear-gradient(90deg,#F5ECC2 0.0% 33.3%,#F99D1B 33.3% 66.7%,#064F6E 66.7% 100.0%)}
 .gt-progress{background:linear-gradient(90deg,#F5ECC2 0.0% 33.3%,#F99D1B 33.3% 66.7%,#064F6E 66.7% 100.0%)}
@@ -534,9 +610,14 @@ html[data-theme="dark"] .px:not(.dark .px){filter:drop-shadow(0 0 1px rgba(16,19
 .px-lineup .px{--s:2;margin-bottom:calc(-1.5px*var(--s))}
 .px-lineup .px::after{display:none}
 .menu-head .px{margin-top:8px}
-.px-beat{float:right;--s:2;margin:6px 0 14px 28px}
+.px-beat{float:right;--s:1.6;margin:4px 0 12px 24px}
+.col:has(>.px-beat){position:relative}
+.sec-head:has(>.px-beat){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
+.sec-head:has(>.px-beat)>:not(.px-beat){grid-column:1}
+.sec-head>.px-beat{grid-column:2;grid-row:1/span 3;align-self:end;float:none;--s:2;margin:0 8px calc(-1.5px*var(--s)) 0}
+@media (min-width:1360px){.col>.px-beat{position:absolute;left:calc(100% + 40px);float:none;--s:2;margin:calc(-58px*var(--s) - 10px) 0 0 0}}
 @media (max-width:960px){.px-row{grid-template-columns:minmax(0,1fr);gap:20px}.px-row>.px{justify-self:start}}
-@media (max-width:640px){.px{--s:2}.px-lineup .px{--s:1.6}.px-lineup{gap:18px}.px-beat{--s:1.6;margin:4px 0 8px 16px}}
+@media (max-width:640px){.px{--s:2}.px-lineup .px{--s:1.6}.px-lineup{gap:18px}.px-beat{--s:1.25;margin:2px 0 8px 14px}.sec-head>.px-beat{--s:1.4;margin-right:0}}
 @media (prefers-reduced-motion:reduce){.px-v img,.px-ai,.px-am{animation:none}}
 .pxc-eureka .px-ai{animation:pxvi-eureka 6820ms step-end infinite}
 .pxc-eureka .px-am{animation:pxvm-eureka 6820ms step-end infinite}
@@ -776,12 +857,12 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="wrap article">
 <div class="col">
 <p class="dropcap">Seven weeks ago a white sports car drove up a giant curved ramp, kept going until it was upside down, hung there from the ceiling, let go, turned itself the right way up in mid air and landed on its wheels. Then a second one jumped a row of five parked cars and did a full barrel roll on the way over. Nobody was inside either of them. It was the reveal of the new Tesla Roadster, held at SpaceX’s rocket test site in Texas, and the internet spent the night arguing about whether it was real.</p>
-<p>It was real. The more interesting question is how. A car is not a plane. It has no wings, and its battery can’t lift it. What it had instead was a tank of very high pressure gas, a set of nozzles, four fans under the floor and a controller doing a lot of quick sums. So this talk is mostly physics. I take the equations my rigid body dynamics lecture uses for a flying car, rebuild both stunts from them, open up the pressure tank, and then check Tesla’s numbers against what a tank that size can actually do.</p>
+<!-- pf:p --><figure class="pf-pol pf-px"><img src="/_blob/f9448b2f6a9aba553fa0fc5ddf034045" alt="Pixel art of the GelasTinta character in a suit driving a red roadster through space above Earth" loading="lazy"><figcaption><b>The last Roadster that flew had a rocket</b><span>My GelasTinta character, in pixels.</span></figcaption></figure><!-- /pf:p --><p>It was real. The more interesting question is how. A car is not a plane. It has no wings, and its battery can’t lift it. What it had instead was a tank of very high pressure gas, a set of nozzles, four fans under the floor and a controller doing a lot of quick sums. So this talk is mostly physics. I take the equations my rigid body dynamics lecture uses for a flying car, rebuild both stunts from them, open up the pressure tank, and then check Tesla’s numbers against what a tank that size can actually do.</p>
 </div>
 <div class="col-wide cols-4" style="margin-top:48px">
 <div class="stat"><b>0.81 s</b><p>From 0 to 60 mph in the live run, on Tesla’s own timer.</p></div>
 <div class="stat"><b>200 L</b><p>Of nitrogen in the Thrust version’s tank, where the boot used to be.</p></div>
-<div class="stat"><b>10,000 psi</b><p>The fill pressure, about 690 times the air around you.</p></div>
+<div class="stat"><b><span class="pf-aside" tabindex="0" data-aside="About 300 times the pressure in a car tyre.">10,000 psi</span></b><p>The fill pressure, about 690 times the air around you.</p></div>
 <div class="stat"><b>5 s</b><p>Of boost per fill, says Tesla’s engineering lead. The refill takes hours.</p></div>
 </div>
 </div>
@@ -792,9 +873,9 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">01</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">What’s the claim?</h2>
-<p>The Roadster was first shown in 2017 with a promise of 0 to 60 mph in 1.9 seconds. A year later Elon Musk tweeted that a SpaceX option package would add about ten small rocket thrusters, running on ultra high pressure air in a carbon wrapped tank. Then came eight years of delays. On 15 October 2026 it finally arrived, in three versions.</p>
+<p>The Roadster was first shown in 2017 with a promise of 0 to 60 mph in 1.9 seconds. A year later Elon Musk tweeted that a SpaceX option package would add about ten small rocket thrusters, running on ultra high pressure air in a carbon wrapped tank. Then came eight years of delays. On 15 October 2026 it finally arrived, in three versions.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/ef51d511e25c05f1b821185cbd1931e8" alt="Elon Musk on stage beside a red Tesla Roadster under spotlights" loading="lazy"><figcaption>The 2017 reveal, and the 1.9 second promise that took eight more years to arrive. <span>Photo: Tesla.</span></figcaption></figure><!-- /pf:p -->
 <p>The Performance version is the road car. It has active aerodynamics and four fans under the floor that suck the car onto the road, and Tesla claims 0 to 60 mph in under 1.6 seconds. The Thrust version swaps the boot for a 200 litre gas tank feeding four nozzles at the back, for under 0.9 seconds. The Rocket version adds a 400 litre tank where the passenger seat was, 600 litres in all, and ten nozzles around the car. It seats one, is invite only and is not road legal. Tesla’s target for it is under 0.59 seconds.</p>
-<p>Two live demos carried the night. In the first, the car climbed an inverted half loop, a ramp that curls up into a wall and then over into a ceiling, held on by its fans, then dropped off the end, half rolled and landed. In the second, it hit a kicker ramp, rolled a full 360° while it cleared a Model 3, a Model Y, a Semi, a Cybertruck and a Cybercab, and landed in a cloud of white fog from its own thrusters. Tesla later posted both as short clips called The Ramp and The Kickflip. Electrek pointed out that different cars did different stunts and that none had a person in it.</p>
+<p>Two live demos carried the night. In the first, the car climbed an inverted half loop, a ramp that curls up into a wall and then over into a ceiling, held on by its fans, then dropped off the end, half rolled and landed. In the second, it hit a kicker ramp, rolled a full 360° while it cleared a Model 3, a Model Y, a Semi, a Cybertruck and a Cybercab, and landed in a cloud of white fog from its own thrusters. Tesla later posted both as short clips called The Ramp and The Kickflip. Electrek pointed out that different cars did different stunts and that none had a person in it.</p><!-- pf:m --><figure class="pf-meme"><img src="/_blob/7bf56df1b1f32249aa96b6a5f6b4e42b" alt="A baby next to a pint of beer with the caption hold my beer, I got this" loading="lazy"><p>Tesla, when someone says a car can’t drive on the ceiling.<span class="meta">Meme picked by me. A long running internet photo.</span></p></figure><!-- /pf:m -->
 <p>The details came afterwards, mostly from Lars Moravy, Tesla’s vice president of vehicle engineering, in walkarounds for Top Gear and Hagerty. The tank is a composite overwrapped pressure vessel, or COPV, filled with nitrogen at up to 10,000 psi. The Thrust version gets roughly five seconds of boost per fill. And filling it from an outside nitrogen supply currently takes two to six hours, with a goal of under half an hour. That last part quietly contradicts the idea that the car tops itself up with air as it drives.</p>
 </div>
 <div class="col" style="margin-top:32px">
@@ -808,7 +889,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">02</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">So, how does a car fly?</h2>
-<p>My dynamics course has a lecture on exactly this. Lecture 15 of Zac Manchester’s rigid body dynamics course builds a flying car from scratch, and the course code has two demos that look a lot like Tesla’s, a ramp and a kickflip. The code has no licence, so I have not used it. Everything below I derived again myself from the lecture notes, with the course’s published numbers for the car.</p>
+<!-- pf:p --><figure class="pf-pol"><img src="/_blob/405cdd2cd2a789589e5ee33bff267717" alt="A flying DeLorean hovering at night with Marty standing on the bonnet and Doc at the wheel" loading="lazy"><figcaption><b>The original flying car pitch</b><span>Back to the Future Part II (1989), © Universal Pictures.</span></figcaption></figure><!-- /pf:p --><p>My dynamics course has a lecture on exactly this. Lecture 15 of Zac Manchester’s rigid body dynamics course builds a flying car from scratch, and the course code has two demos that look a lot like Tesla’s, a ramp and a kickflip. The code has no licence, so I have not used it. Everything below I derived again myself from the lecture notes, with the course’s published numbers for the car.</p>
 <p>The idea is that a car in the air is just a rigid body, a box with a mass and a shape, being pushed by a few forces. Once you can write down how any box moves, the car is easy.</p>
 </div>
 
@@ -831,7 +912,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col" style="margin-top:40px">
 <p class="kicker">Step 2</p>
 <h4 class="rh-step">Four nozzles under the floor give lift and twist</h4>
-<p>Put a nozzle near each corner, pointing down, at <i>a</i> = 1.4 m ahead of or behind the centre and <i>b</i> = 0.9 m to the side. Number them 1 front left, 2 front right, 3 rear right, 4 rear left. Their total is lift. Any imbalance is a twist.</p>
+<p>Put a nozzle near each corner, pointing down, at <i>a</i> = 1.4 m ahead of or behind the centre and <i>b</i> = 0.9 m to the side. Number them 1 front left, 2 front right, 3 rear right, 4 rear left. Their total is lift. Any imbalance is a twist.</p><!-- pf:m --><figure class="pf-meme"><img src="/_blob/94c6b96a6144aabe7ae15faa35dfb5a5" alt="Marty, Jennifer and Doc in the DeLorean, Doc saying roads?" loading="lazy"><p>Where we’re going, we need 10,000 psi.<span class="meta">Meme picked by me. Still from Back to the Future (1985), © Universal Pictures.</span></p></figure><!-- /pf:m -->
 </div>
 <div class="col-wide" style="margin-top:12px"><div class="eq-wrap">
 <div class="eq" role="img" aria-label="lift equals T1 plus T2 plus T3 plus T4"><span>lift</span><span class="up">=</span><span><i>T</i><sub>1</sub> + <i>T</i><sub>2</sub> + <i>T</i><sub>3</sub> + <i>T</i><sub>4</sub></span></div>
@@ -967,7 +1048,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 <div class="col" style="margin-top:32px">
 <p>So which is it? A small throat gives 6 kN for five seconds. A big throat gives 80 kN for a third of a second. The kickflip and the ramp exit only need short bursts, so a big throat isn’t silly. But then the five seconds can’t be the same burn, unless the 80 kN was a peak, not a steady figure. I couldn’t find a Tesla document that settles it, so I leave it open.</p>
-<p>The 0.81 second run is a nice check. Going from 0 to 60 mph in 0.81 s means an average of 3.4 times gravity. Tyres on their own top out near 1 g, because grip is only as big as the weight pressing them down. My 6 kN of cold gas on a 1,700 kg car adds about a third of a g. The rest has to come from the fans, which press the tyres down far harder than the car’s weight and let them grip harder in proportion. On Tesla’s own display during the demo the downforce read about 4,700 kg, which would allow almost 4 g on dry concrete. Electrek doubts that figure, and so do I until someone measures it, but it is the only explanation on the table that fits the time. The quiet hero of the launch may be the fans, not the rockets.</p>
+<!-- pf:g --><div class="pf-guess" data-pf-guess data-a="1" role="group" aria-label="Guess first"><p class="pf-q"><span class="pf-tag">Guess first</span>Going 0 to 60 mph in 0.81 seconds means an average of how many times gravity?</p><div class="pf-opts"><button type="button" data-pf-opt="0">About 1 g</button><button type="button" data-pf-opt="1">About 3.4 g</button><button type="button" data-pf-opt="2">About 10 g</button></div><p class="pf-reveal" aria-live="polite"><b>…</b>About 3.4 g, far more than tyres can grip on their own.</p></div><!-- /pf:g --><p>The 0.81 second run is a nice check. Going from 0 to 60 mph in 0.81 s means an average of 3.4 times gravity. Tyres on their own top out near 1 g, because grip is only as big as the weight pressing them down. My 6 kN of cold gas on a 1,700 kg car adds about a third of a g. The rest has to come from the fans, which press the tyres down far harder than the car’s weight and let them grip harder in proportion. On Tesla’s own display during the demo the downforce read about 4,700 kg, which would allow almost 4 g on dry concrete. Electrek doubts that figure, and so do I until someone measures it, but it is the only explanation on the table that fits the time. The quiet hero of the launch may be the fans, not the rockets.</p><!-- pf:m --><figure class="pf-meme"><img src="/_blob/934a608b53890597de1193519fd7bbbc" alt="Lightning McQueen with the caption Speed. I am... speed?" loading="lazy"><p>The Roadster at 3.4 g, when the tyres can only grip about 1 g.<span class="meta">Meme picked by me. Still from Pixar’s Cars, © Disney and Pixar.</span></p></figure><!-- /pf:m -->
 <p>Then flight. Hovering a 1,700 kg car takes 16.7 kN of upward push. The Rocket’s 600 litres give about 16.7 kN at the start of my burn and 14.7 kN at the end of it, 5.6 seconds later. That is never more than the car’s weight. Hops, yes. A trip to the shops, no. On these numbers the Smithsonian’s curator has it right.</p>
 <p>And the refill. Getting nitrogen to 10,000 psi needs a booster compressor, not a garage one. Tesla’s two to six hours fits that. Musk’s idea of filling the tank from air on the move would need an onboard compressor good to 690 bar and some way to deal with the 21% oxygen, which you don’t really want at that pressure next to a hot motor. I would treat it as a goal, not a feature.</p>
 </div>
@@ -979,7 +1060,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">05</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">It matters? How?</h2>
-<p>None of the parts are new. Cold gas thrusters have steered spacecraft since the 1960s, and the backpack astronauts flew untethered in 1984 ran on nitrogen jets. Fans that suck a car onto the road raced in 1970 on the Chaparral 2J and in 1978 on the Brabham BT46B, which won its only race and was then withdrawn. Carbon wrapped tanks at 700 bar already sit under hydrogen cars, built to a United Nations rule that asks for a burst pressure at least twice the working pressure. What is new is putting all three in one car and making them work together fast enough for a stunt.</p>
+<p>None of the parts are new. Cold gas thrusters have steered spacecraft since the 1960s, and the backpack astronauts flew untethered in 1984 ran on nitrogen jets. Fans that suck a car onto the road raced in 1970 on the <span class="pf-aside" tabindex="0" data-aside="Nicknamed the sucker car and banned after one season, the highest compliment in motorsport.">Chaparral 2J</span> and in 1978 on the Brabham BT46B, which won its only race and was then withdrawn. Carbon wrapped tanks at 700 bar already sit under hydrogen cars, built to a United Nations rule that asks for a burst pressure at least twice the working pressure. What is new is putting all three in one car and making them work together fast enough for a stunt.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/3e4c010aac7db8b3429125aa55ea5949" alt="Two jets of gas firing sideways from the top of a black rocket booster against a blue sky" loading="lazy"><figcaption>Gas thrusters puffing sideways on a SpaceX booster to turn it. The same idea as the Roadster’s Thrust version, at rocket scale. <span>SpaceX.</span></figcaption></figure><!-- /pf:p -->
 <p>That last part is the real achievement, and it is mostly software. The ramp and the kickflip are control problems first. Something has to read the car’s speed and angle hundreds of times a second and decide how hard each fan and each nozzle should push, which is exactly what the Lecture 15 controller does in simulation. Tesla showed it working on real hardware, outdoors, in front of a crowd. That is hard, and it deserves credit.</p>
 <p>The open questions are the boring ones. A 10,000 psi tank in a road car needs crash and fire standards, and the closest ones today are written for hydrogen. Thrusters loud enough that Tesla reportedly kept drivers out of the demo cars partly for the noise need rules about where you can fire them. A five second boost that takes hours to refill is a track day toy, not a commute. And none of the headline numbers have been measured by anyone outside Tesla yet.</p>
 </div>
@@ -991,6 +1072,27 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">06</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
+<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/46556eaccf8805c03eb25c2ff889fb97)"><div class="pf-in"><div class="pf-top"><span class="pf-name">Five Seconds of Wind</span><span class="pf-hp"><b>19</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 16"><span class="pf-badge">TALK 16</span></div><!-- /pf:c1 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p style="font-style:italic;font-size:22px">Real jumps, clever control, very short wind...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Tesla’s new Roadster drove on a ceiling and flipped over five cars using four fans under the floor and cold gas thrusters fed by a 200 to 600 litre tank of nitrogen at 10,000 psi.</li>
@@ -998,11 +1100,32 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>A full 200 litre tank holds about 99 kg of nitrogen and about 30 kN s of push. That is 6 kN for five seconds, or the reported 80 kN for about a third of a second, not both.</li>
 <li><b style="color:#064F6E">4</b>The fans likely matter more than the rockets for the 0.81 second sprint, flight is really hopping, and the refill takes hours. None of it has been measured independently yet.</li>
 </ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 4 Dec 2026</span><span aria-label="Rarity">★★★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 <div class="col" style="margin-top:48px">
 <p class="kicker">Sources</p>
 <ol class="rh-src small"><li>Tesla, Roadster product page, and the event clips The Ramp and The Kickflip, 15 October 2026. <a href="https://www.tesla.com/en_in/roadster">tesla.com</a> · <a href="https://www.youtube.com/watch?v=7p5LxFdc-Qg">The Ramp</a> · <a href="https://www.youtube.com/watch?v=r5vsHHPVhJg">The Kickflip</a></li><li>Z. Manchester, Rigid body dynamics course, Lecture 15 notes and simulation code, 2026. <a href="https://github.com/zacmanchester/dynamics-course">GitHub</a></li><li>InsideEVs, The Tesla Roadster’s thrusters last seconds. Refilling takes hours, October 2026, on Lars Moravy’s Top Gear walkaround. <a href="https://insideevs.com/news/812205/tesla-roadster-replenishes-air-tanks/">article</a></li><li>Electrek, an updated technical look at Tesla’s kick flipping next gen Roadster, 15 October 2026. <a href="https://electrek.co/2026-10-15/an-updated-technical-look-at-teslas-kick-flipping-0-60-in-1s-next-gen-roadster/">article</a></li></ol>
 <div class="viz-more" style="border:0;padding:0;margin-top:12px"><button type="button" class="more" aria-expanded="{{ex.c.aria}}" onClick="{{ex.c.toggle}}"><span class="more-ico" aria-hidden="true">{{ex.c.ico}}</span>{{ex.c.text}} all 10 sources</button><sc-if value="{{ex.c.open}}"><ol class="rh-src small" start="5"><li>Motor1, Tesla Roadster thrusters need up to 6 hours to refill after just 5 seconds of use, November 2026. <a href="https://www.motor1.com/news/813518/tesla-roadster-thruster-refills-take/">article</a></li><li>Top Gear, A rocket powered flying car? Top Gear investigates the Tesla Roadster’s claims, 2 November 2026. <a href="https://www.topgear.com/car-news/tech/a-rocket-powered-flying-car-top-gear-investigates-tesla-roadsters-claims">article</a></li><li>The Truth About Cars, Tesla’s flying Roadster hits 60 in 0.81 seconds, in 2028, October 2026, for the 80 kN figure. <a href="https://www.thetruthaboutcars.com/cars/news-blog/tesla-s-flying-roadster-hits-60-in-0-81-seconds-in-2028-45136759">article</a></li><li>The Next Web, Tesla unveils thruster equipped Roadster, with production set for 2028, October 2026. <a href="https://thenextweb.com/news/tesla-roadster-reveal-thrusters-2028">article</a></li><li>IBTimes UK, on Smithsonian curator Roger Connor’s comments to CNN, October 2026. <a href="https://www.ibtimes.co.uk/smithsonian-curator-questions-tesla-roadster-flight-1826073">article</a></li><li>I. H. Bell and others, CoolProp, an open source thermophysical property library, Industrial and Engineering Chemistry Research 53 (2014), used for the nitrogen data. <a href="http://www.coolprop.org/">coolprop.org</a></li></ol></sc-if></div>
+
+
+
+
 </div>
 </div>
 </section>
@@ -1013,10 +1136,10 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">07</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">Personal Take</h2>
 <!-- OWNER TO CHECK: drafted for you, rewrite in your own words -->
-<p>I went into this expecting to write a debunking. I came out more impressed than I thought I would be, just not by the part everyone was filming. A car that hangs off a ceiling on its own fans, lets go, rights itself and lands softly is a control system doing its job, live, with no second take. As someone who has spent a lot of hours tuning controllers that refused to behave in simulation, I know how hard that is.</p>
+<!-- pf:p --><figure class="pf-pol pf-px"><img src="/_blob/1851b3e8d586b160bf5b08a1510a78eb" alt="Pixel art of the GelasTinta character with a lightbulb moment as a toy car leaves a ramp" loading="lazy"><figcaption><b>Came to debunk, left impressed</b><span>My GelasTinta character, in pixels.</span></figcaption></figure><!-- /pf:p --><p>I went into this expecting to write a debunking. I came out more impressed than I thought I would be, just not by the part everyone was filming. A car that hangs off a ceiling on its own fans, lets go, rights itself and lands softly is a control system doing its job, live, with no second take. As someone who has spent a lot of hours tuning controllers that refused to behave in simulation, I know how hard that is.</p>
 <p>The rocket part is where I get cautious. Five seconds of cold gas is a party trick with a very long recharge, and the thrust numbers floating around don’t agree with a tank that size. I would love to see Tesla publish one plot of thrust against time. Until then I trust the conservation of momentum more than I trust a press release.</p>
 <p>What I like most is that the whole thing is teachable. The equations behind both stunts sit in one lecture of a free online course, and a student can rebuild them in an afternoon, which is more or less what I did here. If the Roadster gets a few more people to open that lecture, that might be its most useful trick.</p>
-<nav class="talk-nav" aria-label="More talks"><a class="tn prev" href="Talk-Riemann.dc.html"><span class="tn-k">← Previous talk · 15</span><span class="tn-t">Proved, Checked, Not Yet Understood. Claude and the Riemann Hypothesis</span><span class="tn-m">27th November 2026 · 21 min read</span></a><div class="tn next none"><span class="tn-k">You’re all caught up</span><span class="tn-m">This is the newest talk</span></div></nav>
+<nav class="talk-nav" aria-label="More talks"><a class="tn prev" href="Talk-Riemann.dc.html"><span class="tn-k">← Previous talk · 15</span><span class="tn-t">Proved, Checked, Not Yet Understood. Claude and the Riemann Hypothesis</span><span class="tn-m">27th November 2026 · 21 min read</span></a><a class="tn next" href="Talk-Crowds.dc.html"><span class="tn-k">Next talk · 17 →</span><span class="tn-t">Eighteen Seconds a Lap. Why Packed Crowds Start to Orbit</span><span class="tn-m">11th December 2026 · 19 min read</span></a></nav>
 <a href="Talks.dc.html" class="back" style="margin-top:24px;color:#2B44C8">← Back to all talks</a>
 </div>
 </div>
@@ -1102,8 +1225,80 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10400}}'>
 class Component extends DCLogic {
   // ── GelasTinta motion layer (anime.js v4) ─────────────────────────────
-  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.cmMount(); }
+  // pf:start · playful layer: guess cards and asides (tools/playful.py)
+  pfInit() {
+    if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+    // figures with Play and Replay buttons play by themselves and loop, until the reader takes over
+    const figOf = (el) => el.closest('.viz') || el.closest('figure') || el.closest('[data-gd]');
+    const isPlay = (b) => /^\s*▶\s*Play\s*$/.test(b.textContent);
+    const isGo = (b) => isPlay(b) || /^\s*↺?\s*(Replay|Start again)\s*$/.test(b.textContent);
+    const tick = () => {
+      if (still || document.visibilityState !== 'visible') return;
+      const h = window.innerHeight || 800, now = Date.now(), figs = new Set();
+      document.querySelectorAll('button').forEach((b) => { if (b.offsetParent && isGo(b)) { const f = figOf(b); if (f) figs.add(f); } });
+      figs.forEach((f) => {
+        if (f.__pfHeld) return;
+        const bs = Array.from(f.querySelectorAll('button')).filter((x) => x.offsetParent);
+        const race = f.querySelector('[data-cp-race]');
+        if (bs.some((x) => /‖\s*Pause/.test(x.textContent)) || (race && race.__cp && race.__cp.raf)) { f.__pfStop = 0; return; }
+        const r = f.getBoundingClientRect();
+        if (!(r.height && r.top < h * 0.75 && r.bottom > h * 0.25)) { f.__pfStop = 0; return; }
+        if (!f.__pfStop) { f.__pfStop = now; return; }
+        if (now - f.__pfStop < (f.__pfRan ? 3000 : 900)) return;
+        const go = bs.find((x) => /Replay/.test(x.textContent)) || bs.find(isPlay) || bs.find(isGo);
+        f.__pfStop = 0; f.__pfRan = true;
+        if (go) go.click();
+      });
+    };
+    this.pfAutoT = setInterval(tick, 700);
+    const on = (e) => {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      if (e.isTrusted) {
+        const f = figOf(t), c = t.closest('button, input, select, [role="button"], [data-mx-s], [data-bd-s], [tabindex]');
+        if (f && c) f.__pfHeld = !(c.tagName === 'BUTTON' && isGo(c));
+      }
+      const b = t.closest('[data-pf-opt]');
+      if (b) {
+        const card = b.closest('[data-pf-guess]');
+        if (!card || card.classList.contains('done')) return;
+        const a = card.getAttribute('data-a');
+        card.querySelectorAll('[data-pf-opt]').forEach((x) => {
+          if (x.getAttribute('data-pf-opt') === a) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+          x.setAttribute('aria-disabled', 'true');
+        });
+        const r = card.querySelector('.pf-reveal');
+        if (r) r.firstChild.textContent = b.getAttribute('data-pf-opt') === a ? 'Spot on. ' : 'Not quite. ';
+        card.classList.add('done');
+        return;
+      }
+      const s = t.closest('.pf-aside');
+      document.querySelectorAll('.pf-aside.on').forEach((x) => { if (x !== s) x.classList.remove('on'); });
+      if (s) s.classList.toggle('on');
+      // phones: show the aside as a toast on the page itself, clear of the scroll cards
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        let tt = document.querySelector('.pf-toast');
+        if (!tt) { tt = document.createElement('div'); tt.className = 'pf-toast'; tt.setAttribute('role', 'status'); document.body.appendChild(tt); }
+        clearTimeout(this.pfT);
+        if (s && s.classList.contains('on')) {
+          tt.textContent = s.getAttribute('data-aside');
+          tt.style.setProperty('--wada-fill', getComputedStyle(s).getPropertyValue('--wada-fill'));
+          tt.classList.add('on');
+          this.pfT = setTimeout(() => { tt.classList.remove('on'); s.classList.remove('on'); }, 5000);
+        } else tt.classList.remove('on');
+      }
+    };
+    document.addEventListener('click', on, true);
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); clearInterval(this.pfAutoT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+  }
+  // pf:end
+  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.pfInit(); this.cmMount(); }
   componentWillUnmount() {
+    if (this.pfOff) this.pfOff();
     if (this.tdOff) this.tdOff();
     if (this.thOff) this.thOff();
     this.gtFigStop();

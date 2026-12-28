@@ -297,6 +297,96 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .duo figcaption{position:absolute;left:10px;top:10px;background:rgba(22,30,34,.85);color:#F7FBFC;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;padding:4px 8px}
 .catch{border:1px solid #434D51;background:#252E32;padding:22px;display:flex;flex-direction:column;gap:8px}
 @media (max-width:640px){.duo{grid-template-columns:minmax(0,1fr)}.duo figure + figure{border-left:0;border-top:1px solid #161E22}.readout.r3{grid-template-columns:minmax(0,1fr)}.readout.r3 div{border-right:0;border-bottom:1px solid #161E22}.readout.r3 div:last-child{border-bottom:0}.gbar.wide{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.gbar.wide .vl{font-size:17px}.gbar.wide .nm{grid-column:1 / -1}}
+/* yt:start */
+.yt-box{position:relative;aspect-ratio:16/9;border:1px solid #10131C;background:#10131C;overflow:hidden}
+.yt-box::before{content:"";position:absolute;inset:-12px;background:#10131C url(/_blob/58adc5b5cb21c58891e4c3bd7a9f59b8) center/cover;opacity:.5;filter:blur(3px) saturate(.85)}
+.yt-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;border:0;background:radial-gradient(circle at 50% 45%,rgba(16,19,28,.35),rgba(16,19,28,.82) 72%);color:#FBF9F4;cursor:pointer;font:inherit;text-align:center;transition:background .25s}
+.yt-play:hover{background:radial-gradient(circle at 50% 45%,rgba(16,19,28,.15),rgba(16,19,28,.7) 72%)}
+.yt-play b{font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:30px;line-height:1.1;max-width:22ch;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.yt-play b::before{content:"\25B6";display:block;font-size:44px;margin-bottom:10px;color:#F3A257;transition:transform .25s}
+.yt-play:hover b::before{transform:scale(1.12)}
+.yt-pill{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:#F3A257;color:#10131C;padding:4px 10px;border-radius:999px}
+.yt-sub{max-width:540px;font-size:16px;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.yt-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#10131C}
+@media (max-width:640px){.yt-sub{display:none}.yt-play b{font-size:22px}.yt-play b::before{font-size:34px}}
+html[data-theme="dark"] .yt-box{filter:invert(1) hue-rotate(180deg)}html[data-theme="dark"] .yt-box iframe{filter:none}
+/* yt:end */
+/* pf:start · playful layer (tools/playful.py) */
+.pf-guess{border:2px solid #10131C;background:#FBF9F6;padding:18px 20px;margin:28px 0;box-shadow:6px 6px 0 var(--wada-fill,#2B44C8)}
+.pf-q{margin:0 0 14px;font-size:19px;line-height:1.45;font-weight:600}
+.pf-tag{display:inline-block;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#10131C;color:#FBF9F6;padding:3px 8px;margin:0 10px 6px 0;vertical-align:2px}
+.pf-opts{display:flex;flex-wrap:wrap;gap:10px}
+.pf-opts button{font:inherit;font-size:16px;padding:9px 16px;border:2px solid #10131C;background:#FFFFFF;color:#10131C;cursor:pointer;border-radius:999px;transition:transform .15s,background .2s}
+.pf-opts button:hover{transform:translateY(-2px)}
+.pf-guess.done .pf-opts button{cursor:default;transform:none;opacity:.55}
+.pf-guess.done .pf-opts button.right{opacity:1;background:var(--wada-fill,#2B44C8);color:var(--pf-on,#10131C)}
+.pf-guess.done .pf-opts button.wrong{opacity:1;text-decoration:line-through}
+.pf-reveal{display:none;margin:14px 0 0;font-size:17px;line-height:1.55}
+.pf-guess.done .pf-reveal{display:block;animation:pfIn .35s ease-out}
+@keyframes pfIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
+.pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
+.pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-pic{margin:30px 0 34px;padding:0}
+.pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
+.pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
+.pf-pic figcaption span{opacity:.6}
+.pf-grid{border:1px solid #111314;background:#FBF9F6;padding:16px 16px 14px;transform:rotate(-.4deg)}
+.pf-gtitle{margin:0 0 12px!important;font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:18px;color:#111314}
+.pf-gcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pf-gcell img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #111314;background:#fff}
+.pf-gcell span{display:block;margin-top:6px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:#111314}
+.pf-grid figcaption{color:#111314}
+.pf-pol{float:right;clear:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.talk-nav,.pf-meme,.pf-pic,.pf-guess{clear:both}
+.pf-pol:nth-of-type(even){transform:rotate(-2deg)}
+.pf-pol:hover{transform:rotate(0) scale(1.03)}
+.pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-px img{image-rendering:crisp-edges;image-rendering:pixelated}
+.pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
+.pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
+.pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
+.pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
+.pf-meme:nth-of-type(even){transform:rotate(.6deg)}
+.pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
+.pf-meme p{margin:0;font-size:17px;line-height:1.6}
+.pf-meme .meta{display:block;font-size:11px;opacity:.8;margin-top:6px}
+.pf-card{position:relative;max-width:560px;margin:26px auto 8px;padding:14px;border-radius:20px;background:linear-gradient(150deg,var(--wada-fill,#2B44C8),var(--wada-ink,#10131C));box-shadow:0 18px 40px rgba(16,19,28,.28);transform:rotate(-1.4deg);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.pf-card:hover{transform:rotate(0) translateY(-4px)}
+.pf-card::before,.pf-card::after{content:"";position:absolute;width:120px;height:28px;background:rgba(244,236,214,.88);box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:2}
+.pf-card::before{top:-13px;left:-18px;transform:rotate(-28deg)}
+.pf-card::after{bottom:-12px;right:-20px;transform:rotate(-24deg)}
+.pf-in{background:#FBF9F6;border:2px solid #10131C;border-radius:12px;padding:14px 18px 16px;color:#10131C}
+.pf-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pf-name{font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.15}
+.pf-hp{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.1em;white-space:nowrap}
+.pf-hp b{font-size:20px;color:var(--wada-ink,#10131C)}
+.pf-art{position:relative;aspect-ratio:16/9;margin:10px 0 12px;border:2px solid #10131C;background:#10131C var(--pf-img) center/cover;overflow:hidden}
+.pf-art::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,rgba(255,220,250,.25) 52%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
+.pf-card:hover .pf-art::after{transform:translateX(120%)}
+.pf-badge{position:absolute;left:8px;top:8px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.12em;background:#FBF9F6;color:#10131C;border:2px solid #10131C;padding:2px 8px;z-index:1}
+.pf-in > p[style*="italic"]{font-size:17px !important;margin:0 0 8px;padding:6px 10px;border-left:4px solid var(--wada-fill,#2B44C8);background:rgba(16,19,28,.04)}
+.pf-in .steps{margin-top:10px !important}
+.pf-in .steps li{font-size:15px;line-height:1.5}
+.pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
+.pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol,html[data-theme="dark"] .pf-grid{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img,html[data-theme="dark"] .pf-grid img{filter:none}
+@media (max-width:640px){
+.pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
+.pf-gcells{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pf-q{font-size:17px}
+.pf-card{transform:rotate(-.8deg);padding:10px}
+.pf-card::before,.pf-card::after{width:80px;height:22px}
+.pf-name{font-size:19px}
+.pf-aside::after{display:none}
+}
+.pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pf-toast.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme,.pf-pol,.pf-pol:hover{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+.pf-guess{--pf-on:#10131C}
+/* pf:end */
 /* wada:start */:root{--wada-ink:#007190;--wada-fill:#F3A257}
 .cp-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;z-index:3;background:linear-gradient(90deg,#F3A257 0.0% 33.33%,#34454C 33.33% 66.67%,#007190 66.67% 100.0%)}
 .gt-progress{background:linear-gradient(90deg,#F3A257 0.0% 33.33%,#34454C 33.33% 66.67%,#007190 66.67% 100.0%)}
@@ -453,9 +543,14 @@ html[data-theme="dark"] .px:not(.dark .px){filter:drop-shadow(0 0 1px rgba(16,19
 .px-lineup .px{--s:2;margin-bottom:calc(-1.5px*var(--s))}
 .px-lineup .px::after{display:none}
 .menu-head .px{margin-top:8px}
-.px-beat{float:right;--s:2;margin:6px 0 14px 28px}
+.px-beat{float:right;--s:1.6;margin:4px 0 12px 24px}
+.col:has(>.px-beat){position:relative}
+.sec-head:has(>.px-beat){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
+.sec-head:has(>.px-beat)>:not(.px-beat){grid-column:1}
+.sec-head>.px-beat{grid-column:2;grid-row:1/span 3;align-self:end;float:none;--s:2;margin:0 8px calc(-1.5px*var(--s)) 0}
+@media (min-width:1360px){.col>.px-beat{position:absolute;left:calc(100% + 40px);float:none;--s:2;margin:calc(-58px*var(--s) - 10px) 0 0 0}}
 @media (max-width:960px){.px-row{grid-template-columns:minmax(0,1fr);gap:20px}.px-row>.px{justify-self:start}}
-@media (max-width:640px){.px{--s:2}.px-lineup .px{--s:1.6}.px-lineup{gap:18px}.px-beat{--s:1.6;margin:4px 0 8px 16px}}
+@media (max-width:640px){.px{--s:2}.px-lineup .px{--s:1.6}.px-lineup{gap:18px}.px-beat{--s:1.25;margin:2px 0 8px 14px}.sec-head>.px-beat{--s:1.4;margin-right:0}}
 @media (prefers-reduced-motion:reduce){.px-v img,.px-ai,.px-am{animation:none}}
 .pxc-walk .px-ai{animation:pxvi-walk 5680ms step-end infinite}
 .pxc-walk .px-am{animation:pxvm-walk 5680ms step-end infinite}
@@ -701,6 +796,14 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="stat"><b>≈ 10¹¹</b><p>Possible bodies you can bolt together from five modules.</p></div>
 <div class="stat"><b>0 tuning</b><p>Controllers trained in simulation worked outdoors first try.</p></div>
 </div>
+<!-- yt:start -->
+<div class="col-wide" style="margin-top:48px">
+<div class="stack g8" style="margin-bottom:14px"><p class="kicker">Watch · my video</p><h3 class="t-h3">Prefer to watch? Here is the short version</h3></div>
+<div class="yt-box" data-yt="Hj6uW7azSA0" data-yt-t="Robot Legs That Are Each a Whole Robot">
+<button class="yt-play" type="button" data-yt-play aria-label="Play the video Robot Legs That Are Each a Whole Robot"><span class="yt-pill">Video · YouTube</span><b>Robot Legs That Are Each a Whole Robot</b><span class="yt-sub">From the GelasTinta channel. The player only loads from YouTube when you press play.</span></button>
+</div>
+</div>
+<!-- yt:end -->
 </div>
 </section>
 
@@ -731,7 +834,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div><span data-fig-f="l2">Of a link’s length</span><b data-fig-f="v2">154 %</b></div>
 <div><span data-fig-f="l3">How</span><b data-fig-f="v3">Snap the motor</b></div>
 </div>
-<p class="small" data-fig-f="note" data-fig-note aria-live="off">Lying flat, the module whips its motor round so fast that the links slam down into a V and fling the sphere 37 cm into the air, higher than one and a half link lengths.</p>
+<p class="small" data-fig-f="note" data-fig-note aria-live="off">Lying flat, the module whips its motor round so fast that the links slam down into a V and fling the sphere <span class="pf-aside" tabindex="0" data-aside="A single leg doing hopscotch by itself. Very literal.">37 cm into the air</span>, higher than one and a half link lengths.</p>
 </div>
 <div class="viz-more"><button type="button" class="more" aria-expanded="{{ex.a.aria}}" onClick="{{ex.a.toggle}}"><span class="more-ico" aria-hidden="true">{{ex.a.ico}}</span>{{ex.a.text}} the science</button><sc-if value="{{ex.a.open}}"><div class="more-body"><p>The sphere has a 7 cm radius and weighs 980 g. Each link is 24 cm long, weighs 194 g and is 3D printed in carbon fibre filled nylon (PAHT-CF). A soft rubbery sock on each tip adds grip and cuts noise. The motor is an off the shelf Xiaomi CyberGear with 12 Nm peak torque, running from a 1300 mAh six cell battery that lasts several hours. Because the axis crosses the links at 63.5°, rotating the motor sweeps the links around the biggest possible cone. Bend them slightly and the centre of mass moves off the contact point, so the module starts to roll. Snap the motor round quickly and it jumps.</p>
 <p>The controllers only use the module’s own senses: the joint encoder and an inertial measurement unit. Motion capture cameras were used to measure the robots indoors, never to steer them.</p>
@@ -748,7 +851,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">02</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">LEGO, but with M4 screws</h2>
 <p>Along the outside of every module are 18 honeycomb shaped docks: four on the sphere, six along each link, one at each tip. Two modules can be bolted together at almost any pair of docks, in three orientations, with ordinary M4 screws and nuts. The joints are strong enough for acrobatics. They were tested to 150 Nm of torque, 3.5 kN of tension and 4 kN of shear.</p>
-<p>That is where the numbers explode. Two modules can be joined in 435 distinct ways. Every extra module multiplies the options.</p>
+<p>That is where the numbers explode. Two modules can be joined in <span class="pf-aside" tabindex="0" data-aside="Two 2 by 4 Lego bricks join in 24 ways. These legs win easily.">435 distinct ways</span>. Every extra module multiplies the options.</p>
 </div>
 <div class="col-wide viz" style="margin-top:48px" role="group" aria-label="Chart B: how many different bodies can be built from two to five modules">
 <div class="viz-head">
@@ -814,7 +917,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <h2 class="t-h2 st-h st-long" style="margin:12px 0 18px">Animals it was never told about</h2>
 <p>Four bodies were built. Three came from the computer. Those were the best four and five module designs, plus a three module design from its top 5 % that was picked partly because it was easy to build. The fourth was a quadruped designed by hand, with one module acting as a moving spine. Trained only on a flat simulated floor, they were tested outside on brick paths, grass, plant litter, gravel, sand, mud, tree roots and pavers.</p>
 <p>The gaits they found look strangely familiar. The hand built quadruped bends its spine and sprawls like a lizard. The three module design moves like a seal: it can’t pull its hind flippers forward, so it galumphs. The four module design settled into a three legged gait, like an animal that has lost a leg. Nobody asked for any of these. They fell out of the body plus the training.</p>
-<p>They also learned tricks. On command, the five module quadruped jumps and spins 66° in midair, and when flipped upside down it twists itself back over and carries on walking. A single module is less capable. It can roll over concrete and bricks, but grass defeats it.</p>
+<!-- pf:g --><div class="pf-guess" data-pf-guess data-a="1" role="group" aria-label="Guess first"><p class="pf-q"><span class="pf-tag">Guess first</span>On command, the five module quadruped jumps and spins in midair. How far does it turn?</p><div class="pf-opts"><button type="button" data-pf-opt="0">6°</button><button type="button" data-pf-opt="1">66°</button><button type="button" data-pf-opt="2">666°</button></div><p class="pf-reveal" aria-live="polite"><b>…</b>66°, then it lands and walks on. Very cat like.</p></div><!-- /pf:g --><p>They also learned tricks. On command, the five module quadruped jumps and spins 66° in midair, and when flipped upside down it twists itself back over and carries on walking. A single module is less capable. It can roll over concrete and bricks, but grass defeats it.</p>
 </div>
 <div class="col-wide" style="margin-top:40px">
 <div class="paper-fig"><img src="/_blob/e15418cb154462f831a0e2bbd5364fd9" alt="Paper Figure 1: sixteen outdoor photos of modular robots built from one to five modules on grass, sand, gravel, bricks, a path and in a puddle, with a city skyline in some" loading="lazy"></div>
@@ -886,6 +989,27 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">07</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 12px">TLDR?</h2>
+<!-- pf:c1 --><div class="pf-card" style="--pf-img:url(/_blob/0e45cc7060159fc868b4b68026135d65)"><div class="pf-in"><div class="pf-top"><span class="pf-name">Microbot is not quite Micro, but it’s a step towards the effort</span><span class="pf-hp"><b>9</b> MIN</span></div><div class="pf-art" role="img" aria-label="Cover of Talk 06"><span class="pf-badge">TALK 06</span></div><!-- /pf:c1 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p style="font-style:italic;font-size:22px">Build your own robot animal, in four steps...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Make one leg that is a whole robot, with one motor and its own battery and brain. It can already jump, roll and turn.</li>
@@ -893,6 +1017,27 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Let machine learning pick good bodies and teach them to walk in simulation, and they work outdoors with no fine tuning.</li>
 <li><b style="color:#9B6838">4</b>Cut pieces off and a single controller keeps the rest moving, without being told what broke.</li>
 </ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- pf:c2 --><div class="pf-foot"><span>GelasTinta Talks · 23 May 2026</span><span aria-label="Rarity">★★</span></div></div></div><!-- /pf:c2 -->
 </div>
 </div>
 </section>
@@ -999,8 +1144,108 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9200}}'>
 class Component extends DCLogic {
   // ── GelasTinta motion layer (anime.js v4) ─────────────────────────────
-  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.cmMount(); }
+  // yt:start · the video: the YouTube player is made only when someone presses play
+  ytInit() {
+    if (this.ytOff) return;
+    const local = /(^|\.)gelastinta\.com$|netlify\.app$|^localhost$|^127\./.test(location.hostname);
+    const on = (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('[data-yt-play]') : null;
+      if (!b) return;
+      const box = b.closest('[data-yt]');
+      if (!box || box.querySelector('iframe')) return;
+      e.preventDefault();
+      const id = box.getAttribute('data-yt');
+      // away from the website (the design canvas, a saved copy) the video opens on YouTube
+      if (!local) { window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener'); return; }
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      f.title = 'Video, ' + (box.getAttribute('data-yt-t') || 'GelasTinta');
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+      f.setAttribute('allowfullscreen', '');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      box.appendChild(f);
+      b.remove();
+      try { f.focus({preventScroll: true}); } catch (err) { void err; }
+    };
+    document.addEventListener('click', on, true);
+    this.ytOff = () => { document.removeEventListener('click', on, true); this.ytOff = null; };
+  }
+  // yt:end
+  // pf:start · playful layer: guess cards and asides (tools/playful.py)
+  pfInit() {
+    if (this.pfOff) return;
+    // hero clips: start muted on loop, or hold still for readers who turn motion off
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video.cp-hero-bg').forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; if (still) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+    // figures with Play and Replay buttons play by themselves and loop, until the reader takes over
+    const figOf = (el) => el.closest('.viz') || el.closest('figure') || el.closest('[data-gd]');
+    const isPlay = (b) => /^\s*▶\s*Play\s*$/.test(b.textContent);
+    const isGo = (b) => isPlay(b) || /^\s*↺?\s*(Replay|Start again)\s*$/.test(b.textContent);
+    const tick = () => {
+      if (still || document.visibilityState !== 'visible') return;
+      const h = window.innerHeight || 800, now = Date.now(), figs = new Set();
+      document.querySelectorAll('button').forEach((b) => { if (b.offsetParent && isGo(b)) { const f = figOf(b); if (f) figs.add(f); } });
+      figs.forEach((f) => {
+        if (f.__pfHeld) return;
+        const bs = Array.from(f.querySelectorAll('button')).filter((x) => x.offsetParent);
+        const race = f.querySelector('[data-cp-race]');
+        if (bs.some((x) => /‖\s*Pause/.test(x.textContent)) || (race && race.__cp && race.__cp.raf)) { f.__pfStop = 0; return; }
+        const r = f.getBoundingClientRect();
+        if (!(r.height && r.top < h * 0.75 && r.bottom > h * 0.25)) { f.__pfStop = 0; return; }
+        if (!f.__pfStop) { f.__pfStop = now; return; }
+        if (now - f.__pfStop < (f.__pfRan ? 3000 : 900)) return;
+        const go = bs.find((x) => /Replay/.test(x.textContent)) || bs.find(isPlay) || bs.find(isGo);
+        f.__pfStop = 0; f.__pfRan = true;
+        if (go) go.click();
+      });
+    };
+    this.pfAutoT = setInterval(tick, 700);
+    const on = (e) => {
+      const t = e.target && e.target.closest ? e.target : null;
+      if (!t) return;
+      if (e.isTrusted) {
+        const f = figOf(t), c = t.closest('button, input, select, [role="button"], [data-mx-s], [data-bd-s], [tabindex]');
+        if (f && c) f.__pfHeld = !(c.tagName === 'BUTTON' && isGo(c));
+      }
+      const b = t.closest('[data-pf-opt]');
+      if (b) {
+        const card = b.closest('[data-pf-guess]');
+        if (!card || card.classList.contains('done')) return;
+        const a = card.getAttribute('data-a');
+        card.querySelectorAll('[data-pf-opt]').forEach((x) => {
+          if (x.getAttribute('data-pf-opt') === a) x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+          x.setAttribute('aria-disabled', 'true');
+        });
+        const r = card.querySelector('.pf-reveal');
+        if (r) r.firstChild.textContent = b.getAttribute('data-pf-opt') === a ? 'Spot on. ' : 'Not quite. ';
+        card.classList.add('done');
+        return;
+      }
+      const s = t.closest('.pf-aside');
+      document.querySelectorAll('.pf-aside.on').forEach((x) => { if (x !== s) x.classList.remove('on'); });
+      if (s) s.classList.toggle('on');
+      // phones: show the aside as a toast on the page itself, clear of the scroll cards
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        let tt = document.querySelector('.pf-toast');
+        if (!tt) { tt = document.createElement('div'); tt.className = 'pf-toast'; tt.setAttribute('role', 'status'); document.body.appendChild(tt); }
+        clearTimeout(this.pfT);
+        if (s && s.classList.contains('on')) {
+          tt.textContent = s.getAttribute('data-aside');
+          tt.style.setProperty('--wada-fill', getComputedStyle(s).getPropertyValue('--wada-fill'));
+          tt.classList.add('on');
+          this.pfT = setTimeout(() => { tt.classList.remove('on'); s.classList.remove('on'); }, 5000);
+        } else tt.classList.remove('on');
+      }
+    };
+    document.addEventListener('click', on, true);
+    this.pfOff = () => { document.removeEventListener('click', on, true); clearTimeout(this.pfT); clearInterval(this.pfAutoT); const tt = document.querySelector('.pf-toast'); if (tt) tt.remove(); this.pfOff = null; };
+  }
+  // pf:end
+  componentDidMount() { this.stStart(0); this.gtStart(0); this.gtMedia(0); this.gtTheme(); this.gtFigs(); this.ytInit(); this.pfInit(); this.cmMount(); }
   componentWillUnmount() {
+    if (this.pfOff) this.pfOff();
+    if (this.ytOff) this.ytOff();
     if (this.thOff) this.thOff();
     this.gtFigStop();
     clearTimeout(this.gtWait);
