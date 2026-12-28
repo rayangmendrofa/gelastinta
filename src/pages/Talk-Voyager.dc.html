@@ -318,6 +318,17 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
 .pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
 .pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-pic{margin:30px 0 34px;padding:0}
+.pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
+.pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
+.pf-pic figcaption span{opacity:.6}
+.pf-pol{float:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.pf-pol:nth-of-type(even){transform:rotate(-2deg)}
+.pf-pol:hover{transform:rotate(0) scale(1.03)}
+.pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
+.pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
+.pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
 .pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
 .pf-meme:nth-of-type(even){transform:rotate(.6deg)}
 .pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
@@ -342,10 +353,11 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-in .steps li{font-size:15px;line-height:1.5}
 .pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
 .pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
-html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess{filter:invert(1) hue-rotate(180deg)}
-html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter:none}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img{filter:none}
 @media (max-width:640px){
 .pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
 .pf-q{font-size:17px}
 .pf-card{transform:rotate(-.8deg);padding:10px}
 .pf-card::before,.pf-card::after{width:80px;height:22px}
@@ -354,7 +366,7 @@ html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter
 }
 .pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
 .pf-toast.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme,.pf-pol,.pf-pol:hover{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
 .pf-guess{--pf-on:#10131C}
 /* pf:end */
 /* wada:start */:root{--wada-ink:#BB7125;--wada-fill:#78CDD0}
@@ -909,7 +921,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">02</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">So, how did it get there?</h2>
 <p class="pull">Three things got Voyager 1 this far. A rare line up of the planets, a power supply that never needs the Sun, and a team on Earth that keeps a 1970s computer running from a day away.</p>
-<p style="margin-top:28px">Voyager 1 launched from Cape Canaveral on 5 September 1977, two weeks after its twin, on a <span class="pf-aside" tabindex="0" data-aside="Only seven ever flew, and two of them launched the Voyagers.">Titan IIIE Centaur</span> rocket. The timing came from a line up of Jupiter, Saturn, Uranus and Neptune that happens about once every 175 years. It let a spacecraft use each planet’s gravity to bend its path and pick up speed for the next one, a trick called a gravity assist.</p>
+<!-- pf:p --><figure class="pf-pol"><img src="/_blob/35bceb593a48b2ff687cd76a864d164c" alt="A Titan IIIE Centaur rocket lifting off beside its launch tower in a cloud of exhaust" loading="lazy"><figcaption><b>Lift off, 1977</b><span>A Titan IIIE Centaur launching a Voyager. NASA.</span></figcaption></figure><!-- /pf:p --><p style="margin-top:28px">Voyager 1 launched from Cape Canaveral on 5 September 1977, two weeks after its twin, on a <span class="pf-aside" tabindex="0" data-aside="Only seven ever flew, and two of them launched the Voyagers.">Titan IIIE Centaur</span> rocket. The timing came from a line up of Jupiter, Saturn, Uranus and Neptune that happens about once every 175 years. It let a spacecraft use each planet’s gravity to bend its path and pick up speed for the next one, a trick called a gravity assist.</p>
 <p>Voyager 1 took the faster route. It passed Jupiter on 5 March 1979 and Saturn on 12 November 1980. At Saturn the team chose a close pass of Titan, Saturn’s largest moon, over a path on to Uranus and Neptune. That flyby flung Voyager 1 north, out of the flat plane the planets orbit in, and it has coasted outwards on the same path ever since. Today it moves at about 61,000 km/h, roughly 17 kilometres every second.</p>
 </div>
 <div class="col-wide viz" style="margin-top:40px" role="group" aria-label="Figure: Voyager 1’s route out of the solar system">
@@ -947,7 +959,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col" style="margin-top:48px">
 <p>To buy more time, the team tried something bold this year. In early September they swapped three devices on Voyager 1 for lower power versions in a single operation they nicknamed the Big Bang. The six devices involved help keep the inside of the spacecraft warm, so all three swaps had to happen together. They had done the same on Voyager 2 about six weeks earlier. Without it, another instrument could have been switched off as early as the summer of 2027.</p>
 <figure class="vy-float"><img src="/_blob/4b01ac2be89bd81dd3da96275d31b6e1" alt="Drawing of a large white radio dish on a conical stand" loading="lazy"><figcaption>A Deep Space Network dish, sketched. The biggest are 70 metres across.</figcaption></figure>
-<p>Every word goes through NASA’s Deep Space Network, giant radio dishes in California, near Madrid and near Canberra, spread round the globe so one of them can always see the right patch of sky. In late October the Canberra antenna tracked Voyager 1 at 25.80 billion km.</p>
+<p>Every word goes through NASA’s Deep Space Network, giant radio dishes in California, near Madrid and near Canberra, spread round the globe so one of them can always see the right patch of sky. In late October the Canberra antenna tracked Voyager 1 at 25.80 billion km.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/3dfb65d97754e46faccbbb1225e1a646" alt="A huge white radio dish on a steel frame in front of forested hills" loading="lazy"><figcaption>A big radio dish. The Deep Space Network’s largest are 70 metres across, and they need every square metre to hear a spacecraft more than 25 billion km away. <span>Source to confirm.</span></figcaption></figure><!-- /pf:p -->
 <p>The delay shapes how the team works. On 14 November 2023 Voyager 1 started sending back data that made no sense. Engineers traced it to one memory chip in the flight data subsystem (FDS), the computer that packages science and engineering data before it is sent home. About 3 % of that computer’s memory was corrupted. Nobody can swap a chip 24 billion kilometres away, so they rewrote the software around it and moved the affected code to other parts of memory. The first patch went up on 18 April 2024. The signal needed 22.5 hours each way, so the team gathered on 20 April to see whether it had worked. It had.</p>
 <p>The surprises have not stopped. On 18 and 19 October 2026 the Deep Space Network missed two scheduled contacts with Voyager 1. The signal came back on 20 October. One set of thrusters had stopped working and the spacecraft had switched itself to its backups, part of its fault protection, which can change to spare hardware without waiting for Earth. NASA has not found the cause yet. The mission manager, Kareem Badaruddin, said the team has to expect the unexpected at this stage.</p>
 </div>
@@ -1017,7 +1029,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 <div class="col" style="margin:48px 0 0;max-width:720px">
 <h3 class="t-h3" style="margin-bottom:12px">A record for whoever finds it</h3>
-<p>Both Voyagers carry a 12 inch, gold plated copper record, the disc at the top of this page. It is a message for anyone who might find the spacecraft one day, chosen by a committee chaired by Carl Sagan. It holds 116 images, natural sounds, spoken greetings in 55 languages and 27 pieces of music. The cover shows how to play it and a map that places the Sun among 14 pulsars. A small patch of uranium 238 is plated on the cover too. Half of it decays every 4.468 billion years, so whoever finds it can tell how long it has been travelling.</p>
+<p>Both Voyagers carry a 12 inch, gold plated copper record, the disc at the top of this page. It is a message for anyone who might find the spacecraft one day, chosen by a committee chaired by Carl Sagan. It holds 116 images, natural sounds, spoken greetings in 55 languages and 27 pieces of music. The cover shows how to play it and a map that places the Sun among 14 pulsars. A small patch of uranium 238 is plated on the cover too. Half of it decays every 4.468 billion years, so whoever finds it can tell how long it has been travelling.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/9c7d10701611fc9c8e991db195d3c970" alt="The Golden Record’s gold cover etched with diagrams, beside the gold disc itself" loading="lazy"><figcaption>The Golden Record. On the left, the cover, with instructions drawn in pictures. On the right, the disc, The Sounds of Earth. <span>NASA/JPL.</span></figcaption></figure><!-- /pf:p -->
 <p>Indonesia is on it twice. One of the 27 pieces is Puspawarna, Kinds of Flowers, a Javanese gamelan piece played by the court gamelan of Paku Alaman in Yogyakarta and recorded in 1971 by the ethnomusicologist Robert E. Brown. And one of the 55 greetings is in Indonesian. “Selamat malam hadirin sekalian, selamat berpisah dan sampai bertemu lagi di lain waktu.” NASA translates it as good night, ladies and gentlemen, goodbye and see you next time.</p>
 </div>
 </div>
@@ -1063,6 +1075,9 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
+
+
 <p style="font-style:italic;font-size:22px">One day out, two days for an answer...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>On 18 November 2026 at 10:16:07 UTC, 17:16 in Jakarta, Voyager 1 became the first human made object one light day from Earth, about 25.9 billion km away.</li>
@@ -1070,6 +1085,9 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>It still works, on a plutonium power supply that loses about 4 watts a year, with two of its ten instruments on and a team that fixes it over a two day round trip.</li>
 <li><b style="color:#8A5214">4</b>On the way it found volcanoes on Io, took the Pale Blue Dot and entered interstellar space, and it still carries a golden record with a gamelan piece from Yogyakarta and a greeting in Indonesian.</li>
 </ol>
+
+
+
 
 
 

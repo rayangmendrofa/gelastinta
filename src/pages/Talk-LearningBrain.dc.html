@@ -318,6 +318,17 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
 .pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
 .pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-pic{margin:30px 0 34px;padding:0}
+.pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
+.pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
+.pf-pic figcaption span{opacity:.6}
+.pf-pol{float:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.pf-pol:nth-of-type(even){transform:rotate(-2deg)}
+.pf-pol:hover{transform:rotate(0) scale(1.03)}
+.pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
+.pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
+.pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
 .pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
 .pf-meme:nth-of-type(even){transform:rotate(.6deg)}
 .pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
@@ -342,10 +353,11 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-in .steps li{font-size:15px;line-height:1.5}
 .pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
 .pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
-html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess{filter:invert(1) hue-rotate(180deg)}
-html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter:none}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img{filter:none}
 @media (max-width:640px){
 .pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
 .pf-q{font-size:17px}
 .pf-card{transform:rotate(-.8deg);padding:10px}
 .pf-card::before,.pf-card::after{width:80px;height:22px}
@@ -354,7 +366,7 @@ html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter
 }
 .pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
 .pf-toast.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme,.pf-pol,.pf-pol:hover{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
 .pf-guess{--pf-on:#10131C}
 /* pf:end */
 /* wada:start */:root{--wada-ink:#66629C;--wada-fill:#F37F94}
@@ -802,7 +814,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <section class="sec">
 <div class="wrap article">
 <div class="col">
-<p class="dropcap">Every time you learn something, your brain is supposed to rebuild a little bit of itself. New connections sprout, old ones get trimmed, support cells wrap around the new joints to hold them in place. That is the textbook story, and much of the evidence for it comes from animals, often rodents, because the honest way to check is to look at brain tissue under a microscope. Volunteers tend to object to that part.</p>
+<p class="dropcap">Every time you learn something, your brain is supposed to rebuild a little bit of itself. New connections sprout, old ones get trimmed, support cells wrap around the new joints to hold them in place. That is the textbook story, and much of the evidence for it comes from animals, often rodents, because the honest way to check is to look at brain tissue under a microscope. Volunteers tend to object to that part.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/0fc73ba4d60d2156ee6fed84dbd0464c" alt="A hand drawn ink picture of neurons with cell bodies and long branching fibres" loading="lazy"><figcaption>Neurons drawn by hand more than a century ago. Cell bodies and branches, the same two parts this paper tries to measure. <span>Drawing by Santiago Ramón y Cajal, public domain.</span></figcaption></figure><!-- /pf:p -->
 <p>This paper tries to watch the rebuilding happen in living people, with no needles and no microscope. The tool is an MRI scanner built for unusually strong magnetic gradients, plus a model that splits what it measures into three kinds of space: inside cell bodies, inside thin cell branches, and the gaps between them. Twenty nine people learned a short finger sequence on a keyboard, and the team scanned them before, 30 minutes after and 24 hours after. The result is two different responses on two different timetables. One fades within a day, and the other is still there the next morning. For an engineer, it is also a lovely example of getting information from a sensor at a scale far below its own resolution.</p>
 </div>
 <div class="col-wide cols-4" style="margin-top:48px">
@@ -820,7 +832,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p class="kicker">01</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">What’s in the paper?</h2><span class="px pxc-thinking px-beat" style="--w:41" role="img" aria-label="The GelasTinta pixel character in a hoodie, hand on chin, thinking"><span class="px-v px-ai" style="--n:8;--t:1280ms"><img src="/_blob/4c1e039267cfd582c0ee4d5930f6998b" alt="" draggable="false"></span><span class="px-v px-am" style="--n:10;--t:2200ms"><img src="/_blob/e88a75bea0e274305b8af51e265cba31" alt="" draggable="false"></span><span class="px-v px-hm" style="--n:10;--t:2200ms"><img src="/_blob/e88a75bea0e274305b8af51e265cba31" alt="" draggable="false"></span></span>
 <p>The question is simple to say and hard to answer. When a brain learns, which changes are real rebuilding and which are just the tissue reacting to being busy? Hard working brain tissue is known to swell slightly for a while, as cells take up ions and water follows them in. That swelling is temporary housekeeping, not learning. Rebuilding, on the other hand, means more and longer cell branches, with dendrites growing new contact points and the arms of support cells called astrocytes reaching out to stabilise them.</p>
-<p>The trouble is that the standard MRI measure of tissue microstructure, called mean diffusivity or MD, cannot tell those two apart. The same team showed in an earlier study that MD drops in some brain regions within half an hour of learning. But a drop in MD only says that water in that patch of brain has become a bit less free to move. Swollen cell bodies would do that. So would more branches. So would both.</p>
+<!-- pf:p --><figure class="pf-pol"><img src="/_blob/90fe6a6417d87bb571e4b9871eb34e0d" alt="A child’s hands playing an upright piano" loading="lazy"><figcaption><b>Same keys, again and again</b><span>Source to confirm.</span></figcaption></figure><!-- /pf:p --><p>The trouble is that the standard MRI measure of tissue microstructure, called mean diffusivity or MD, cannot tell those two apart. The same team showed in an earlier study that MD drops in some brain regions within half an hour of learning. But a drop in MD only says that water in that patch of brain has become a bit less free to move. Swollen cell bodies would do that. So would more branches. So would both.</p>
 <!-- pf:g --><div class="pf-guess" data-pf-guess data-a="1" role="group" aria-label="Guess first"><p class="pf-q"><span class="pf-tag">Guess first</span>How many key presses did each volunteer make in the scanner?</p><div class="pf-opts"><button type="button" data-pf-opt="0">60</button><button type="button" data-pf-opt="1">900</button><button type="button" data-pf-opt="2">9,000</button></div><p class="pf-reveal" aria-live="polite"><b>…</b>15 blocks of 60 presses, so 900 in one sitting.</p></div><!-- /pf:g --><p>So this paper runs the same learning experiment again, on a much stronger scanner, and adds a model called SANDI (soma and neurite density imaging) that tries to say which part of the tissue changed. The subjects are 29 healthy volunteers, 16 of them female, with no neurological or sleep problems. What changes between scans is time: before learning, 30 minutes after, and 24 hours after.</p>
 </div>
 <div class="col-wide viz" style="margin-top:48px" role="group" aria-label="Chart A: try the finger sequence used in the study" data-kp>
@@ -856,7 +868,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">02</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">So, how did they do it?</h2>
-<p class="pull">Diffusion MRI does not photograph cells. It times how far water molecules wander, and works out the shape of the walls they keep bumping into.</p>
+<p class="pull">Diffusion MRI does not photograph cells. It times how far water molecules wander, and works out the shape of the walls they keep bumping into.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/e98495d26db9ed073b97eb498cb9dcaf" alt="A white Siemens MRI scanner with its patient table in a clinic room" loading="lazy"><figcaption>A clinical MRI scanner. The study used the Connectome scanner, a research machine with far stronger gradients, but the bore and the table look much the same. <span>Siemens Magnetom Spectra. Source to confirm.</span></figcaption></figure><!-- /pf:p -->
 <p style="margin-top:28px">Here is the idea in engineering terms. Water molecules in tissue <span class="pf-aside" tabindex="0" data-aside="Brownian motion, the same jiggle Einstein used in 1905 to argue that atoms are real.">jiggle about randomly</span>. In open water they spread out freely. Inside a cell body, which the model treats as a tiny sphere, they hit the membrane and stay put. Inside a thin branch, treated as a stick, they can travel along it but not across it. The scanner tags each molecule’s position with a magnetic gradient pulse, waits, and then checks how far it has drifted. In this study the pulses lasted 8 ms and the wait (the diffusion time) was 24 ms.</p>
 <p>How hard the scanner “leans” on that motion is called the b value. A low b value only notices large, easy movements, while a high b value is sensitive to the tiny, restricted ones trapped inside small cells. Strong gradients are what let you reach high b values while keeping the timing short, and the original 3T Connectome scanner used here was built for exactly that, with gradients of up to 300 mT/m. The team collected seven b values from 200 to 8,000 s/mm², with 32 or 64 gradient directions each, plus 22 reference images with no gradient at all.</p>
 <p>Then comes the trick. Every <span class="pf-aside" tabindex="0" data-aside="A pixel with depth, like a tiny sugar cube of brain.">2 mm voxel</span> holds a huge number of cells, so no single cell is ever seen. But the way the signal fades as the b value rises has a different shape for water in spheres, water in sticks and free water. Fit the measured curve with a mix of those three shapes and you get three fractions that add up to one: <b>soma</b> (cell bodies), <b>neurite</b> (cell branches, including the branches of support cells) and <b>extracellular</b> (the space between). That is what the paper means by sub voxel sensitivity. A 2 mm sensor reports on structures far smaller than itself, through physics rather than resolution.</p>
@@ -978,6 +990,9 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
+
+
 <p style="font-style:italic;font-size:22px">One voxel, three compartments, two timetables...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Twenty nine people learned a five tap finger sequence and were scanned before, 30 minutes after and 24 hours after.</li>
@@ -985,6 +1000,9 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Cell bodies swelled briefly in all four active regions and were back to normal the next day, which looks like housekeeping.</li>
 <li><b style="color:#66629C">4</b>Cell branches got denser in two parietal regions and stayed that way overnight, which looks like real rebuilding, and it tracked how well people learned.</li>
 </ol>
+
+
+
 
 
 

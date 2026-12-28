@@ -9,6 +9,54 @@ PAGES = os.path.join(ROOT, 'src', 'pages')
 
 # guess: anchor = start of the paragraph that gives the answer; the card goes just before it.
 # asides: (exact words in the text, the aside). memes: (anchor of the paragraph it follows, blob, alt, caption, credit)
+# Pictures the owner pulled from the web (28 Dec). (anchor of the paragraph, style, blob, alt, caption, credit)
+# style 'pic' = full width figure after the paragraph, 'pol' = tilted polaroid floated beside the paragraph.
+# Captions are drafts in the owner's voice and credits marked "to confirm" need checking: OWNER TO CHECK.
+PICS = {
+ 'OrigamiRobot': [
+  ('The clever part is the folding, not the magnets', 'pol', '20f4e70bd67f14c3eb1062593ed382c3', 'Two folded paper cranes, one cream and one red with white flowers',
+   'Paper with a memory', 'Source to confirm.'),
+  ('The robot starts from an origami gripper pattern', 'pic', '21e3a7b3ac98f0d6606215eb640368e7', 'Three white paper sheets folded into zigzag and diamond patterns on a dark table',
+   'Fold a flat sheet the right way and it gains new shapes and new stiffness. The robot’s panels use the same trick, in plastic.', 'Source to confirm.'),
+  ('Instead of chasing a uniform field, the team built a rig', 'pic', '8a51ab75d1d144754c5f2d398a739e7f', 'Iron filings lined up in curved lines around the two poles of a bar magnet',
+   'Iron filings tracing the field of a bar magnet. Near the poles the lines bunch up, and that uneven pull is exactly what the rig puts to work.', 'Black and Davis, Practical Physics (1913), public domain, to confirm.')],
+ 'LearningBrain': [
+  ('Every time you learn something, your brain is supposed to rebuild', 'pic', '0fc73ba4d60d2156ee6fed84dbd0464c', 'A hand drawn ink picture of neurons with cell bodies and long branching fibres',
+   'Neurons drawn by hand more than a century ago. Cell bodies and branches, the same two parts this paper tries to measure.', 'Drawing by Santiago Ramón y Cajal, public domain.'),
+  ('The trouble is that the standard MRI measure', 'pol', '90fe6a6417d87bb571e4b9871eb34e0d', 'A child’s hands playing an upright piano',
+   'Same keys, again and again', 'Source to confirm.'),
+  ('Diffusion MRI does not photograph cells', 'pic', 'e98495d26db9ed073b97eb498cb9dcaf', 'A white Siemens MRI scanner with its patient table in a clinic room',
+   'A clinical MRI scanner. The study used the Connectome scanner, a research machine with far stronger gradients, but the bore and the table look much the same.', 'Siemens Magnetom Spectra. Source to confirm.')],
+ 'SkinEffect': [
+  ('The skin effect is the oddest of those things', 'pol', '96a282f52334c32cb2688e4926b6f6be', 'Cross section of a litz wire, seven bundles of many thin copper strands',
+   'Not that skin effect', 'Litz wire diagram. Source to confirm.'),
+  ('Each step is built from ordinary optics', 'pic', 'd3136281c621d22f51f5939b797c1bfe', 'A black optical table covered in mirrors, lenses and mounts with green laser beams bouncing between them',
+   'An optical table of the kind these experiments live on. Every mirror and plate is bolted to a heavy table that soaks up vibration.', 'Image: Thorlabs. Source to confirm.'),
+  ('A flow that heads one way no matter where it starts is useful', 'pic', '579a4f348ba4afc223e26bedbb3fd77f', 'A bundle of glowing optical fibres fanning out against black',
+   'Light already does a lot of our heavy lifting, down fibres like these. A one way street for it that survives noise is what this paper is about.', 'Image: AFL.')],
+ 'Voyager': [
+  ('Voyager 1 launched from Cape Canaveral on 5 September 1977', 'pol', '35bceb593a48b2ff687cd76a864d164c', 'A Titan IIIE Centaur rocket lifting off beside its launch tower in a cloud of exhaust',
+   'Lift off, 1977', 'A Titan IIIE Centaur launching a Voyager. NASA.'),
+  ('Every word goes through NASA’s Deep Space Network', 'pic', '3dfb65d97754e46faccbbb1225e1a646', 'A huge white radio dish on a steel frame in front of forested hills',
+   'A big radio dish. The Deep Space Network’s largest are 70 metres across, and they need every square metre to hear a spacecraft more than 25 billion km away.', 'Source to confirm.'),
+  ('Both Voyagers carry a 12 inch, gold plated copper record', 'pic', '9c7d10701611fc9c8e991db195d3c970', 'The Golden Record’s gold cover etched with diagrams, beside the gold disc itself',
+   'The Golden Record. On the left, the cover, with instructions drawn in pictures. On the right, the disc, The Sounds of Earth.', 'NASA/JPL.')],
+ 'Riemann': [
+  ('The problem is the Riemann Hypothesis, a guess about prime numbers', 'pol', '014d0764964e73d0581ec58918c7f187', 'A handwritten page in German, the first page of Riemann’s 1859 paper',
+   'Where it all started', 'Riemann’s 1859 paper, in his own hand. Public domain.'),
+  ('Riemann worked out the first few of these zeros', 'pic', '0c281d58c0cdc854e179349a7a604601', 'A plot of the real part in red and the imaginary part in blue of zeta on the critical line, from minus 30 to 30',
+   'Zeta walking up the critical line. Red is the real part, blue the imaginary part. Where both hit zero at the same height there is a zero, the first at about 14.13.', 'Plot of ζ(½ + ix). Source to confirm.'),
+  ('The Clay Mathematics Institute offers $1 million for each of its seven', 'pic', 'd0fcffebccd024ddd7a94c91261bd0aa', 'A table of the seven Millennium Prize Problems with Clay’s label and this week’s claims for each',
+   'Where the seven Millennium Prize Problems stood on 22 November. Two claims in one week.', 'Chart: FourWeekMBA.')],
+ 'Roadster': [
+  ('It was real. The more interesting question is how', 'pol', '81cbf922e0a389b9a9d3cf21327d179b', 'A red Tesla Roadster with a dummy in a spacesuit at the wheel, Earth behind it',
+   'The last Roadster that flew had a rocket', 'Starman, Falcon Heavy test flight, 2018. SpaceX.'),
+  ('The Roadster was first shown in 2017', 'pic', 'ef51d511e25c05f1b821185cbd1931e8', 'Elon Musk on stage beside a red Tesla Roadster under spotlights',
+   'The 2017 reveal, and the 1.9 second promise that took eight more years to arrive.', 'Photo: Tesla.'),
+  ('None of the parts are new. Cold gas thrusters', 'pic', '3e4c010aac7db8b3429125aa55ea5949', 'Two jets of gas firing sideways from the top of a black rocket booster against a blue sky',
+   'Gas thrusters puffing sideways on a SpaceX booster to turn it. The same idea as the Roadster’s Thrust version, at rocket scale.', 'SpaceX.')],
+}
+
 DATA = {
  'CacioPepe': dict(
   guess=('The lab heated each sample slowly', 'How long did the lab take to heat each sample from 50 to 95 °C?', ['4 minutes', '40 minutes', '4 hours'], 1,
@@ -49,7 +97,9 @@ DATA = {
   guess=('It is a great demo, and the numbers underneath', 'How often did a single motion mode work as planned?', ['About half the time', 'More than 90% of the time', 'Every single time'], 1,
          'Mostly more than 90% of the time. Switching between modes was the shaky part.'),
   asides=[('0.81 g', 'About as heavy as a single paper clip.'),
-          ('live silkworm', 'Caught, carried and let go unharmed. Five stars from the silkworm.')]),
+          ('live silkworm', 'Caught, carried and let go unharmed. Five stars from the silkworm.')],
+  memes=[('Most robots I know have one personality', '2c833feca3a887d5f8e9f340560ef46b', 'Optimus Prime at sunset with the caption like us, there’s more to them than meets the eye',
+          'One fold, two stable shapes, eight ways to move. Under a gram.', 'Still from Transformers, © Paramount.')]),
  'NavierStokes': dict(
   guess=('Here is the whole idea in one line of school maths', 'Start y at 1 and let it grow at a rate equal to its own square. When does it reach infinity?', ['At t = 1', 'At t = 100', 'Never'], 0,
          'At t = 1, because y = 1/(1 − t). Squared growth does not just get big, it runs out of time.'),
@@ -139,6 +189,17 @@ CSS = r'''/* pf:start · playful layer (tools/playful.py) */
 .pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
 .pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
 .pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-pic{margin:30px 0 34px;padding:0}
+.pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
+.pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
+.pf-pic figcaption span{opacity:.6}
+.pf-pol{float:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.pf-pol:nth-of-type(even){transform:rotate(-2deg)}
+.pf-pol:hover{transform:rotate(0) scale(1.03)}
+.pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
+.pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
+.pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
 .pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
 .pf-meme:nth-of-type(even){transform:rotate(.6deg)}
 .pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
@@ -163,10 +224,11 @@ CSS = r'''/* pf:start · playful layer (tools/playful.py) */
 .pf-in .steps li{font-size:15px;line-height:1.5}
 .pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
 .pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
-html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess{filter:invert(1) hue-rotate(180deg)}
-html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter:none}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img{filter:none}
 @media (max-width:640px){
 .pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
 .pf-q{font-size:17px}
 .pf-card{transform:rotate(-.8deg);padding:10px}
 .pf-card::before,.pf-card::after{width:80px;height:22px}
@@ -175,7 +237,7 @@ html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter
 }
 .pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
 .pf-toast.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme,.pf-pol,.pf-pol:hover{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
 /* pf:end */
 '''
 
@@ -261,7 +323,7 @@ def lum(h):
 def strip(s):
     s = re.sub(r'/\* pf:start .*?/\* pf:end \*/\n', '', s, flags=re.S)
     s = re.sub(r'  // pf:start .*?  // pf:end\n', '', s, flags=re.S)
-    s = re.sub(r'<!-- pf:(g|m|c1|c2) -->.*?<!-- /pf:\1 -->', '', s, flags=re.S)
+    s = re.sub(r'<!-- pf:(g|m|p|c1|c2) -->.*?<!-- /pf:\1 -->', '', s, flags=re.S)
     s = re.sub(r'<span class="pf-aside" tabindex="0" data-aside="[^"]*">(.*?)</span>', r'\1', s)
     s = s.replace(' this.pfInit();', '').replace('\n    if (this.pfOff) this.pfOff();', '')
     return s
@@ -327,6 +389,19 @@ def build(name, d, meta):
         fig = (f'<!-- pf:m --><figure class="pf-meme"><img src="/_blob/{blob}" alt="{esc(alt)}" loading="lazy">'
                f'<p>{esc(cap)}<span class="meta">Meme picked by me. {esc(credit)}</span></p></figure><!-- /pf:m -->')
         s = s[:pe] + fig + s[pe:]
+    # pictures the owner pulled from the web
+    for anchor, style, blob, alt, cap, credit in PICS.get(name, []):
+        ps, i = para_start(s, anchor, lo, hi())
+        if not plain_col(parent_class(s, ps)): warn.append(f'pic parent is {parent_class(s, ps)!r}')
+        if style == 'pol':
+            fig = (f'<!-- pf:p --><figure class="pf-pol"><img src="/_blob/{blob}" alt="{esc(alt)}" loading="lazy">'
+                   f'<figcaption><b>{esc(cap)}</b><span>{esc(credit)}</span></figcaption></figure><!-- /pf:p -->')
+            s = s[:ps] + fig + s[ps:]
+        else:
+            pe = s.index('</p>', i) + 4
+            fig = (f'<!-- pf:p --><figure class="pf-pic"><img src="/_blob/{blob}" alt="{esc(alt)}" loading="lazy">'
+                   f'<figcaption>{esc(cap)} <span>{esc(credit)}</span></figcaption></figure><!-- /pf:p -->')
+            s = s[:pe] + fig + s[pe:]
     # guess card before its paragraph
     anchor, q, opts, a, reveal = d['guess']
     ps, i = para_start(s, anchor, lo, hi())

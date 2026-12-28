@@ -318,6 +318,17 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
 .pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
 .pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-pic{margin:30px 0 34px;padding:0}
+.pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
+.pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
+.pf-pic figcaption span{opacity:.6}
+.pf-pol{float:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.pf-pol:nth-of-type(even){transform:rotate(-2deg)}
+.pf-pol:hover{transform:rotate(0) scale(1.03)}
+.pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
+.pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
+.pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
 .pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
 .pf-meme:nth-of-type(even){transform:rotate(.6deg)}
 .pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
@@ -342,10 +353,11 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-in .steps li{font-size:15px;line-height:1.5}
 .pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
 .pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
-html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess{filter:invert(1) hue-rotate(180deg)}
-html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter:none}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img{filter:none}
 @media (max-width:640px){
 .pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
 .pf-q{font-size:17px}
 .pf-card{transform:rotate(-.8deg);padding:10px}
 .pf-card::before,.pf-card::after{width:80px;height:22px}
@@ -354,7 +366,7 @@ html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter
 }
 .pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
 .pf-toast.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme,.pf-pol,.pf-pol:hover{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
 .pf-guess{--pf-on:#10131C}
 /* pf:end */
 /* wada:start */:root{--wada-ink:#1C4286;--wada-fill:#FDC57E}
@@ -843,7 +855,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="wrap article">
 <div class="col">
 <p class="dropcap">Last Friday a mathematician posted a four page note on his personal website. The first line says, more or less, I think I have proved the most famous unsolved problem in mathematics, and an AI helped. That kind of sentence turns up online every few weeks and nobody serious looks twice. This time the Lean community, the people who run the most widely used proof checking software in maths, certified the proof the very next day.</p>
-<p>The problem is the Riemann Hypothesis, a guess about prime numbers that Bernhard Riemann wrote down in 1859 and that nobody has managed to settle in 167 years. The mathematician is Levent Alpöge, who works at Anthropic. The AI is Claude, Anthropic’s model. And the proof is not a paper at all. It is a pile of computer code about 240 MB in size that no human has read from end to end. This talk is my attempt to say what was claimed, how anyone can trust it, and why so many mathematicians are excited and uneasy at the same time.</p>
+<!-- pf:p --><figure class="pf-pol"><img src="/_blob/014d0764964e73d0581ec58918c7f187" alt="A handwritten page in German, the first page of Riemann’s 1859 paper" loading="lazy"><figcaption><b>Where it all started</b><span>Riemann’s 1859 paper, in his own hand. Public domain.</span></figcaption></figure><!-- /pf:p --><p>The problem is the Riemann Hypothesis, a guess about prime numbers that Bernhard Riemann wrote down in 1859 and that nobody has managed to settle in 167 years. The mathematician is Levent Alpöge, who works at Anthropic. The AI is Claude, Anthropic’s model. And the proof is not a paper at all. It is a pile of computer code about 240 MB in size that no human has read from end to end. This talk is my attempt to say what was claimed, how anyone can trust it, and why so many mathematicians are excited and uneasy at the same time.</p>
 </div>
 <div class="col-wide cols-4" style="margin-top:48px">
 <div class="stat"><b>1859</b><p>The year Riemann made his guess, in a short paper about counting primes.</p></div>
@@ -862,7 +874,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <p>Start with primes, the numbers you cannot split, like 2, 3, 5, 7 and 11. Up close they look random. Zoom out and they thin out at a steady rate. Around a number <i>x</i>, roughly one number in every ln <i>x</i> is prime. That is the prime number theorem, proved in 1896. It tells you the average. It does not tell you how far the real count can wander away from the average.</p>
 <p>Riemann found the thing that controls the wandering. It is a function called the zeta function, ζ(<i>s</i>), which you can build from a sum over all whole numbers or, through Euler’s product, from all the primes at once. It takes complex numbers in and gives complex numbers out, and it has zeros, places where the output is exactly 0. A few of them are boring, at −2, −4, −6 and so on. The rest, the nontrivial zeros, behave like tuning forks. Each one adds a small wave to the prime count, and together the waves turn the smooth average into the real, lumpy list of primes.</p>
 <figure class="rh-float"><img src="/_blob/af5be4d66545923c5e172dcced16b823" alt="Engraved portrait of Bernhard Riemann, a bearded man with small round glasses, a dark jacket and a bow tie" loading="lazy"><figcaption>Bernhard Riemann, the man behind the guess. Portrait, public domain.</figcaption></figure>
-<p>Riemann worked out the first few of these zeros and noticed they all had real part exactly ½. In his paper he wrote that <q>it is very probable that all roots are real</q>, which in today’s language means every nontrivial zero sits on the vertical line where the real part is ½. Then he admitted he had put the question aside after some failed attempts, because he did not need it for his main goal. That throwaway remark is the Riemann Hypothesis.</p>
+<p>Riemann worked out the first few of these zeros and noticed they all had real part exactly ½. In his paper he wrote that <q>it is very probable that all roots are real</q>, which in today’s language means every nontrivial zero sits on the vertical line where the real part is ½. Then he admitted he had put the question aside after some failed attempts, because he did not need it for his main goal. That throwaway remark is the Riemann Hypothesis.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/0c281d58c0cdc854e179349a7a604601" alt="A plot of the real part in red and the imaginary part in blue of zeta on the critical line, from minus 30 to 30" loading="lazy"><figcaption>Zeta walking up the critical line. Red is the real part, blue the imaginary part. Where both hit zero at the same height there is a zero, the first at about 14.13. <span>Plot of ζ(½ + ix). Source to confirm.</span></figcaption></figure><!-- /pf:p -->
 </div>
 <div class="col-wide viz" style="margin-top:40px" role="group" aria-label="Figure: the critical strip and the first ten nontrivial zeros of the zeta function, all on the line with real part one half">
 <div class="viz-head"><span class="kicker">Figure · The critical strip</span><h3 class="t-h3">Ten zeros, one straight line</h3><p class="small muted" style="max-width:64ch">Every nontrivial zero lives in a strip between real part 0 and real part 1. The hypothesis says they all sit exactly on the middle line. Here are the first ten, in order of height.</p></div>
@@ -1075,7 +1087,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <h3 class="t-h3" style="margin:40px 0 12px">A human proof, the same day</h3>
 <p>On the same Friday, Ravi Vakil, the president of the American Mathematical Society, posted a separate proposed proof by Alessandro Masullo, a Stanford PhD from 2020 who has reportedly worked on the problem for more than a decade. It is a draft of nearly 1,000 pages with no AI involved. About eight hours later Vakil said several people had reported problems in it. They had found them using AI models.</p>
 <h3 class="t-h3" style="margin:40px 0 12px">The million dollars can wait</h3>
-<p>The Clay Mathematics Institute offers $1 million for each of its seven Millennium Prize Problems. It has changed the Riemann Hypothesis from unsolved to active. Its rules ask for a solution published in a qualifying outlet, open to scrutiny for at least two years, and broadly accepted by mathematicians. A Lean library on a personal website is none of those yet, so the clock has not started.</p>
+<p>The Clay Mathematics Institute offers $1 million for each of its seven Millennium Prize Problems. It has changed the Riemann Hypothesis from unsolved to active. Its rules ask for a solution published in a qualifying outlet, open to scrutiny for at least two years, and broadly accepted by mathematicians. A Lean library on a personal website is none of those yet, so the clock has not started.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/d0fcffebccd024ddd7a94c91261bd0aa" alt="A table of the seven Millennium Prize Problems with Clay’s label and this week’s claims for each" loading="lazy"><figcaption>Where the seven Millennium Prize Problems stood on 22 November. Two claims in one week. <span>Chart: FourWeekMBA.</span></figcaption></figure><!-- /pf:p -->
 </div>
 
 <div class="col-wide viz" style="margin-top:48px" role="group" aria-label="Chart C: the share of zeta zeros proved to lie on the critical line, from 1974 to November 2026" data-pc>
@@ -1167,6 +1179,9 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
+
+
 <p style="font-style:italic;font-size:22px">True, says the machine. Why, asks everyone else...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>The Riemann Hypothesis says every nontrivial zero of the zeta function sits on one line, which would pin down how evenly the primes are spread. It has been open since 1859.</li>
@@ -1174,6 +1189,9 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>The Lean community certified the statement and the proof a day later, after three separate checks, while a human written rival proof ran into problems within hours.</li>
 <li><b style="color:#1C4286">4</b>Clay calls the problem active, not solved. The proof still needs a readable version, peer review and two years of scrutiny, and nobody can yet explain why it works.</li>
 </ol>
+
+
+
 
 
 

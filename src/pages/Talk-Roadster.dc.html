@@ -318,6 +318,17 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-aside{text-decoration:underline dotted;text-decoration-color:var(--wada-fill,#2B44C8);text-decoration-thickness:2px;text-underline-offset:4px;cursor:help;position:relative;outline:none}
 .pf-aside::after{content:attr(data-aside);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:max-content;max-width:280px;background:#10131C;color:#FBF9F6;font-size:14px;line-height:1.45;font-style:normal;font-weight:400;padding:9px 12px;border-radius:8px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30;white-space:normal;text-align:left}
 .pf-aside:hover::after,.pf-aside:focus::after,.pf-aside.on::after{opacity:1;transform:translate(-50%,0)}
+.pf-pic{margin:30px 0 34px;padding:0}
+.pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
+.pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
+.pf-pic figcaption span{opacity:.6}
+.pf-pol{float:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.pf-pol:nth-of-type(even){transform:rotate(-2deg)}
+.pf-pol:hover{transform:rotate(0) scale(1.03)}
+.pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
+.pf-pol figcaption{padding-top:10px;text-align:center;color:#111314}
+.pf-pol figcaption b{display:block;font-family:'Titillium Web',system-ui,sans-serif;font-weight:700;font-size:16px;line-height:1.25}
+.pf-pol figcaption span{display:block;margin-top:4px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.04em;opacity:.65}
 .pf-meme{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid #111314;background:#FBF9F6;padding:16px;margin:24px 0;transform:rotate(-.6deg)}
 .pf-meme:nth-of-type(even){transform:rotate(.6deg)}
 .pf-meme img{width:100%;height:auto;border:1px solid #111314;display:block}
@@ -342,10 +353,11 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-in .steps li{font-size:15px;line-height:1.5}
 .pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
 .pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
-html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess{filter:invert(1) hue-rotate(180deg)}
-html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter:none}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img{filter:none}
 @media (max-width:640px){
 .pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
+.pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
 .pf-q{font-size:17px}
 .pf-card{transform:rotate(-.8deg);padding:10px}
 .pf-card::before,.pf-card::after{width:80px;height:22px}
@@ -354,7 +366,7 @@ html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img{filter
 }
 .pf-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#10131C;color:#FBF9F6;font-size:15px;line-height:1.45;padding:12px 14px;border-radius:10px;box-shadow:4px 4px 0 var(--wada-fill,#2B44C8);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
 .pf-toast.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
+@media (prefers-reduced-motion:reduce){.pf-card,.pf-card:hover,.pf-meme,.pf-pol,.pf-pol:hover{transform:none}.pf-art::after{display:none}.pf-guess.done .pf-reveal{animation:none}}
 .pf-guess{--pf-on:#10131C}
 /* pf:end */
 /* wada:start */:root{--wada-ink:#064F6E;--wada-fill:#F99D1B}
@@ -836,7 +848,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="wrap article">
 <div class="col">
 <p class="dropcap">Seven weeks ago a white sports car drove up a giant curved ramp, kept going until it was upside down, hung there from the ceiling, let go, turned itself the right way up in mid air and landed on its wheels. Then a second one jumped a row of five parked cars and did a full barrel roll on the way over. Nobody was inside either of them. It was the reveal of the new Tesla Roadster, held at SpaceX’s rocket test site in Texas, and the internet spent the night arguing about whether it was real.</p>
-<p>It was real. The more interesting question is how. A car is not a plane. It has no wings, and its battery can’t lift it. What it had instead was a tank of very high pressure gas, a set of nozzles, four fans under the floor and a controller doing a lot of quick sums. So this talk is mostly physics. I take the equations my rigid body dynamics lecture uses for a flying car, rebuild both stunts from them, open up the pressure tank, and then check Tesla’s numbers against what a tank that size can actually do.</p>
+<!-- pf:p --><figure class="pf-pol"><img src="/_blob/81cbf922e0a389b9a9d3cf21327d179b" alt="A red Tesla Roadster with a dummy in a spacesuit at the wheel, Earth behind it" loading="lazy"><figcaption><b>The last Roadster that flew had a rocket</b><span>Starman, Falcon Heavy test flight, 2018. SpaceX.</span></figcaption></figure><!-- /pf:p --><p>It was real. The more interesting question is how. A car is not a plane. It has no wings, and its battery can’t lift it. What it had instead was a tank of very high pressure gas, a set of nozzles, four fans under the floor and a controller doing a lot of quick sums. So this talk is mostly physics. I take the equations my rigid body dynamics lecture uses for a flying car, rebuild both stunts from them, open up the pressure tank, and then check Tesla’s numbers against what a tank that size can actually do.</p>
 </div>
 <div class="col-wide cols-4" style="margin-top:48px">
 <div class="stat"><b>0.81 s</b><p>From 0 to 60 mph in the live run, on Tesla’s own timer.</p></div>
@@ -852,7 +864,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">01</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">What’s the claim?</h2>
-<p>The Roadster was first shown in 2017 with a promise of 0 to 60 mph in 1.9 seconds. A year later Elon Musk tweeted that a SpaceX option package would add about ten small rocket thrusters, running on ultra high pressure air in a carbon wrapped tank. Then came eight years of delays. On 15 October 2026 it finally arrived, in three versions.</p>
+<p>The Roadster was first shown in 2017 with a promise of 0 to 60 mph in 1.9 seconds. A year later Elon Musk tweeted that a SpaceX option package would add about ten small rocket thrusters, running on ultra high pressure air in a carbon wrapped tank. Then came eight years of delays. On 15 October 2026 it finally arrived, in three versions.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/ef51d511e25c05f1b821185cbd1931e8" alt="Elon Musk on stage beside a red Tesla Roadster under spotlights" loading="lazy"><figcaption>The 2017 reveal, and the 1.9 second promise that took eight more years to arrive. <span>Photo: Tesla.</span></figcaption></figure><!-- /pf:p -->
 <p>The Performance version is the road car. It has active aerodynamics and four fans under the floor that suck the car onto the road, and Tesla claims 0 to 60 mph in under 1.6 seconds. The Thrust version swaps the boot for a 200 litre gas tank feeding four nozzles at the back, for under 0.9 seconds. The Rocket version adds a 400 litre tank where the passenger seat was, 600 litres in all, and ten nozzles around the car. It seats one, is invite only and is not road legal. Tesla’s target for it is under 0.59 seconds.</p>
 <p>Two live demos carried the night. In the first, the car climbed an inverted half loop, a ramp that curls up into a wall and then over into a ceiling, held on by its fans, then dropped off the end, half rolled and landed. In the second, it hit a kicker ramp, rolled a full 360° while it cleared a Model 3, a Model Y, a Semi, a Cybertruck and a Cybercab, and landed in a cloud of white fog from its own thrusters. Tesla later posted both as short clips called The Ramp and The Kickflip. Electrek pointed out that different cars did different stunts and that none had a person in it.</p><!-- pf:m --><figure class="pf-meme"><img src="/_blob/7bf56df1b1f32249aa96b6a5f6b4e42b" alt="A baby next to a pint of beer with the caption hold my beer, I got this" loading="lazy"><p>Tesla, when someone says a car can’t drive on the ceiling.<span class="meta">Meme picked by me. A long running internet photo.</span></p></figure><!-- /pf:m -->
 <p>The details came afterwards, mostly from Lars Moravy, Tesla’s vice president of vehicle engineering, in walkarounds for Top Gear and Hagerty. The tank is a composite overwrapped pressure vessel, or COPV, filled with nitrogen at up to 10,000 psi. The Thrust version gets roughly five seconds of boost per fill. And filling it from an outside nitrogen supply currently takes two to six hours, with a goal of under half an hour. That last part quietly contradicts the idea that the car tops itself up with air as it drives.</p>
@@ -1039,7 +1051,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">05</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">It matters? How?</h2>
-<p>None of the parts are new. Cold gas thrusters have steered spacecraft since the 1960s, and the backpack astronauts flew untethered in 1984 ran on nitrogen jets. Fans that suck a car onto the road raced in 1970 on the <span class="pf-aside" tabindex="0" data-aside="Nicknamed the sucker car and banned after one season, the highest compliment in motorsport.">Chaparral 2J</span> and in 1978 on the Brabham BT46B, which won its only race and was then withdrawn. Carbon wrapped tanks at 700 bar already sit under hydrogen cars, built to a United Nations rule that asks for a burst pressure at least twice the working pressure. What is new is putting all three in one car and making them work together fast enough for a stunt.</p>
+<p>None of the parts are new. Cold gas thrusters have steered spacecraft since the 1960s, and the backpack astronauts flew untethered in 1984 ran on nitrogen jets. Fans that suck a car onto the road raced in 1970 on the <span class="pf-aside" tabindex="0" data-aside="Nicknamed the sucker car and banned after one season, the highest compliment in motorsport.">Chaparral 2J</span> and in 1978 on the Brabham BT46B, which won its only race and was then withdrawn. Carbon wrapped tanks at 700 bar already sit under hydrogen cars, built to a United Nations rule that asks for a burst pressure at least twice the working pressure. What is new is putting all three in one car and making them work together fast enough for a stunt.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/3e4c010aac7db8b3429125aa55ea5949" alt="Two jets of gas firing sideways from the top of a black rocket booster against a blue sky" loading="lazy"><figcaption>Gas thrusters puffing sideways on a SpaceX booster to turn it. The same idea as the Roadster’s Thrust version, at rocket scale. <span>SpaceX.</span></figcaption></figure><!-- /pf:p -->
 <p>That last part is the real achievement, and it is mostly software. The ramp and the kickflip are control problems first. Something has to read the car’s speed and angle hundreds of times a second and decide how hard each fan and each nozzle should push, which is exactly what the Lecture 15 controller does in simulation. Tesla showed it working on real hardware, outdoors, in front of a crowd. That is hard, and it deserves credit.</p>
 <p>The open questions are the boring ones. A 10,000 psi tank in a road car needs crash and fire standards, and the closest ones today are written for hydrogen. Thrusters loud enough that Tesla reportedly kept drivers out of the demo cars partly for the noise need rules about where you can fire them. A five second boost that takes hours to refill is a track day toy, not a commute. And none of the headline numbers have been measured by anyone outside Tesla yet.</p>
 </div>
@@ -1064,6 +1076,9 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
+
+
 <p style="font-style:italic;font-size:22px">Real jumps, clever control, very short wind...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Tesla’s new Roadster drove on a ceiling and flipped over five cars using four fans under the floor and cold gas thrusters fed by a 200 to 600 litre tank of nitrogen at 10,000 psi.</li>
@@ -1071,6 +1086,9 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>A full 200 litre tank holds about 99 kg of nitrogen and about 30 kN s of push. That is 6 kN for five seconds, or the reported 80 kN for about a third of a second, not both.</li>
 <li><b style="color:#064F6E">4</b>The fans likely matter more than the rockets for the 0.81 second sprint, flight is really hopping, and the refill takes hours. None of it has been measured independently yet.</li>
 </ol>
+
+
+
 
 
 
