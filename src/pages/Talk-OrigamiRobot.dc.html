@@ -356,7 +356,14 @@ html[data-theme="dark"] .dark .catch,html[data-theme="dark"] .cp-hero .dark{filt
 .pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
 .pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
 .pf-pic figcaption span{opacity:.6}
-.pf-pol{float:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.pf-grid{border:1px solid #111314;background:#FBF9F6;padding:16px 16px 14px;transform:rotate(-.4deg)}
+.pf-gtitle{margin:0 0 12px!important;font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:18px;color:#111314}
+.pf-gcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pf-gcell img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #111314;background:#fff}
+.pf-gcell span{display:block;margin-top:6px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:#111314}
+.pf-grid figcaption{color:#111314}
+.pf-pol{float:right;clear:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.talk-nav,.pf-meme,.pf-pic,.pf-guess{clear:both}
 .pf-pol:nth-of-type(even){transform:rotate(-2deg)}
 .pf-pol:hover{transform:rotate(0) scale(1.03)}
 .pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
@@ -387,11 +394,12 @@ html[data-theme="dark"] .dark .catch,html[data-theme="dark"] .cp-hero .dark{filt
 .pf-in .steps li{font-size:15px;line-height:1.5}
 .pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
 .pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
-html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol{filter:invert(1) hue-rotate(180deg)}
-html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img{filter:none}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol,html[data-theme="dark"] .pf-grid{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img,html[data-theme="dark"] .pf-grid img{filter:none}
 @media (max-width:640px){
 .pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
 .pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
+.pf-gcells{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pf-q{font-size:17px}
 .pf-card{transform:rotate(-.8deg);padding:10px}
 .pf-card::before,.pf-card::after{width:80px;height:22px}
@@ -1017,6 +1025,10 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
+
+
+
 <p style="font-style:italic;font-size:22px">How to get eight moves out of one fold...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Offset the hinges of a thick panel origami robot so its panels only fit when fully open or fully closed, so it now has two stable shapes.</li>
@@ -1024,6 +1036,10 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>One big pulse snaps it over the energy hill in about 0.06 s to grab something, and it stays shut with the power off.</li>
 <li><b>4</b>Because the shape does the clever part, simple coils under an open platform can drive it, though full obstacle runs still succeed only rarely.</li>
 </ol>
+
+
+
+
 
 
 

@@ -53,8 +53,40 @@ PICS = {
    'The last Roadster that flew had a rocket', 'Starman, Falcon Heavy test flight, 2018. SpaceX.'),
   ('The Roadster was first shown in 2017', 'pic', 'ef51d511e25c05f1b821185cbd1931e8', 'Elon Musk on stage beside a red Tesla Roadster under spotlights',
    'The 2017 reveal, and the 1.9 second promise that took eight more years to arrive.', 'Photo: Tesla.'),
+  ('My dynamics course has a lecture on exactly this', 'pol', '405cdd2cd2a789589e5ee33bff267717', 'A flying DeLorean hovering at night with Marty standing on the bonnet and Doc at the wheel',
+   'The original flying car pitch', 'Back to the Future Part II (1989), © Universal Pictures.'),
   ('None of the parts are new. Cold gas thrusters', 'pic', '3e4c010aac7db8b3429125aa55ea5949', 'Two jets of gas firing sideways from the top of a black rocket booster against a blue sky',
    'Gas thrusters puffing sideways on a SpaceX booster to turn it. The same idea as the Roadster’s Thrust version, at rocket scale.', 'SpaceX.')],
+ 'Crowds': [
+  ('Every year on 6 July, just before noon', 'pic', '9c40812929b42824af9174948594d858', 'A packed square of people in white with red scarves held up high, confetti and a giant yellow ball in the air',
+   'The Chupinazo in Pamplona at noon. Red scarves up, confetti in the air, and about five thousand people in a square only about 50 by 20 metres.', 'Source to confirm.'),
+  ('A team of physicists from Lyon and Pamplona', 'pol', '2e732eda4d18a3a62baeb68db94a3959', 'Milk swirling in a cup of coffee, seen from above',
+   'Nobody thinks about the molecules', 'Source to confirm.'),
+  ('Most crowd models you will meet', 'pol', 'c715b38dcd29bb7b8220c184e4e14909', 'A huge flock of starlings making a wave shaped cloud against an orange sunset',
+   'No leader here either', 'Starling murmuration. Source to confirm.'),
+  ('Crowd crushes keep happening, and they rarely look dramatic', 'pic', '1c5af2d94dcccd18ee588b6f62f0e50a', 'A dense, cheerful crowd dancing in a street in front of a domed city hall',
+   'A packed street festival in San Francisco. From inside, a dense crowd mostly feels fine, which is why a warning sign you can read from above matters.', '© David Yu Photography. Event to confirm.')],
+ 'WaveCollapse': [
+  ('In September 2016 a game developer called Maxim Gumin', 'pic', '8eb9df80624cc599f3dc91be19ccf8ba', 'An animation where a tiny pixel art sample of green vines and yellow flowers grows into a bigger garden in the same style',
+   'Gumin’s own demo. A tiny sample of vines and flowers, windows of 3 by 3 pixels, and a much bigger garden grown from it.', 'Maxim Gumin, WaveFunctionCollapse on GitHub.'),
+  ('Oskar Stålberg, a technical artist, pushed it furthest', 'pic', 'b6fe5e22d26032c7c7760a9119e84e47', 'A colourful island town of red, yellow and blue houses with orange roofs, stairs and arches over teal water',
+   'Townscaper, Stålberg’s town builder. You click on the water, and rules about which pieces may sit next to which decide the houses, stairs and arches.', 'Townscaper, © Oskar Stålberg and Raw Fury.'),
+  ('That is the paper’s main finding. The strength of WFC', 'pol', '99edde7b74f439699822c0028a9399b3', 'A Sudoku grid with a pencil writing small candidate digits in an empty cell',
+   'Pencil marks, the original propagation', 'Source to confirm.'),
+  ('Even the name has a sensible reading in the new language', 'pic', '480538414b77a599063af4d41d987cc6', 'Schrödinger’s cat drawn twice, once alive and once lying down, beside a broken poison flask and a radioactive trigger',
+   'Schrödinger’s cat, alive and not until someone looks. A WFC cell is the same joke with tiles, every pattern at once until it collapses to one.', 'Schrödinger’s cat diagram by Dhatfield, Wikimedia Commons, CC BY SA 3.0, to confirm.')],
+ 'EdibleBattery': [
+  ('It sounds like a party trick, and in a way it is', 'grid', [('c5e38e5a5194b003582a61fed9c46d98', 'A botanical drawing of the caper plant with its white flower and buds', 'Capers'),
+                                                               ('65b9a8268eb479fec056815dfc8936b0', 'A sheet of gold leaf being lifted with a bamboo tool', 'Gold leaf'),
+                                                               ('98f871a6b07c1514fef02e57edd2b74a', 'Sheets of dried nori seaweed', 'Nori'),
+                                                               ('75aef178d3a5a1cb3a8424fcea02ac6c', 'A small glass vial of bright yellow powder', 'Riboflavin')],
+   'Shopping list', 'Four of the nine ingredients. Capers are where the quercetin comes from, and the yellow powder is vitamin B2.', 'Caper plate from Thomé, Flora von Deutschland (1885), public domain. Others: sources to confirm.'),
+  ('Looking inside the gut today usually means a gastroscopy', 'pol', 'e30ebaca60464cc73636546c2218dbb8', 'A round, blurry reddish view of the inside of a gut, taken by a capsule camera',
+   'The view from a swallowed camera', 'Capsule endoscopy frame. Source to confirm.'),
+  ('So researchers have been building edible electronics instead', 'pol', '69e628207cd47d18611840ebc6cc685a', 'A warning label: ingestion hazard, this product contains a button cell or coin battery, keep out of reach of children',
+   'On every coin cell, for a reason', 'Warning label. Source to confirm.'),
+  ('In 1959 Feynman gave a talk called', 'pol', '3ff06b4b87210465399a147c1a144b6d', 'Richard Feynman explaining something at a blackboard full of equations, a student in front of him',
+   'Plenty of room at the bottom', 'Richard Feynman teaching. Source to confirm.')],
 }
 
 DATA = {
@@ -144,7 +176,8 @@ DATA = {
          'About 3.4 g, far more than tyres can grip on their own.'),
   asides=[('10,000 psi', 'About 300 times the pressure in a car tyre.'),
           ('Chaparral 2J', 'Nicknamed the sucker car and banned after one season, the highest compliment in motorsport.')],
-  memes=[('Two live demos carried the night', '7bf56df1b1f32249aa96b6a5f6b4e42b', 'A baby next to a pint of beer with the caption hold my beer, I got this',
+  memes=[('Put a nozzle near each corner, pointing down', '94c6b96a6144aabe7ae15faa35dfb5a5', 'Marty, Jennifer and Doc in the DeLorean, Doc saying roads?', 'Where we’re going, we need 10,000 psi.', 'Still from Back to the Future (1985), © Universal Pictures.'),
+         ('Two live demos carried the night', '7bf56df1b1f32249aa96b6a5f6b4e42b', 'A baby next to a pint of beer with the caption hold my beer, I got this',
           'Tesla, when someone says a car can’t drive on the ceiling.', 'A long running internet photo.'),
          ('The 0.81 second run is a nice check', '934a608b53890597de1193519fd7bbbc', 'Lightning McQueen with the caption Speed. I am... speed?',
           'The Roadster at 3.4 g, when the tyres can only grip about 1 g.', 'Still from Pixar’s Cars, © Disney and Pixar.')]),
@@ -167,7 +200,8 @@ DATA = {
          'About 2.4 centimetres. A modest apple, a modest battery.'),
   asides=[('capers', 'The only battery in the world that pairs well with smoked salmon.'),
           ('nori', 'The seaweed from your sushi, doing a second job.')],
-  memes=[('Happy Christmas. Here is a battery', '2a1a8ec2520cb51e873dc9e92fe99936', 'Two buttons, red and blue, and a grinning man in a red flight suit hitting one of them',
+  memes=[('The claim is that the authors built the first edible rechargeable battery', '060cfd7b01fe0dfe805b78f9e6f0fa1c', 'An anime man with glasses pointing at a butterfly with the caption is this a pigeon?', 'Me, holding a beeswax wrapped battery. Is this a snack?', 'Still from The Brave Fighter of Sun Fighbird (1990), © Sunrise.'),
+         ('Happy Christmas. Here is a battery', '2a1a8ec2520cb51e873dc9e92fe99936', 'Two buttons, red and blue, and a grinning man in a red flight suit hitting one of them',
           'Red button, eat the battery. Blue button, charge my phone with it. Spoiler, one cell gives 0.65 volts.', 'Two buttons meme, with a still from Sonic the Hedgehog (2020), © Paramount.'),
          ('One cell gives 0.65 volts, not enough for an LED', 'ff4a11ffd3cdda4d6104b2accc202d9b', 'A smiling farmer in a field with the caption it ain’t much but it’s honest work',
           'Two edible cells and one small red LED.', 'A long running internet photo.')]),
@@ -193,7 +227,14 @@ CSS = r'''/* pf:start · playful layer (tools/playful.py) */
 .pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
 .pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
 .pf-pic figcaption span{opacity:.6}
-.pf-pol{float:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.pf-grid{border:1px solid #111314;background:#FBF9F6;padding:16px 16px 14px;transform:rotate(-.4deg)}
+.pf-gtitle{margin:0 0 12px!important;font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:18px;color:#111314}
+.pf-gcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pf-gcell img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #111314;background:#fff}
+.pf-gcell span{display:block;margin-top:6px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:#111314}
+.pf-grid figcaption{color:#111314}
+.pf-pol{float:right;clear:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.talk-nav,.pf-meme,.pf-pic,.pf-guess{clear:both}
 .pf-pol:nth-of-type(even){transform:rotate(-2deg)}
 .pf-pol:hover{transform:rotate(0) scale(1.03)}
 .pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
@@ -224,11 +265,12 @@ CSS = r'''/* pf:start · playful layer (tools/playful.py) */
 .pf-in .steps li{font-size:15px;line-height:1.5}
 .pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
 .pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
-html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol{filter:invert(1) hue-rotate(180deg)}
-html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img{filter:none}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol,html[data-theme="dark"] .pf-grid{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img,html[data-theme="dark"] .pf-grid img{filter:none}
 @media (max-width:640px){
 .pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
 .pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
+.pf-gcells{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pf-q{font-size:17px}
 .pf-card{transform:rotate(-.8deg);padding:10px}
 .pf-card::before,.pf-card::after{width:80px;height:22px}
@@ -393,6 +435,13 @@ def build(name, d, meta):
     for anchor, style, blob, alt, cap, credit in PICS.get(name, []):
         ps, i = para_start(s, anchor, lo, hi())
         if not plain_col(parent_class(s, ps)): warn.append(f'pic parent is {parent_class(s, ps)!r}')
+        if style == 'grid':
+            cells = ''.join(f'<div class="pf-gcell"><img src="/_blob/{b}" alt="{esc(a)}" loading="lazy"><span>{esc(lab)}</span></div>' for b, a, lab in blob)
+            pe = s.index('</p>', i) + 4
+            fig = (f'<!-- pf:p --><figure class="pf-pic pf-grid"><p class="pf-gtitle">{esc(alt)}</p><div class="pf-gcells">{cells}</div>'
+                   f'<figcaption>{esc(cap)} <span>{esc(credit)}</span></figcaption></figure><!-- /pf:p -->')
+            s = s[:pe] + fig + s[pe:]
+            continue
         if style == 'pol':
             fig = (f'<!-- pf:p --><figure class="pf-pol"><img src="/_blob/{blob}" alt="{esc(alt)}" loading="lazy">'
                    f'<figcaption><b>{esc(cap)}</b><span>{esc(credit)}</span></figcaption></figure><!-- /pf:p -->')

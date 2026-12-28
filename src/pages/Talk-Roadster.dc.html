@@ -322,7 +322,14 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
 .pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
 .pf-pic figcaption span{opacity:.6}
-.pf-pol{float:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.pf-grid{border:1px solid #111314;background:#FBF9F6;padding:16px 16px 14px;transform:rotate(-.4deg)}
+.pf-gtitle{margin:0 0 12px!important;font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:18px;color:#111314}
+.pf-gcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pf-gcell img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #111314;background:#fff}
+.pf-gcell span{display:block;margin-top:6px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:#111314}
+.pf-grid figcaption{color:#111314}
+.pf-pol{float:right;clear:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.talk-nav,.pf-meme,.pf-pic,.pf-guess{clear:both}
 .pf-pol:nth-of-type(even){transform:rotate(-2deg)}
 .pf-pol:hover{transform:rotate(0) scale(1.03)}
 .pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
@@ -353,11 +360,12 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-in .steps li{font-size:15px;line-height:1.5}
 .pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
 .pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
-html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol{filter:invert(1) hue-rotate(180deg)}
-html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img{filter:none}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol,html[data-theme="dark"] .pf-grid{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img,html[data-theme="dark"] .pf-grid img{filter:none}
 @media (max-width:640px){
 .pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
 .pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
+.pf-gcells{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pf-q{font-size:17px}
 .pf-card{transform:rotate(-.8deg);padding:10px}
 .pf-card::before,.pf-card::after{width:80px;height:22px}
@@ -880,7 +888,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <p class="kicker">02</p>
 <h2 class="t-h2 st-h" style="margin:12px 0 18px">So, how does a car fly?</h2>
-<p>My dynamics course has a lecture on exactly this. Lecture 15 of Zac Manchester’s rigid body dynamics course builds a flying car from scratch, and the course code has two demos that look a lot like Tesla’s, a ramp and a kickflip. The code has no licence, so I have not used it. Everything below I derived again myself from the lecture notes, with the course’s published numbers for the car.</p>
+<!-- pf:p --><figure class="pf-pol"><img src="/_blob/405cdd2cd2a789589e5ee33bff267717" alt="A flying DeLorean hovering at night with Marty standing on the bonnet and Doc at the wheel" loading="lazy"><figcaption><b>The original flying car pitch</b><span>Back to the Future Part II (1989), © Universal Pictures.</span></figcaption></figure><!-- /pf:p --><p>My dynamics course has a lecture on exactly this. Lecture 15 of Zac Manchester’s rigid body dynamics course builds a flying car from scratch, and the course code has two demos that look a lot like Tesla’s, a ramp and a kickflip. The code has no licence, so I have not used it. Everything below I derived again myself from the lecture notes, with the course’s published numbers for the car.</p>
 <p>The idea is that a car in the air is just a rigid body, a box with a mass and a shape, being pushed by a few forces. Once you can write down how any box moves, the car is easy.</p>
 </div>
 
@@ -903,7 +911,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col" style="margin-top:40px">
 <p class="kicker">Step 2</p>
 <h4 class="rh-step">Four nozzles under the floor give lift and twist</h4>
-<p>Put a nozzle near each corner, pointing down, at <i>a</i> = 1.4 m ahead of or behind the centre and <i>b</i> = 0.9 m to the side. Number them 1 front left, 2 front right, 3 rear right, 4 rear left. Their total is lift. Any imbalance is a twist.</p>
+<p>Put a nozzle near each corner, pointing down, at <i>a</i> = 1.4 m ahead of or behind the centre and <i>b</i> = 0.9 m to the side. Number them 1 front left, 2 front right, 3 rear right, 4 rear left. Their total is lift. Any imbalance is a twist.</p><!-- pf:m --><figure class="pf-meme"><img src="/_blob/94c6b96a6144aabe7ae15faa35dfb5a5" alt="Marty, Jennifer and Doc in the DeLorean, Doc saying roads?" loading="lazy"><p>Where we’re going, we need 10,000 psi.<span class="meta">Meme picked by me. Still from Back to the Future (1985), © Universal Pictures.</span></p></figure><!-- /pf:m -->
 </div>
 <div class="col-wide" style="margin-top:12px"><div class="eq-wrap">
 <div class="eq" role="img" aria-label="lift equals T1 plus T2 plus T3 plus T4"><span>lift</span><span class="up">=</span><span><i>T</i><sub>1</sub> + <i>T</i><sub>2</sub> + <i>T</i><sub>3</sub> + <i>T</i><sub>4</sub></span></div>
@@ -1079,6 +1087,10 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
+
+
+
 <p style="font-style:italic;font-size:22px">Real jumps, clever control, very short wind...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>Tesla’s new Roadster drove on a ceiling and flipped over five cars using four fans under the floor and cold gas thrusters fed by a 200 to 600 litre tank of nitrogen at 10,000 psi.</li>
@@ -1086,6 +1098,10 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>A full 200 litre tank holds about 99 kg of nitrogen and about 30 kN s of push. That is 6 kN for five seconds, or the reported 80 kN for about a third of a second, not both.</li>
 <li><b style="color:#064F6E">4</b>The fans likely matter more than the rockets for the 0.81 second sprint, flight is really hopping, and the refill takes hours. None of it has been measured independently yet.</li>
 </ol>
+
+
+
+
 
 
 

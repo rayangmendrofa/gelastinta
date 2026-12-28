@@ -322,7 +322,14 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-pic img{display:block;width:100%;height:auto;border:1px solid #111314;background:#fff}
 .pf-pic figcaption{margin-top:12px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;letter-spacing:.06em;text-transform:uppercase}
 .pf-pic figcaption span{opacity:.6}
-.pf-pol{float:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.pf-grid{border:1px solid #111314;background:#FBF9F6;padding:16px 16px 14px;transform:rotate(-.4deg)}
+.pf-gtitle{margin:0 0 12px!important;font-family:'Titillium Web',system-ui,sans-serif;font-weight:800;font-size:18px;color:#111314}
+.pf-gcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pf-gcell img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #111314;background:#fff}
+.pf-gcell span{display:block;margin-top:6px;font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:#111314}
+.pf-grid figcaption{color:#111314}
+.pf-pol{float:right;clear:right;width:min(42%,250px);margin:6px -8px 18px 28px;padding:10px 10px 12px;background:#FFFFFF;border:1px solid #111314;box-shadow:6px 6px 0 rgba(16,19,28,.18);transform:rotate(2deg);transition:transform .25s}
+.talk-nav,.pf-meme,.pf-pic,.pf-guess{clear:both}
 .pf-pol:nth-of-type(even){transform:rotate(-2deg)}
 .pf-pol:hover{transform:rotate(0) scale(1.03)}
 .pf-pol img{display:block;width:100%;height:auto;border:1px solid rgba(16,19,28,.25)}
@@ -353,11 +360,12 @@ figcaption{font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;line-
 .pf-in .steps li{font-size:15px;line-height:1.5}
 .pf-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(16,19,28,.4);font-family:'Ubuntu Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em}
 .pf-foot span:last-child{color:var(--wada-ink,#10131C);letter-spacing:.2em}
-html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol{filter:invert(1) hue-rotate(180deg)}
-html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img{filter:none}
+html[data-theme="dark"] .pf-card,html[data-theme="dark"] .pf-meme,html[data-theme="dark"] .pf-guess,html[data-theme="dark"] .pf-pol,html[data-theme="dark"] .pf-grid{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="dark"] .pf-card img,html[data-theme="dark"] .pf-meme img,html[data-theme="dark"] .pf-pol img,html[data-theme="dark"] .pf-grid img{filter:none}
 @media (max-width:640px){
 .pf-meme{grid-template-columns:minmax(0,1fr);transform:none!important}
 .pf-pol{float:none;width:min(78%,280px);margin:22px auto 26px}
+.pf-gcells{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pf-q{font-size:17px}
 .pf-card{transform:rotate(-.8deg);padding:10px}
 .pf-card::before,.pf-card::after{width:80px;height:22px}
@@ -858,7 +866,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <section class="sec">
 <div class="wrap article">
 <div class="col">
-<p class="dropcap">In September 2016 a game developer called Maxim Gumin put a small program on GitHub with a strange name, WaveFunctionCollapse. You gave it a tiny picture, a few pixels of maze or a scrap of a village map, and it painted a much bigger picture in the same style. What made people stop scrolling was the way it painted. The big picture starts as a grey fog of every possibility. Then one pixel settles, and the fog around it sharpens a little, and another pixel settles, and the whole thing clears from the inside out, like a photo developing.</p>
+<p class="dropcap">In September 2016 a game developer called Maxim Gumin put a small program on GitHub with a strange name, WaveFunctionCollapse. You gave it a tiny picture, a few pixels of maze or a scrap of a village map, and it painted a much bigger picture in the same style. What made people stop scrolling was the way it painted. The big picture starts as a grey fog of every possibility. Then one pixel settles, and the fog around it sharpens a little, and another pixel settles, and the whole thing clears from the inside out, like a photo developing.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/8eb9df80624cc599f3dc91be19ccf8ba" alt="An animation where a tiny pixel art sample of green vines and yellow flowers grows into a bigger garden in the same style" loading="lazy"><figcaption>Gumin’s own demo. A tiny sample of vines and flowers, windows of 3 by 3 pixels, and a much bigger garden grown from it. <span>Maxim Gumin, WaveFunctionCollapse on GitHub.</span></figcaption></figure><!-- /pf:p -->
 <p>Game makers fell for it within a day. A year later two researchers at UC Santa Cruz, Isaac Karth and Adam Smith, wrote the paper this talk is about. Their point is that the magic is not new magic. Under the quantum name, WFC is a constraint solver, the same family of algorithms that solves sudoku and plans timetables. Once you see it that way, you can tell which of its parts actually do the work. Their answer surprised them, and it surprised me. So this talk has a working WFC in it. You can watch it think.</p>
 </div>
 <div class="col-wide cols-4" style="margin-top:48px">
@@ -960,7 +968,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <div class="col">
 <h3 class="t-h3" style="margin:0 0 12px">It went everywhere, fast</h3>
 <p>Within a day of the release, other developers were rebuilding WFC in their own engines, including several versions for the <span class="pf-aside" tabindex="0" data-aside="A pretend games console with a 128 by 128 screen. Tiny, and very loved.">PICO-8</span>, a tiny fantasy games console. Joseph Parker, an indie developer, tweeted that he had never been this excited about an algorithm and had a Unity toolkit out before the end of October. The next month his team used it in Proc Skater 2016, a game jam entry that grew skate parks from a designer’s sample. It was the first game to use WFC for its levels.</p>
-<p>Oskar Stålberg, a technical artist, pushed it furthest. He tried other tile shapes, moved it into 3D, made it faster with bitwise tricks and added the backtracking Gumin had left out. The roguelike Caves of Qud used it to build dungeons in several passes, and its developers liked that anyone on the team could change a sample and try it. And Martin O’Leary, a glaciologist who makes odd internet things in his spare time, used the idea for poetry. His tiles were short runs of syllables, and his constraints were rhyme and metre. He turned Alice in Wonderland into a sonnet and Moby Dick into a ballad you could sing.</p>
+<p>Oskar Stålberg, a technical artist, pushed it furthest. He tried other tile shapes, moved it into 3D, made it faster with bitwise tricks and added the backtracking Gumin had left out. The roguelike Caves of Qud used it to build dungeons in several passes, and its developers liked that anyone on the team could change a sample and try it. And Martin O’Leary, a glaciologist who makes odd internet things in his spare time, used the idea for poetry. His tiles were short runs of syllables, and his constraints were rhyme and metre. He turned Alice in Wonderland into a sonnet and Moby Dick into a ballad you could sing.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/b6fe5e22d26032c7c7760a9119e84e47" alt="A colourful island town of red, yellow and blue houses with orange roofs, stairs and arches over teal water" loading="lazy"><figcaption>Townscaper, Stålberg’s town builder. You click on the water, and rules about which pieces may sit next to which decide the houses, stairs and arches. <span>Townscaper, © Oskar Stålberg and Raw Fury.</span></figcaption></figure><!-- /pf:p -->
 <p>That poetry example matters to the argument. Seen as texture synthesis, a poem makes no sense. Seen as constraint solving, it is obvious. Cells are variables, syllables are values, rhyme and metre are constraints.</p>
 </div>
 
@@ -984,7 +992,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 
 <div class="col" style="margin-top:36px">
-<p>Even the name has a sensible reading in the new language. The authors point out that choosing the cell with the fewest options keeps the largest number of complete pictures still possible, which is one form of the maximum entropy principle from statistical physics. Gumin himself says his quantum language is loose. His coefficients are real numbers, not the complex ones real quantum mechanics needs.</p>
+<p>Even the name has a sensible reading in the new language. The authors point out that choosing the cell with the fewest options keeps the largest number of complete pictures still possible, which is one form of the maximum entropy principle from statistical physics. Gumin himself says his quantum language is loose. His coefficients are real numbers, not the complex ones real quantum mechanics needs.</p><!-- pf:p --><figure class="pf-pic"><img src="/_blob/480538414b77a599063af4d41d987cc6" alt="Schrödinger’s cat drawn twice, once alive and once lying down, beside a broken poison flask and a radioactive trigger" loading="lazy"><figcaption>Schrödinger’s cat, alive and not until someone looks. A WFC cell is the same joke with tiles, every pattern at once until it collapses to one. <span>Schrödinger’s cat diagram by Dhatfield, Wikimedia Commons, CC BY SA 3.0, to confirm.</span></figcaption></figure><!-- /pf:p -->
 
 <h3 class="t-h3" style="margin:40px 0 12px">Propagation does the heavy lifting</h3>
 <p>Now the experiment. The authors wrote the same problem as an answer set program, a kind of logic program, for a solver called <span class="pf-aside" tabindex="0" data-aside="Part of the Potassco toolkit from Potsdam, and the best name in this whole review.">Clingo</span>. The whole model is two rules. Every cell gets exactly one pattern. And no two neighbouring cells may hold patterns that do not fit. They took three of Gumin’s own example pictures, a Platformer, a Skyline and some Flowers, all with 3 by 3 patterns, and asked Clingo for ten 48 by 48 images of each.</p>
@@ -1012,7 +1020,7 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 </div>
 
 <div class="col" style="margin-top:36px">
-<p>That is the paper’s main finding. The strength of WFC is constraint propagation, removing bad options before they are ever considered, not the clever order in which it picks cells. The lowest entropy rule and reading order behave alike in one important way. Both tend to pick a cell right next to cells that are already decided, so each new choice is well informed.</p>
+<!-- pf:p --><figure class="pf-pol"><img src="/_blob/99edde7b74f439699822c0028a9399b3" alt="A Sudoku grid with a pencil writing small candidate digits in an empty cell" loading="lazy"><figcaption><b>Pencil marks, the original propagation</b><span>Source to confirm.</span></figcaption></figure><!-- /pf:p --><p>That is the paper’s main finding. The strength of WFC is constraint propagation, removing bad options before they are ever considered, not the clever order in which it picks cells. The lowest entropy rule and reading order behave alike in one important way. Both tend to pick a cell right next to cells that are already decided, so each new choice is well informed.</p>
 <p>There is one ordering that fails badly, and it is a nice lesson. If the solver picks the next cell completely at random, it often lands somewhere with no decided neighbours, makes a blind guess, and later finds that guess clashes with another blind guess. With random cell order, Clingo always ran out of its one minute limit after thousands of dead ends.</p>
 
 <h3 class="t-h3" style="margin:40px 0 12px">Where starting over stops working</h3>
@@ -1045,6 +1053,10 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 
 
 
+
+
+
+
 <p style="font-style:italic;font-size:22px">Cross things off first, guess later...</p>
 <ol class="steps" style="margin-top:20px">
 <li><b>1</b>WaveFunctionCollapse grows a big picture from a small sample by making sure every small window of the output appears exactly in the sample, and it spread through indie games within days of its 2016 release.</li>
@@ -1052,6 +1064,10 @@ html.st-on .st-scene .wrap.split:has(> .st-stage) > *{grid-column:1!important;gr
 <li><b>3</b>Rebuilt in a logic solver, about 400 choices fill 2,304 cells with zero dead ends, even with the heuristic switched off. Constraint propagation does the heavy lifting.</li>
 <li><b style="color:#F37420">4</b>Restarting from scratch is fine for pictures, but rules that span the whole output, like every room being reachable, will need a solver that can backtrack.</li>
 </ol>
+
+
+
+
 
 
 
